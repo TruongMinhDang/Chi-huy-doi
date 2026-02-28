@@ -1,19 +1,18 @@
-
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { collection, addDoc, serverTimestamp, doc, updateDoc, getDocs, query } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp, doc, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import { Question } from '@/lib/types';
 import { QuestionCard } from '@/components/quiz/QuestionCard';
-import { ProgressBar } from '@/components/quiz/ProgressBar';
 import { Celebration } from '@/components/quiz/Celebration';
 import { Button } from '@/components/ui/button';
-import { Loader2, Send, AlertCircle, RefreshCw, PenTool } from 'lucide-react';
+import { Loader2, Send, ShieldAlert, Timer, ChevronRight } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { getExamQuestions, submitExamAction } from '@/app/actions/exam-actions';
+import { EXAM_CONFIG } from '@/lib/mock-data';
 
 export default function ExamPage() {
   const { user, profile, refreshProfile } = useAuth();
@@ -23,96 +22,113 @@ export default function ExamPage() {
   const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
-  const [score, setScore] = useState(0);
+  const [finalScore, setFinalScore] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(EXAM_CONFIG.duration * 60);
 
+  // 1. Fetch questions (Securely)
   useEffect(() => {
-    const fetchQuestions = async () => {
-      if (!db) return;
+    const initExam = async () => {
       try {
-        const q = query(collection(db, 'DeThi'));
-        const querySnapshot = await getDocs(q);
-        const fetchedQuestions: Question[] = [];
-        querySnapshot.forEach((doc) => {
-          fetchedQuestions.push({ id: doc.id, ...doc.data() } as Question);
-        });
-
-        // Sắp xếp: trắc nghiệm trước, kỹ năng sau
-        fetchedQuestions.sort((a, b) => {
-          if (a.type === 'multiple-choice' && b.type === 'skill') return -1;
-          if (a.type === 'skill' && b.type === 'multiple-choice') return 1;
-          return 0;
-        });
-
-        setQuestions(fetchedQuestions);
+        const data = await getExamQuestions();
+        setQuestions(data);
       } catch (error) {
-        console.error("Error fetching questions:", error);
-        toast({
-          title: "Lỗi tải đề thi",
-          description: "Không thể kết nối với bộ sưu tập 'DeThi'. Vui lòng kiểm tra Firestore.",
-          variant: "destructive"
-        });
+        toast({ title: "Lỗi", description: "Không thể tải đề thi.", variant: "destructive" });
       } finally {
         setLoading(false);
       }
     };
-
-    fetchQuestions();
+    initExam();
   }, []);
 
-  const answeredCount = Object.keys(answers).length;
-  const totalQuestions = questions.length;
+  // 2. Anti-cheat: Disable right-click & copy
+  useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => e.preventDefault();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'v' || e.key === 'u')) {
+        e.preventDefault();
+        toast({ title: "Cảnh báo", description: "Hành động bị chặn để đảm bảo công bằng!" });
+      }
+    };
+    
+    document.addEventListener('contextmenu', handleContextMenu);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('contextmenu', handleContextMenu);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  // 3. Anti-cheat: Page Visibility
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden' && !isFinished) {
+        toast({
+          title: "Lưu ý tập trung!",
+          description: "Hệ thống ghi nhận bạn đã rời khỏi tab làm bài.",
+          variant: "destructive"
+        });
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, [isFinished]);
+
+  // 4. Timer Logic
+  useEffect(() => {
+    if (timeLeft <= 0 && !isFinished) {
+      handleSubmit();
+      return;
+    }
+    const timer = setInterval(() => setTimeLeft(prev => prev - 1), 1000);
+    return () => clearInterval(timer);
+  }, [timeLeft, isFinished]);
+
+  const formatTime = (seconds: number) => {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    return `${h > 0 ? h + ':' : ''}${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+  };
 
   const handleSelectOption = (questionId: string, optionIndex: number) => {
+    if (isFinished) return;
     setAnswers(prev => ({ ...prev, [questionId]: optionIndex }));
   };
 
   const handleSubmit = async () => {
-    if (totalQuestions === 0 || !db || !user) return;
-
-    if (answeredCount < totalQuestions) {
-      if (!confirm(`Bạn mới trả lời ${answeredCount}/${totalQuestions} câu. Bạn có chắc chắn muốn nộp bài?`)) {
-        return;
-      }
-    }
+    if (isSubmitting || isFinished || !user || !db) return;
 
     setIsSubmitting(true);
     try {
-      let finalScore = 0;
-      questions.forEach(q => {
-        if (answers[q.id] === q.correctAnswer) {
-          finalScore += q.points || 0;
-        }
-      });
+      // Gọi Server Action để chấm điểm (Bảo mật)
+      const result = await submitExamAction(answers);
       
-      finalScore = Math.round(finalScore * 10) / 10;
-
-      await addDoc(collection(db, 'KetQuaThi'), {
+      // Lưu kết quả vào Firestore
+      await addDoc(collection(db, 'exam_attempts'), {
         uid: user.uid,
+        examId: EXAM_CONFIG.examId,
         studentName: profile?.fullName,
         classGroup: profile?.classGroup,
-        score: finalScore,
-        totalQuestions,
-        answers,
+        score: result.score,
+        totalQuestions: questions.length,
+        status: 'completed',
         submittedAt: serverTimestamp(),
       });
 
-      if (finalScore > (profile?.highestScore || 0)) {
+      // Cập nhật kỷ lục cá nhân
+      if (result.score > (profile?.highestScore || 0)) {
         await updateDoc(doc(db, 'users', user.uid), {
-          highestScore: finalScore
+          highestScore: result.score
         });
         await refreshProfile();
       }
 
-      setScore(finalScore);
+      setFinalScore(result.score);
       setIsFinished(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       console.error("Submit error:", error);
-      toast({
-        title: "Lỗi nộp bài",
-        description: "Có lỗi xảy ra khi lưu kết quả vào 'KetQuaThi'.",
-        variant: "destructive"
-      });
+      toast({ title: "Lỗi", description: "Không thể nộp bài.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
@@ -120,28 +136,9 @@ export default function ExamPage() {
 
   if (loading) {
     return (
-      <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
+      <div className="h-[80vh] flex flex-col items-center justify-center gap-4">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
-        <p className="text-muted-foreground font-medium animate-pulse">Đang tải đề thi từ Firestore...</p>
-      </div>
-    );
-  }
-
-  if (questions.length === 0) {
-    return (
-      <div className="h-[60vh] flex flex-col items-center justify-center gap-6 text-center px-4">
-        <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center text-muted-foreground">
-          <AlertCircle className="w-10 h-10" />
-        </div>
-        <div className="space-y-2">
-          <h2 className="text-2xl font-bold">Chưa có dữ liệu đề thi</h2>
-          <p className="text-muted-foreground max-w-sm mx-auto">
-            Hệ thống không tìm thấy tài liệu trong bộ sưu tập 'DeThi' trên Firestore.
-          </p>
-        </div>
-        <Button onClick={() => window.location.reload()} variant="outline" className="rounded-xl">
-          <RefreshCw className="w-4 h-4 mr-2" /> Thử lại
-        </Button>
+        <p className="font-bold text-primary animate-pulse uppercase tracking-widest">Đang khởi tạo đề thi bảo mật...</p>
       </div>
     );
   }
@@ -149,99 +146,74 @@ export default function ExamPage() {
   if (isFinished) {
     return (
       <Celebration 
-        score={score} 
-        total={60} 
-        onRestart={() => {
-          setAnswers({});
-          setIsFinished(false);
-          window.location.reload();
-        }}
+        score={finalScore} 
+        total={EXAM_CONFIG.totalPoints} 
+        onRestart={() => router.push('/home')}
       />
     );
   }
 
-  const mcqQuestions = questions.filter(q => q.type === 'multiple-choice');
-  const skillQuestions = questions.filter(q => q.type === 'skill');
+  const answeredCount = Object.keys(answers).length;
+  const progress = (answeredCount / questions.length) * 100;
 
   return (
-    <div className="relative">
-      <ProgressBar current={answeredCount} total={totalQuestions} />
-      
-      <div className="pt-10 pb-32 max-w-3xl mx-auto space-y-8 animate-in fade-in duration-700">
-        <header className="space-y-4 px-4">
-          <div className="flex items-center gap-3 text-primary mb-2">
-            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <PenTool className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold uppercase tracking-tight">Hội thi Chỉ Huy Đội Giỏi</h1>
-              <p className="text-sm text-muted-foreground font-medium">Hệ thống: {totalQuestions} câu hỏi | Thang điểm: 60</p>
-            </div>
+    <div className="min-h-screen bg-slate-50 pb-40">
+      {/* Sticky Timer & Progress */}
+      <div className="fixed top-0 left-0 right-0 z-50">
+        <div className="bg-primary text-white p-3 shadow-md flex justify-between items-center md:px-12">
+          <div className="flex items-center gap-2">
+            <Timer className={`w-5 h-5 ${timeLeft < 300 ? 'text-yellow-300 animate-pulse' : ''}`} />
+            <span className="font-mono text-xl font-bold">{formatTime(timeLeft)}</span>
           </div>
-          
-          <Alert className="border-2 bg-accent/5 border-accent/20 rounded-2xl">
-            <AlertCircle className="h-5 w-5 text-accent" />
-            <AlertTitle className="text-accent font-bold">Lưu ý bài thi</AlertTitle>
-            <AlertDescription className="text-muted-foreground">
-              Dữ liệu được tải trực tiếp từ Cloud Firestore. Điểm số của bạn sẽ được lưu vào lịch sử rèn luyện.
-            </AlertDescription>
-          </Alert>
+          <div className="hidden md:block font-bold text-sm uppercase tracking-tighter">
+            {profile?.fullName} - {profile?.classGroup}
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase">Tiến độ:</span>
+            <span className="font-black">{answeredCount}/{questions.length}</span>
+          </div>
+        </div>
+        <div className="h-2 bg-slate-200">
+          <div 
+            className="h-full bg-secondary transition-all duration-500" 
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto pt-24 px-4 space-y-8">
+        <header className="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-primary">
+          <h1 className="text-2xl font-black text-primary uppercase">Hội thi Chỉ Huy Đội Giỏi 2026</h1>
+          <p className="text-muted-foreground text-sm font-medium mt-1">Lưu ý: Bạn không thể xem lại đáp án sau khi nộp bài. Hãy kiểm tra kỹ.</p>
         </header>
 
-        <div className="space-y-6 px-4">
-          {mcqQuestions.length > 0 && (
-            <>
-              <div className="bg-primary/5 p-4 rounded-xl border border-primary/10">
-                <h2 className="text-sm font-black text-primary uppercase tracking-widest">Phần 1: Kiến thức trắc nghiệm</h2>
-              </div>
-              {mcqQuestions.map((q, idx) => (
-                <QuestionCard
-                  key={q.id}
-                  index={idx}
-                  question={q.question}
-                  options={q.options}
-                  selectedOption={answers[q.id] ?? null}
-                  onSelect={(optIdx) => handleSelectOption(q.id, optIdx)}
-                  mediaUrl={q.mediaUrl}
-                  mediaType={q.mediaType}
-                />
-              ))}
-            </>
-          )}
-
-          {skillQuestions.length > 0 && (
-            <>
-              <div className="bg-accent/5 p-4 rounded-xl border border-accent/10 mt-12">
-                <h2 className="text-sm font-black text-accent uppercase tracking-widest">Phần 2: Kỹ năng Chỉ Huy</h2>
-              </div>
-              {skillQuestions.map((q, idx) => (
-                <QuestionCard
-                  key={q.id}
-                  index={idx + mcqQuestions.length}
-                  question={q.question}
-                  options={q.options}
-                  selectedOption={answers[q.id] ?? null}
-                  onSelect={(optIdx) => handleSelectOption(q.id, optIdx)}
-                  mediaUrl={q.mediaUrl}
-                  mediaType={q.mediaType}
-                />
-              ))}
-            </>
-          )}
+        <div className="space-y-6">
+          {questions.map((q, idx) => (
+            <QuestionCard
+              key={q.id}
+              index={idx}
+              question={q.question}
+              options={q.options}
+              selectedOption={answers[q.id] ?? null}
+              onSelect={(optIdx) => handleSelectOption(q.id, optIdx)}
+              mediaUrl={q.mediaUrl}
+              mediaType={q.mediaType}
+            />
+          ))}
         </div>
 
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-40 md:bottom-8">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-40">
           <Button 
             size="lg" 
             onClick={handleSubmit} 
             disabled={isSubmitting}
-            className="w-full h-14 rounded-2xl text-lg font-bold shadow-2xl celebration-gradient hover:scale-[1.02] transition-all border-4 border-white"
+            className="w-full h-16 rounded-2xl text-xl font-bold shadow-2xl youth-gradient hover:scale-[1.02] transition-all border-4 border-white"
           >
             {isSubmitting ? (
               <Loader2 className="w-6 h-6 animate-spin" />
             ) : (
               <>
-                <Send className="w-5 h-5 mr-2" />
+                <Send className="w-6 h-6 mr-2" />
                 NỘP BÀI THI
               </>
             )}

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -10,25 +9,18 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Award, Users, Loader2, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Award, Users, Loader2, Flag, ShieldCheck } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function LandingPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ name: '', className: '' });
-  const [configError, setConfigError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!authLoading && user) {
       router.push('/home');
-    }
-    
-    // Kiểm tra cấu hình Firebase
-    if (!auth) {
-      setConfigError("Hệ thống chưa nhận được mã API. Vui lòng nhấn nút 'Connect to Firebase' ở phía trên màn hình.");
     }
   }, [user, authLoading, router]);
 
@@ -36,20 +28,12 @@ export default function LandingPage() {
     e.preventDefault();
     
     if (!auth || !db) {
-      toast({
-        title: "Lỗi kết nối",
-        description: "Vui lòng kết nối Firebase trước khi bắt đầu.",
-        variant: "destructive"
-      });
+      toast({ title: "Lỗi", description: "Hệ thống chưa kết nối Firebase.", variant: "destructive" });
       return;
     }
 
     if (!formData.name || !formData.className) {
-      toast({
-        title: "Thông tin chưa đủ",
-        description: "Vui lòng nhập họ tên và lớp của bạn.",
-        variant: "destructive"
-      });
+      toast({ title: "Thiếu thông tin", description: "Vui lòng nhập đầy đủ Họ tên và Lớp.", variant: "destructive" });
       return;
     }
 
@@ -62,28 +46,15 @@ export default function LandingPage() {
         uid,
         fullName: formData.name,
         classGroup: formData.className,
+        role: 'student',
         highestScore: 0,
         createdAt: serverTimestamp(),
       });
 
-      toast({
-        title: "Định danh thành công",
-        description: `Chào mừng ${formData.name}, chúc bạn thi tốt!`
-      });
+      toast({ title: "Thành công", description: `Chào mừng ${formData.name}!` });
       router.push('/home');
     } catch (error: any) {
-      console.error("Auth error:", error);
-      let errorMsg = "Không thể khởi tạo phiên thi. Hãy đảm bảo Anonymous Auth đã được bật.";
-      
-      if (error.code === 'auth/admin-restricted-operation') {
-        errorMsg = "Lỗi: Bạn cần bật 'Anonymous Sign-in' trong Firebase Console -> Authentication.";
-      }
-      
-      toast({
-        title: "Lỗi hệ thống",
-        description: errorMsg,
-        variant: "destructive"
-      });
+      toast({ title: "Lỗi", description: "Không thể đăng nhập ẩn danh.", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -92,79 +63,62 @@ export default function LandingPage() {
   if (authLoading) return <div className="h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary w-10 h-10" /></div>;
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 min-h-[80vh] bg-background">
-      <div className="absolute top-0 left-0 w-full h-1/3 celebration-gradient clip-path-banner opacity-10 pointer-events-none" />
-      
-      <div className="w-full max-w-md space-y-4 relative z-10">
-        {configError && (
-          <Alert variant="destructive" className="border-2 bg-destructive/10 animate-in fade-in slide-in-from-top-2">
-            <AlertTriangle className="h-5 w-5" />
-            <AlertTitle className="font-bold uppercase text-xs">Yêu cầu kết nối</AlertTitle>
-            <AlertDescription className="space-y-3">
-              <p className="text-xs leading-relaxed">{configError}</p>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="w-full bg-white/50 h-8 text-[10px] font-bold" 
-                onClick={() => window.location.reload()}
-              >
-                <RefreshCw className="w-3 h-3 mr-2" /> THỬ TẢI LẠI TRANG
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )}
+    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-4">
+      <div className="w-full max-w-md space-y-8 relative">
+        <div className="text-center space-y-2">
+          <div className="w-24 h-24 bg-primary rounded-full flex items-center justify-center mx-auto shadow-xl border-4 border-white animate-bounce-soft">
+            <Flag className="w-12 h-12 text-white" />
+          </div>
+          <h1 className="text-4xl font-black text-primary uppercase tracking-tighter">Chỉ Huy Đội Giỏi</h1>
+          <p className="text-secondary-foreground font-bold text-lg uppercase">Liên Đội Trần Quang Khải</p>
+        </div>
 
-        <Card className="border-2 shadow-xl overflow-hidden">
-          <div className="h-2 celebration-gradient" />
-          <CardHeader className="text-center pt-8">
-            <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary animate-bounce-soft">
-              <Award className="w-10 h-10" />
-            </div>
-            <CardTitle className="text-3xl font-bold tracking-tight text-primary uppercase">
-              CHỈ HUY ĐỘI GIỎI
-            </CardTitle>
-            <CardDescription className="text-lg font-medium text-accent">
-              Hội thi Chỉ Huy Đội Giỏi năm 2026
-            </CardDescription>
+        <Card className="border-none shadow-2xl overflow-hidden rounded-3xl">
+          <div className="h-3 youth-gradient" />
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl font-bold">ĐĂNG NHẬP HỆ THỐNG</CardTitle>
+            <CardDescription>Nhập thông tin cá nhân để bắt đầu bài thi 90 phút</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleStart} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-semibold flex items-center gap-2">
+                <label className="text-sm font-bold flex items-center gap-2">
                   <Award className="w-4 h-4 text-primary" /> Họ và tên Đội viên
                 </label>
                 <Input 
-                  placeholder="Ví dụ: Nguyễn Văn A" 
+                  placeholder="Nguyễn Văn A" 
                   value={formData.name}
                   onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  className="h-12 border-2 focus-visible:ring-primary rounded-xl"
-                  disabled={!auth}
+                  className="h-14 border-2 rounded-2xl focus-visible:ring-primary"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold flex items-center gap-2">
+                <label className="text-sm font-bold flex items-center gap-2">
                   <Users className="w-4 h-4 text-primary" /> Lớp / Chi đội
                 </label>
                 <Input 
                   placeholder="Ví dụ: 9A1" 
                   value={formData.className}
                   onChange={e => setFormData(prev => ({ ...prev, className: e.target.value }))}
-                  className="h-12 border-2 focus-visible:ring-primary rounded-xl"
-                  disabled={!auth}
+                  className="h-14 border-2 rounded-2xl focus-visible:ring-primary"
                   required
                 />
               </div>
               <Button 
                 type="submit" 
-                className="w-full h-14 text-lg font-bold celebration-gradient hover:opacity-90 rounded-xl transition-all shadow-lg"
-                disabled={loading || !auth}
+                className="w-full h-16 text-xl font-black youth-gradient hover:opacity-90 rounded-2xl transition-all shadow-lg"
+                disabled={loading}
               >
-                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "VÀO HỆ THỐNG"}
+                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "VÀO THI NGAY"}
               </Button>
             </form>
           </CardContent>
         </Card>
+
+        <div className="flex justify-center items-center gap-2 text-muted-foreground text-xs font-bold uppercase tracking-widest">
+          <ShieldCheck className="w-4 h-4" /> Hệ thống bảo mật 2026
+        </div>
       </div>
     </div>
   );
