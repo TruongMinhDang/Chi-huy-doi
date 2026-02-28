@@ -51,3 +51,45 @@
 .progress-bar-fill {
   @apply h-full bg-primary transition-all duration-500 ease-out;
 }
+
+.gemini-gradient-text {
+  background: linear-gradient(
+    to right,
+    #4285f4,
+    #9b72cb,
+    #d96570,
+    #9b72cb,
+    #4285f4
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gemini-flow 4s linear infinite;
+}
+
+@keyframes gemini-flow {
+  from {
+    background-position: 0% center;
+  }
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confetti 5s ease-in infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

@@ -48,9 +48,9 @@ export const Celebration: React.FC<CelebrationProps> = ({ score, total, onRestar
           </div>
         </div>
 
-        <h1 className="text-4xl font-bold mb-2 font-headline text-foreground">XUẤT SẮC!</h1>
+        <h1 className="text-4xl font-bold mb-2 font-headline text-foreground uppercase">XUẤT SẮC!</h1>
         <p className="text-lg text-muted-foreground mb-8">
-          Bạn đã hoàn thành bài thi <span className="font-bold text-primary">Chỉ Huy Đội Giỏi 2026</span>
+          Bạn đã hoàn thành bài thi <span className="font-bold text-primary">Chỉ Huy Đội Giỏi</span>
         </p>
 
         <div className="grid grid-cols-2 gap-4 mb-8">
@@ -59,7 +59,7 @@ export const Celebration: React.FC<CelebrationProps> = ({ score, total, onRestar
             <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Câu đúng</div>
           </div>
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
-            <div className="text-3xl font-bold text-accent">{Math.round((score/total) * 10)}/10</div>
+            <div className="text-3xl font-bold text-accent">{total > 0 ? Math.round((score/total) * 10) : 0}/10</div>
             <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Điểm số</div>
           </div>
         </div>

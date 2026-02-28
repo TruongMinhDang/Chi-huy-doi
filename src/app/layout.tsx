@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Đội Trưởng Tài Ba 2026',
-  description: 'Trang web thi trực tuyến Chỉ Huy Đội Giỏi 2026',
+  title: 'CHỈ HUY ĐỘI GIỎI 2026',
+  description: 'Trang web thi trực tuyến Chỉ Huy Đội Giỏi - Sản phẩm của Liên Đội Trần Quang Khải',
 };
 
 export default function RootLayout({
@@ -18,8 +18,15 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased selection:bg-primary selection:text-white">
-        {children}
+      <body className="font-body antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
+        <main className="flex-grow">
+          {children}
+        </main>
+        <footer className="w-full py-6 bg-white/50 backdrop-blur-sm border-t border-border mt-auto">
+          <p className="text-center text-xs md:text-sm font-bold gemini-gradient-text px-4 leading-relaxed">
+            Sản phẩm chuyển đổi số của Liên Đội Trần Quang Khải — Bản quyền 2025 của Trương Minh Đăng, phát triển trên nền Firebase Studio
+          </p>
+        </footer>
       </body>
     </html>
   );

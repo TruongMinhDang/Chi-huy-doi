@@ -169,7 +169,7 @@ export const QuizApp = () => {
 
   if (step === 'register') {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+      <div className="flex items-center justify-center p-4 py-20 bg-background">
         <div className="absolute top-0 left-0 w-full h-1/3 celebration-gradient clip-path-banner opacity-10" />
         <Card className="w-full max-w-md border-2 shadow-xl relative z-10 overflow-hidden">
           <div className="h-2 celebration-gradient" />
@@ -177,11 +177,11 @@ export const QuizApp = () => {
             <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary animate-bounce-soft">
               <Award className="w-10 h-10" />
             </div>
-            <CardTitle className="text-3xl font-bold font-headline tracking-tight text-primary">
-              ĐỘI TRƯỞNG TÀI BA
+            <CardTitle className="text-3xl font-bold font-headline tracking-tight text-primary uppercase">
+              CHỈ HUY ĐỘI GIỎI
             </CardTitle>
             <CardDescription className="text-lg font-medium text-accent">
-              Hội thi Chỉ Huy Đội Giỏi 2026
+              Hội thi Chỉ Huy Đội Giỏi năm 2025
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -222,9 +222,6 @@ export const QuizApp = () => {
                 )}
               </Button>
             </form>
-            <p className="mt-6 text-center text-xs text-muted-foreground">
-              © 2026 Hội đồng Đội các cấp
-            </p>
           </CardContent>
         </Card>
       </div>
@@ -233,11 +230,11 @@ export const QuizApp = () => {
 
   if (step === 'quiz') {
     return (
-      <div className="min-h-screen pt-16 pb-32 px-4 md:px-8 max-w-4xl mx-auto">
+      <div className="pt-16 pb-40 px-4 md:px-8 max-w-4xl mx-auto">
         <ProgressBar current={answeredCount} total={questions.length} />
         
         <header className="mb-10 text-center">
-          <h2 className="text-2xl font-bold text-primary mb-1 uppercase tracking-tight">Bài Thi Trực Tuyến</h2>
+          <h2 className="text-2xl font-bold text-primary mb-1 uppercase tracking-tight">Hội Thi Chỉ Huy Đội Giỏi</h2>
           <div className="flex items-center justify-center gap-4 text-sm font-medium text-muted-foreground">
             <span className="flex items-center gap-1"><Award className="w-4 h-4" /> {user?.name}</span>
             <span className="w-1 h-1 bg-muted-foreground rounded-full" />
@@ -258,7 +255,7 @@ export const QuizApp = () => {
           ))}
         </div>
 
-        <div className="fixed bottom-0 left-0 right-0 p-6 bg-white/80 backdrop-blur-md border-t border-border shadow-2xl flex justify-center items-center gap-6">
+        <div className="fixed bottom-0 left-0 right-0 p-6 bg-white/80 backdrop-blur-md border-t border-border shadow-2xl flex justify-center items-center gap-6 z-40">
           <div className="hidden md:flex flex-col items-end">
             <span className="text-sm font-bold text-muted-foreground">Tiến độ</span>
             <span className="text-lg font-black text-primary">{answeredCount} / {questions.length}</span>
