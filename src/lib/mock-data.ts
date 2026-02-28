@@ -251,7 +251,7 @@ export const FULL_QUESTIONS_BANK = [
     correctAnswer: "VƯƠN MÌNH",
     mediaType: 'morse',
     morseCode: "...- ..- --- .-- -.   -- .. -. .... ..-. ",
-    placeholder: "Nhập bản dịch của bạn tại đây (Hệ thống chấp nhận Telex hoặc tiếng Việt có dấu)..."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-32',
@@ -259,7 +259,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "... .- .-- -..- -. / ... .- -. --. ..-.",
-    placeholder: "Nhập chuỗi Morse của bạn (Dùng dấu . và - , giữa hai từ dùng dấu / )..."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-33',
@@ -268,7 +268,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     mediaUrl: "https://picsum.photos/seed/pathmap/600/300",
     mediaType: 'image',
-    placeholder: "Trình bày hành trình phiêu lưu của bạn tại đây..."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-34',
@@ -276,7 +276,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "423651",
-    placeholder: "Ghi 6 chữ số liên tiếp tương ứng với thứ tự các dấu đường..."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-35',
@@ -286,7 +286,7 @@ export const FULL_QUESTIONS_BANK = [
     mediaUrl: "https://picsum.photos/seed/sky/600/300",
     mediaType: 'image',
     correctAnswer: "A-2; B-1; C-4; D-3",
-    placeholder: "Nhập đáp án ghép đôi: A-.... ; B-.... ; C-.... ; D-...."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-36',
@@ -295,7 +295,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     mediaUrl: "https://picsum.photos/seed/stars2/600/300",
     mediaType: 'image',
-    placeholder: "Trình bày các bước lý giải của bạn..."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-37',
@@ -303,7 +303,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "TRAN QUAN KHAI",
-    placeholder: "Nhập bản mã bạn giải được tại đây..."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-38',
@@ -311,7 +311,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 1,
     correctAnswer: "R",
-    placeholder: "Nhập một chữ cái duy nhất..."
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-39',
@@ -319,7 +319,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 1,
     correctAnswer: "TIA TO",
-    placeholder: "Nhập tên loại cây bạn tìm được..."
+    placeholder: "Nhập đáp án tại đây..."
   }
 ];
 

@@ -122,10 +122,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 <div className="h-[1px] flex-1 bg-[#e2e8f0]" />
               </div>
               <Textarea 
-                placeholder={placeholder || "Gõ câu trả lời của bạn tại đây..."}
+                placeholder={placeholder || "Nhập đáp án tại đây..."}
                 value={selectedOption || ""}
                 onChange={(e) => onSelect(e.target.value)}
-                className="min-h-[150px] rounded-2xl border bg-[#f8fafc] p-6 md:p-8 text-[18px] font-bold focus-visible:ring-blue-100 border-[#cbd5e1] focus:border-blue-500 transition-all resize-none shadow-inner leading-relaxed text-[#111111] placeholder:text-[#94a3b8]"
+                className="min-h-[150px] rounded-2xl border bg-[#f8fafc] p-6 md:p-8 text-[18px] font-bold focus-visible:ring-blue-100 border-[#cbd5e1] focus:border-blue-500 transition-all resize-none shadow-inner leading-relaxed text-[#111111] placeholder:text-[#64748b]"
               />
             </div>
           )}
