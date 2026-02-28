@@ -41,7 +41,7 @@ body {
   line-height: 1.6;
 }
 
-/* Ép toàn bộ màu chữ về đen sâu sắc nét, không dùng màu xám mờ */
+/* Ép toàn bộ màu chữ về đen sâu sắc nét, loại bỏ màu xám mờ để Bệ hạ dễ nhìn */
 .text-muted-foreground, .text-slate-400, .text-slate-500, .text-slate-600, .text-gray-500, .text-slate-700, .text-slate-800, p, span, div, label {
   color: #111111 !important;
   opacity: 1 !important;
