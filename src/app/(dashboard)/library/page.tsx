@@ -1,9 +1,10 @@
+
 "use client";
 
 import React from 'react';
 import { LIBRARY_DATA } from '@/lib/mock-data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MessageSquare, Flag, Compass, Star, ChevronRight } from 'lucide-react';
+import { MessageSquare, Flag, Compass, Star, BookOpen as BookIcon } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -20,34 +21,39 @@ const ICON_MAP: Record<string, any> = {
 
 export default function LibraryPage() {
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div>
-        <h1 className="text-3xl font-bold">Thư viện Ôn tập</h1>
-        <p className="text-muted-foreground">Tổng hợp kiến thức trọng tâm dành cho Chỉ Huy Đội.</p>
+    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700 max-w-5xl mx-auto pb-16">
+      <div className="space-y-2">
+        <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1 rounded-full text-[11px] font-bold text-emerald-600 tracking-wider uppercase">
+          Tài liệu huấn luyện
+        </div>
+        <h1 className="text-4xl font-black text-slate-900 tracking-tight">Thư viện Ôn tập</h1>
+        <p className="text-slate-500 font-medium italic text-lg">Tổng hợp kiến thức trọng tâm dành cho Chỉ Huy Đội Giỏi.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-8">
         {LIBRARY_DATA.map((item) => {
-          const Icon = ICON_MAP[item.icon] || BookOpen;
+          const Icon = ICON_MAP[item.icon] || BookIcon;
           return (
-            <Card key={item.id} className="overflow-hidden border-2 hover:border-primary transition-colors">
-              <CardHeader className="flex flex-row items-center gap-4 bg-muted/30">
-                <div className="p-3 rounded-2xl bg-white shadow-sm text-primary">
-                  <Icon className="w-6 h-6" />
+            <Card key={item.id} className="overflow-hidden border-none shadow-xl rounded-[2.5rem] bg-white transition-all hover:shadow-2xl hover:-translate-y-1">
+              <CardHeader className="flex flex-row items-center gap-6 p-8 md:p-10 bg-slate-50/50 border-b border-slate-100">
+                <div className="p-4 rounded-[1.5rem] youth-gradient text-white shadow-lg">
+                  <Icon className="w-8 h-8" />
                 </div>
-                <div>
-                  <CardTitle className="text-lg">{item.title}</CardTitle>
-                  <CardDescription>{item.description}</CardDescription>
+                <div className="space-y-1">
+                  <CardTitle className="text-2xl font-black text-slate-800 tracking-tight">{item.title}</CardTitle>
+                  <CardDescription className="text-slate-500 font-medium">{item.description}</CardDescription>
                 </div>
               </CardHeader>
-              <CardContent className="pt-6">
-                <Accordion type="single" collapsible>
+              <CardContent className="p-0">
+                <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="content" className="border-none">
-                    <AccordionTrigger className="hover:no-underline py-0 text-primary font-bold text-sm">
-                      Chi tiết tài liệu
+                    <AccordionTrigger className="px-8 md:px-10 py-6 hover:no-underline hover:bg-slate-50 transition-colors text-primary font-bold text-sm">
+                      Mở rộng kiến thức chi tiết
                     </AccordionTrigger>
-                    <AccordionContent className="pt-4 text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                      {item.content}
+                    <AccordionContent className="px-8 md:px-10 pb-10 pt-4">
+                      <div className="bg-slate-50 p-8 md:p-10 rounded-[2rem] border border-slate-100 text-slate-700 leading-relaxed whitespace-pre-wrap font-medium text-lg shadow-inner">
+                        {item.content}
+                      </div>
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
@@ -57,25 +63,5 @@ export default function LibraryPage() {
         })}
       </div>
     </div>
-  );
-}
-
-function BookOpen(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-    </svg>
   );
 }
