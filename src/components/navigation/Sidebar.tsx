@@ -20,10 +20,12 @@ export const Sidebar = () => {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-100 h-screen sticky top-0">
+    <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-100 h-screen sticky top-0 font-lexend">
       <div className="p-8">
-        <h1 className="text-xl font-black text-primary tracking-tight leading-tight">Chỉ Huy Đội Giỏi</h1>
-        <p className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-widest">Trần Quang Khải 2026</p>
+        <h1 className="text-xl font-bold text-emerald-600 tracking-tight leading-tight">Chỉ Huy Đội Giỏi</h1>
+        <p className="text-[10px] font-bold mt-1 tracking-widest">
+          <span className="text-blue-500">Trần Quang Khải</span> <span className="text-red-500">2026</span>
+        </p>
       </div>
       <nav className="flex-grow px-4 space-y-1">
         {NAV_ITEMS.map((item) => (
@@ -59,7 +61,7 @@ export const BottomNav = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 flex justify-around items-center h-20 px-4 z-50">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 flex justify-around items-center h-20 px-4 z-50 font-lexend">
       {NAV_ITEMS.map((item) => (
         <Link 
           key={item.href} 

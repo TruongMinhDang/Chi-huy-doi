@@ -43,7 +43,6 @@ export default function LandingPage() {
 
     setLoading(true);
     try {
-      // Kiểm tra xem số điện thoại đã tồn tại chưa để tránh thi 2 lần
       const usersRef = collection(db, 'users');
       const q = query(usersRef, where('phoneNumber', '==', formData.phone));
       const querySnapshot = await getDocs(q);
@@ -53,8 +52,6 @@ export default function LandingPage() {
           title: "Thông báo", 
           description: "Số điện thoại này đã được đăng ký. Hệ thống sẽ tiếp tục phiên làm việc trước đó.",
         });
-        // Ở đây chúng ta vẫn dùng signInAnonymously nhưng Firebase sẽ tự nhận diện nếu UID khớp
-        // Với Anonymous, nếu họ đổi trình duyệt họ sẽ là người mới, nhưng số điện thoại giúp Admin lọc trùng.
       }
 
       const userCredential = await signInAnonymously(auth);
@@ -83,15 +80,17 @@ export default function LandingPage() {
   if (authLoading) return <div className="h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary w-10 h-10" /></div>;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-4 font-lexend">
       <div className="w-full max-w-md space-y-10">
         <div className="text-center space-y-4">
           <div className="w-24 h-24 youth-gradient rounded-[2rem] flex items-center justify-center mx-auto shadow-2xl shadow-blue-200 animate-bounce-soft">
             <Flag className="w-12 h-12 text-white" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">Hội thi Chỉ Huy Đội Giỏi</h1>
-            <p className="text-slate-500 font-medium text-lg">Liên Đội Trần Quang Khải</p>
+            <h1 className="text-3xl font-bold text-emerald-600 tracking-tight">Chỉ Huy Đội Giỏi</h1>
+            <p className="text-lg font-medium">
+              <span className="text-blue-500">Trần Quang Khải</span> <span className="text-red-500">2026</span>
+            </p>
           </div>
         </div>
 
@@ -104,7 +103,7 @@ export default function LandingPage() {
             <form onSubmit={handleStart} className="space-y-6">
               <div className="space-y-2">
                 <label className="text-xs font-bold flex items-center gap-2 text-slate-500 ml-1">
-                  <Award className="w-4 h-4 text-primary" /> Họ và tên Đội viên
+                  <Award className="w-4 h-4 text-emerald-500" /> Họ và tên Đội viên
                 </label>
                 <Input 
                   placeholder="Ví dụ: Nguyễn Văn A" 
@@ -116,7 +115,7 @@ export default function LandingPage() {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold flex items-center gap-2 text-slate-500 ml-1">
-                  <Users className="w-4 h-4 text-primary" /> Lớp / Chi đội
+                  <Users className="w-4 h-4 text-emerald-500" /> Lớp / Chi đội
                 </label>
                 <Input 
                   placeholder="Ví dụ: 9A1" 
@@ -128,7 +127,7 @@ export default function LandingPage() {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold flex items-center gap-2 text-slate-500 ml-1">
-                  <Phone className="w-4 h-4 text-primary" /> Số điện thoại
+                  <Phone className="w-4 h-4 text-emerald-500" /> Số điện thoại
                 </label>
                 <Input 
                   placeholder="Để nhận kết quả và liên hệ" 
