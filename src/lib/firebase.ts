@@ -3,7 +3,7 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 
-// Cấu hình Firebase "Thánh chỉ" đã được cập nhật chính xác
+// Cấu hình Firebase đồng bộ hóa với Thánh chỉ
 const firebaseConfig = {
   apiKey: "AIzaSyCASPwnEieEtq6oyGohQsPqllrz8Fi8_TQ",
   authDomain: "studio-8377614755-9d783.firebaseapp.com",
@@ -14,10 +14,10 @@ const firebaseConfig = {
 };
 
 // Khởi tạo các thực thể
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(app);
-const auth = getAuth(app);
-const storage = getStorage(app);
+export const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+export const db = getFirestore(app);
+export const auth = getAuth(app);
+export const storage = getStorage(app);
 
-export { app, db, auth, storage, firebaseConfig };
+export { firebaseConfig };
 export const isConfigValid = true;

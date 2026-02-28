@@ -12,7 +12,7 @@ const firebaseConfig = {
   appId: "1:13198366064:web:54cf1f2053fd4f70d6abb5"
 };
 
-// Khởi tạo và xuất app cho Bệ hạ
+// Khởi tạo và xuất app cho Bệ hạ theo đúng Thánh chỉ
 export const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 export const db = getFirestore(app);
 export const auth = getAuth(app);
