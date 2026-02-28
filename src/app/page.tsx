@@ -96,36 +96,36 @@ export default function LandingPage() {
         <Card className="border-none shadow-xl rounded-[2rem] overflow-hidden bg-white">
           <CardHeader className="text-center pt-10 pb-4">
             <CardTitle className="text-lg font-bold text-[#111111]">Đăng nhập dự thi</CardTitle>
-            <CardDescription className="text-slate-400 font-medium">Vui lòng nhập đúng thông tin để ghi nhận kết quả</CardDescription>
+            <CardDescription className="text-slate-500 font-medium">Vui lòng nhập đúng thông tin để ghi nhận kết quả</CardDescription>
           </CardHeader>
           <CardContent className="px-8 pb-10">
             <form onSubmit={handleStart} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-[13px] font-bold flex items-center gap-2 text-slate-500 ml-1">
+                <label className="text-[13px] font-bold flex items-center gap-2 text-slate-600 ml-1">
                   <Award className="w-4 h-4 text-emerald-500" /> Họ và tên Đội viên
                 </label>
                 <Input 
                   placeholder="Ví dụ: Nguyễn Văn A" 
                   value={formData.name}
                   onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-medium"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-bold text-slate-800"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[13px] font-bold flex items-center gap-2 text-slate-500 ml-1">
+                <label className="text-[13px] font-bold flex items-center gap-2 text-slate-600 ml-1">
                   <Users className="w-4 h-4 text-emerald-500" /> Lớp / Chi đội
                 </label>
                 <Input 
                   placeholder="Ví dụ: 9A1" 
                   value={formData.className}
                   onChange={e => setFormData(prev => ({ ...prev, className: e.target.value }))}
-                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-medium"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-bold text-slate-800"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[13px] font-bold flex items-center gap-2 text-slate-500 ml-1">
+                <label className="text-[13px] font-bold flex items-center gap-2 text-slate-600 ml-1">
                   <Phone className="w-4 h-4 text-emerald-500" /> Số điện thoại
                 </label>
                 <Input 
@@ -133,7 +133,7 @@ export default function LandingPage() {
                   type="tel"
                   value={formData.phone}
                   onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-medium"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-bold text-slate-800"
                   required
                 />
               </div>
@@ -148,7 +148,7 @@ export default function LandingPage() {
           </CardContent>
         </Card>
 
-        <div className="flex justify-center items-center gap-2 text-slate-400 text-[13px] font-medium">
+        <div className="flex justify-center items-center gap-2 text-slate-600 text-[13px] font-bold">
           <ShieldCheck className="w-4 h-4 text-green-500" /> Bảo mật thông tin thí sinh
         </div>
       </div>

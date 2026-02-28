@@ -130,12 +130,12 @@ export default function ExamPage() {
 
   if (loading) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center gap-8 bg-slate-50">
+      <div className="h-screen flex flex-col items-center justify-center gap-8 bg-white">
         <div className="relative w-20 h-20">
           <div className="absolute inset-0 rounded-full border-4 border-emerald-100 border-t-emerald-500 animate-spin" />
           <div className="absolute inset-4 rounded-full border-4 border-blue-100 border-t-blue-500 animate-spin" style={{ animationDirection: 'reverse' }} />
         </div>
-        <p className="font-bold text-slate-500 animate-pulse">Đang chuẩn bị đề thi...</p>
+        <p className="font-bold text-slate-800 animate-pulse">Đang chuẩn bị đề thi...</p>
       </div>
     );
   }
@@ -154,20 +154,20 @@ export default function ExamPage() {
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col relative font-sans">
-      <header className="bg-white/90 backdrop-blur-xl border-b h-16 md:h-20 flex items-center justify-between px-4 md:px-12 sticky top-0 z-50 shadow-sm">
+    <div className="min-h-screen bg-[#f0f4f8] flex flex-col relative font-sans">
+      <header className="bg-white/95 backdrop-blur-xl border-b h-16 md:h-20 flex items-center justify-between px-4 md:px-12 sticky top-0 z-50 shadow-md">
         <div className="flex items-center gap-4 md:gap-8">
-          <div className="hidden sm:flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-lg text-[11px] font-bold text-emerald-600 border border-emerald-100">
+          <div className="hidden sm:flex items-center gap-2 bg-emerald-100 px-3 py-1.5 rounded-lg text-[11px] font-bold text-emerald-700 border border-emerald-200">
             <Wifi className="w-3.5 h-3.5" />
-            <span className="tracking-wide">Đang trực tuyến</span>
+            <span className="tracking-wide">ĐANG TRỰC TUYẾN</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] font-bold text-slate-400">Tiến độ</span>
-            <span className="text-lg font-bold text-slate-700">{answeredCount}/{questions.length}</span>
+            <span className="text-[10px] font-bold text-slate-600">TIẾN ĐỘ</span>
+            <span className="text-lg font-black text-slate-900">{answeredCount}/{questions.length}</span>
           </div>
         </div>
         
-        <div className="flex items-center gap-3 bg-red-50 text-red-600 px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-lg md:text-2xl border border-red-100 shadow-md">
+        <div className="flex items-center gap-3 bg-red-100 text-red-700 px-4 md:px-6 py-2 md:py-3 rounded-xl font-black text-lg md:text-2xl border border-red-200 shadow-md">
           <Timer className="w-5 h-5 md:w-6 md:h-6 animate-pulse" />
           <span className="font-mono tabular-nums">{formatTime(timeLeft)}</span>
         </div>
@@ -189,51 +189,51 @@ export default function ExamPage() {
             placeholder={currentQuestion.placeholder}
           />
           
-          <div className="flex justify-between items-center bg-white p-4 rounded-2xl border shadow-lg">
+          <div className="flex justify-between items-center bg-white p-4 rounded-2xl border-2 border-slate-200 shadow-lg">
             <Button 
               variant="outline" 
-              className="rounded-xl h-10 md:h-12 px-4 md:px-6 font-bold border-2 border-slate-100 text-slate-500 hover:bg-slate-50"
+              className="rounded-xl h-10 md:h-12 px-4 md:px-6 font-black border-2 border-slate-200 text-slate-700 hover:bg-slate-50"
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setCurrentIndex(prev => Math.max(0, prev - 1));
               }} 
               disabled={currentIndex === 0}
             >
-              <ChevronLeft className="w-4 h-4 mr-2" /> Quay lại
+              <ChevronLeft className="w-4 h-4 mr-2" /> QUAY LẠI
             </Button>
             
             <div className="hidden sm:flex gap-1.5">
               {questions.map((_, idx) => (
-                <div key={idx} className={cn("h-1 rounded-full transition-all duration-500", currentIndex === idx ? "w-6 youth-gradient" : "w-1 bg-slate-100")} />
+                <div key={idx} className={cn("h-1.5 rounded-full transition-all duration-500", currentIndex === idx ? "w-8 youth-gradient" : "w-2 bg-slate-200")} />
               ))}
             </div>
 
             <Button 
-              className="rounded-xl h-10 md:h-12 px-4 md:px-6 font-bold youth-gradient border-none text-white hover:opacity-90 transition-all shadow-md"
+              className="rounded-xl h-10 md:h-12 px-4 md:px-6 font-black youth-gradient border-none text-white hover:opacity-90 transition-all shadow-md"
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1));
               }} 
               disabled={currentIndex === questions.length - 1}
             >
-              Tiếp theo <ChevronRight className="w-4 h-4 ml-2" />
+              TIẾP THEO <ChevronRight className="w-4 h-4 ml-2" />
             </Button>
           </div>
         </div>
 
         <aside className="lg:col-span-1">
-          <div className="bg-white p-5 md:p-6 rounded-[2rem] border shadow-xl space-y-5 lg:sticky lg:top-24">
+          <div className="bg-white p-5 md:p-6 rounded-[2rem] border-2 border-slate-200 shadow-xl space-y-5 lg:sticky lg:top-24">
             <Button 
               onClick={handleSubmit} 
               disabled={isSubmitting}
-              className="w-full h-12 md:h-14 rounded-2xl text-base font-bold youth-gradient border-none text-white hover:scale-[1.02] active:scale-95 transition-all shadow-lg"
+              className="w-full h-12 md:h-14 rounded-2xl text-base font-black youth-gradient border-none text-white hover:scale-[1.02] active:scale-95 transition-all shadow-lg"
             >
-              {isSubmitting ? <Loader2 className="animate-spin" /> : "Nộp bài ngay"}
+              {isSubmitting ? <Loader2 className="animate-spin" /> : "NỘP BÀI NGAY"}
             </Button>
 
             <div className="space-y-3">
-              <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-1">Danh sách câu hỏi</h4>
-              <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[300px] overflow-y-auto p-1 custom-scrollbar">
+              <h4 className="text-[11px] font-black text-slate-700 uppercase tracking-widest px-1">Danh sách câu hỏi</h4>
+              <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[350px] overflow-y-auto p-1 custom-scrollbar">
                 {questions.map((q, idx) => {
                   const isAnswered = answers[q.id] !== undefined && answers[q.id] !== "";
                   const isActive = currentIndex === idx;
@@ -245,12 +245,12 @@ export default function ExamPage() {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
                       className={cn(
-                        "w-full aspect-square rounded-lg flex items-center justify-center text-[11px] font-bold transition-all border-2",
+                        "w-full aspect-square rounded-lg flex items-center justify-center text-[12px] font-black transition-all border-2",
                         isActive 
-                          ? "border-blue-400 youth-gradient text-white shadow-md scale-105 z-10" 
+                          ? "border-blue-600 youth-gradient text-white shadow-md scale-105 z-10" 
                           : isAnswered 
-                            ? "border-emerald-100 bg-emerald-50 text-emerald-600" 
-                            : "border-slate-50 bg-white text-slate-300 hover:border-slate-200"
+                            ? "border-emerald-500 bg-emerald-50 text-emerald-700" 
+                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
                       )}
                     >
                       {idx + 1}
@@ -260,12 +260,12 @@ export default function ExamPage() {
               </div>
             </div>
 
-            <div className="bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+            <div className="bg-amber-100 p-3 rounded-xl border-2 border-amber-200">
               <div className="flex gap-2">
-                <ShieldAlert className="w-4 h-4 text-amber-500 shrink-0" />
+                <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0" />
                 <div className="space-y-0.5">
-                  <p className="text-[10px] font-bold text-amber-800 uppercase">An toàn</p>
-                  <p className="text-[10px] text-amber-700/80 leading-tight font-medium">
+                  <p className="text-[10px] font-black text-amber-900 uppercase">AN TOÀN</p>
+                  <p className="text-[10px] text-amber-800 leading-tight font-bold">
                     Mọi hành động bất thường sẽ được hệ thống ghi nhận.
                   </p>
                 </div>
