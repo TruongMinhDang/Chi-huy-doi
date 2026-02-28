@@ -18,7 +18,7 @@ let db: Firestore | undefined;
 let auth: Auth | undefined;
 let storage: FirebaseStorage | undefined;
 
-const isConfigValid = !!(firebaseConfig.apiKey && firebaseConfig.apiKey !== "undefined");
+const isConfigValid = !!(firebaseConfig.apiKey && firebaseConfig.apiKey !== "undefined" && firebaseConfig.apiKey !== "");
 
 try {
   if (isConfigValid) {
@@ -26,11 +26,9 @@ try {
     db = getFirestore(app);
     auth = getAuth(app);
     storage = getStorage(app);
-  } else {
-    console.warn("Firebase configuration is missing or incomplete.");
   }
 } catch (error) {
   console.error("Firebase initialization failed:", error);
 }
 
-export { db, auth, storage };
+export { db, auth, storage, isConfigValid };

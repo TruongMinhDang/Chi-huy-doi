@@ -136,7 +136,7 @@ export default function ExamPage() {
         <div className="space-y-2">
           <h2 className="text-2xl font-bold">Chưa có dữ liệu đề thi</h2>
           <p className="text-muted-foreground max-w-sm mx-auto">
-            Hệ thống không tìm thấy tài liệu trong bộ sưu tập 'DeThi'. Vui lòng thêm câu hỏi vào Firestore.
+            Hệ thống không tìm thấy tài liệu trong bộ sưu tập 'DeThi' trên Firestore.
           </p>
         </div>
         <Button onClick={() => window.location.reload()} variant="outline" className="rounded-xl">
@@ -168,7 +168,7 @@ export default function ExamPage() {
       <ProgressBar current={answeredCount} total={totalQuestions} />
       
       <div className="pt-10 pb-32 max-w-3xl mx-auto space-y-8 animate-in fade-in duration-700">
-        <header className="space-y-4">
+        <header className="space-y-4 px-4">
           <div className="flex items-center gap-3 text-primary mb-2">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
               <PenTool className="w-6 h-6" />
@@ -188,7 +188,7 @@ export default function ExamPage() {
           </Alert>
         </header>
 
-        <div className="space-y-6">
+        <div className="space-y-6 px-4">
           {mcqQuestions.length > 0 && (
             <>
               <div className="bg-primary/5 p-4 rounded-xl border border-primary/10">
@@ -202,6 +202,8 @@ export default function ExamPage() {
                   options={q.options}
                   selectedOption={answers[q.id] ?? null}
                   onSelect={(optIdx) => handleSelectOption(q.id, optIdx)}
+                  mediaUrl={q.mediaUrl}
+                  mediaType={q.mediaType}
                 />
               ))}
             </>
@@ -220,6 +222,8 @@ export default function ExamPage() {
                   options={q.options}
                   selectedOption={answers[q.id] ?? null}
                   onSelect={(optIdx) => handleSelectOption(q.id, optIdx)}
+                  mediaUrl={q.mediaUrl}
+                  mediaType={q.mediaType}
                 />
               ))}
             </>

@@ -14,6 +14,8 @@ export interface Question {
   correctAnswer: number;
   type: 'multiple-choice' | 'skill';
   points: number;
+  mediaUrl?: string; // Link ảnh hoặc âm thanh từ Firebase Storage
+  mediaType?: 'image' | 'audio' | 'none';
 }
 
 export interface ExamResult {
