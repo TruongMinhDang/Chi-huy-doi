@@ -1,3 +1,4 @@
+
 export const FULL_QUESTIONS_BANK = [
   // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU - 30 ĐIỂM) ---
   {
@@ -265,7 +266,7 @@ export const FULL_QUESTIONS_BANK = [
     question: "Dựa vào các dấu đường trên sơ đồ (Bắt đầu -> Đi thẳng -> Rẽ trái -> Nguy hiểm -> Có nước -> Đích), hãy dùng ngôn từ văn học phiêu lưu để thuật lại hành trình này.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/pathmap/600/300",
+    mediaUrl: "https://picsum.photos/seed/trailmarks2026/800/400",
     mediaType: 'image',
     placeholder: "Nhập đáp án tại đây..."
   },
@@ -282,7 +283,7 @@ export const FULL_QUESTIONS_BANK = [
     question: "Hãy ghép đôi hình ảnh và tên chòm sao (A-Sao Bắc Cực, B-Đại Hùng, C-Thiên Hậu, D-Thần Nông). Trình bày theo mẫu: A-2; B-1; C-4; D-3.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/sky/600/300",
+    mediaUrl: "https://picsum.photos/seed/sky2026/800/400",
     mediaType: 'image',
     correctAnswer: "A-2; B-1; C-4; D-3",
     placeholder: "Nhập đáp án tại đây..."
@@ -292,7 +293,7 @@ export const FULL_QUESTIONS_BANK = [
     question: "Lý giải phương pháp tìm hướng Bắc từ chòm sao Đại Hùng.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/stars2/600/300",
+    mediaUrl: "https://picsum.photos/seed/stars2026/800/400",
     mediaType: 'image',
     placeholder: "Nhập đáp án tại đây..."
   },

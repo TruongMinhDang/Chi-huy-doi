@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "trail-signs",
+      "description": "Sơ đồ dấu đường dã ngoại cho Câu 33",
+      "imageUrl": "https://images.unsplash.com/photo-1659269742741-ce6cd5780a73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0cmFpbCUyMHNpZ25zfGVufDB8fHx8MTc3MjI2Mzk5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trail signs"
+    },
+    {
+      "id": "constellations",
+      "description": "Bản đồ các chòm sao cho Câu 35, 36",
+      "imageUrl": "https://images.unsplash.com/photo-1505058973757-218152711af3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb25zdGVsbGF0aW9ucyUyMHN0YXJzfGVufDB8fHx8MTc3MjI2Mzk5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "constellations stars"
+    }
+  ]
 }

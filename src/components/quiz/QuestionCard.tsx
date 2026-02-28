@@ -2,11 +2,13 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { CheckCircle2, FileText, Star } from 'lucide-react';
 import { MorseAudioPlayer } from './MorseAudioPlayer';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface QuestionCardProps {
   question: string;
@@ -36,6 +38,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   type,
   placeholder,
 }) => {
+  // Tìm hint từ placeholder system nếu có
+  const placeholderInfo = PlaceHolderImages.find(img => img.imageUrl === mediaUrl);
+  const imageHint = placeholderInfo?.imageHint || "exam illustration";
+
   return (
     <Card className="w-full border-none shadow-lg rounded-[2rem] overflow-hidden bg-white min-h-[450px] flex flex-col transition-all duration-700 animate-in fade-in zoom-in-95">
       <CardContent className="p-6 md:p-10 flex-1">
@@ -62,18 +68,22 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               <MorseAudioPlayer code={morseCode} />
             )}
 
-            {mediaUrl && mediaType && mediaType !== 'none' && mediaType !== 'morse' && (
-              <div className="bg-[#f8fafc] rounded-2xl p-4 border border-blue-50 flex justify-center overflow-hidden">
-                {mediaType === 'image' && (
-                  <img 
-                    src={mediaUrl} 
-                    alt="Minh họa" 
-                    className="max-h-[300px] w-auto rounded-xl shadow-md object-contain bg-white" 
-                  />
-                )}
-                {mediaType === 'audio' && (
-                  <audio controls className="w-full max-w-md"><source src={mediaUrl} /></audio>
-                )}
+            {mediaUrl && mediaType === 'image' && (
+              <div className="bg-white rounded-2xl p-4 border border-slate-100 flex justify-center overflow-hidden shadow-inner">
+                <Image 
+                  src={mediaUrl} 
+                  alt="Minh họa câu hỏi" 
+                  width={800}
+                  height={400}
+                  data-ai-hint={imageHint}
+                  className="max-h-[400px] w-auto rounded-xl shadow-md object-contain" 
+                />
+              </div>
+            )}
+            
+            {mediaUrl && mediaType === 'audio' && (
+              <div className="bg-[#f8fafc] rounded-2xl p-8 border border-blue-50 flex justify-center">
+                <audio controls className="w-full max-w-md"><source src={mediaUrl} /></audio>
               </div>
             )}
           </div>
@@ -81,7 +91,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {type === 'multiple-choice' && options ? (
             <div className="grid gap-3 md:gap-4 mt-4">
               {options.map((option, idx) => {
-                // So sánh bằng nội dung text thay vì index để hỗ trợ xáo trộn
                 const isSelected = selectedOption === option;
                 const label = String.fromCharCode(65 + idx);
                 return (
@@ -92,7 +101,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       "group relative w-full text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 flex items-center gap-4",
                       isSelected 
                         ? "border-blue-500 bg-blue-50 shadow-md" 
-                        : "border-[#e2e8f0] bg-white hover:border-blue-300 hover:shadow-md"
+                        : "border-[#cbd5e1] bg-white hover:border-blue-300 hover:shadow-md"
                     )}
                   >
                     <div className={cn(
@@ -105,7 +114,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     </div>
                     <span className={cn(
                       "font-bold text-[17px] transition-colors flex-1 leading-snug",
-                      isSelected ? "text-blue-900" : "text-[#222222]"
+                      isSelected ? "text-blue-900" : "text-[#111111]"
                     )}>{option}</span>
                     {isSelected && (
                       <CheckCircle2 className="w-6 h-6 text-blue-600 animate-in zoom-in duration-500" />
