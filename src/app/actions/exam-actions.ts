@@ -14,7 +14,7 @@ function shuffle<T>(array: T[]): T[] {
 }
 
 export async function getExamQuestions(): Promise<Question[]> {
-  // 1. Phân loại câu hỏi
+  // 1. Phân loại câu hỏi: Chỉ xáo trộn trắc nghiệm
   const mcqs = FULL_QUESTIONS_BANK.filter(q => q.type === 'multiple-choice');
   const skills = FULL_QUESTIONS_BANK.filter(q => q.type !== 'multiple-choice');
 
@@ -30,7 +30,7 @@ export async function getExamQuestions(): Promise<Question[]> {
     return question;
   });
 
-  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (giữ nguyên thứ tự)
+  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (giữ nguyên thứ tự cố định ở cuối)
   return [...processedMcqs, ...skills];
 }
 
@@ -41,7 +41,7 @@ export async function submitExamAction(answers: Record<string, any>) {
     const userAnswer = answers[q.id];
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
-    // Logic chấm điểm cho các câu trắc nghiệm (so sánh theo nội dung văn bản)
+    // Logic chấm điểm cho các câu trắc nghiệm (so sánh theo nội dung văn bản để chống xáo trộn)
     if (q.type === 'multiple-choice') {
       const correctText = q.options![q.correctAnswer as number];
       if (userAnswer === correctText) {
@@ -50,7 +50,7 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // Logic chấm điểm Partial Grading cho Câu 31 (VƯƠN MÌNH)
+    // [CÂU 31] - VƯƠN MÌNH - Chấm điểm 3 mức (4 - 3 - 2 điểm)
     if (q.id === 'skill-31') {
       const ans = String(userAnswer).trim().toUpperCase();
       if (ans === "VƯƠN MÌNH") {
@@ -65,16 +65,13 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // Logic chấm điểm Partial Grading cho Câu 32 (SẴN SÀNG)
+    // [CÂU 32] - SẴN SÀNG - Chấm điểm 3 mức (4 - 3 - 2 điểm)
     if (q.id === 'skill-32') {
-      const ans = String(userAnswer).trim();
-      const upperAns = ans.toUpperCase();
-
-      if (ans === "... .- .-- -..- -. / ... .- -. --. ..-." || 
-          ans === "... .- .-- -. -..- / ... .- -. --. ..-.") {
+      const ans = String(userAnswer).trim().toUpperCase();
+      if (ans === "... .- .-- -..- -. / ... .- -. --. ..-." || ans === "... .- .-- -. -..- / ... .- -. --. ..-.") {
         score += 4;
       } 
-      else if (upperAns.includes("SAWXN") || upperAns.includes("SANGF") || upperAns === "SA WX N / S A N G F" || upperAns === "SẴN SÀNG") {
+      else if (ans.includes("SAWXN") || ans.includes("SANGF") || ans === "SA WX N / S A N G F") {
         score += 3;
       }
       else if (ans === "... .- -. / ... .- -. --.") {

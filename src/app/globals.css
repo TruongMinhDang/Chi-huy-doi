@@ -15,13 +15,13 @@
     --secondary: 262 83% 58%;
     --secondary-foreground: 210 40% 98%;
     --muted: 210 40% 96%;
-    --muted-foreground: 222 47% 20%; /* Xám đen đậm hơn */
+    --muted-foreground: 222 47% 7%; /* Ép về đen sâu */
     --accent: 217 89% 61%;
     --accent-foreground: 222 47% 7%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 80%; /* Viền đậm hơn */
-    --input: 214 32% 80%;
+    --border: 214 32% 60%; /* Viền đậm rõ rệt */
+    --input: 214 32% 60%;
     --ring: 217 89% 61%;
     --radius: 1.25rem;
   }
@@ -36,16 +36,27 @@
 }
 
 body {
+  /* Font chữ Gemini/System-ui siêu sắc nét */
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  color: #222222; /* Màu đen sâu cho nội dung */
+  color: #111111; /* Màu đen sâu tuyệt đối */
   background-color: #f0f4f8;
   font-size: 18px;
   line-height: 1.6;
 }
 
-/* Gemini Gradient */
+/* Loại bỏ hoàn toàn các màu xám mờ khó nhìn */
+.text-muted-foreground, .text-slate-400, .text-slate-500 {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+.border-slate-200, .border-slate-100 {
+  border-color: #94a3b8 !important;
+}
+
+/* Dải màu Gemini đặc trưng */
 .youth-gradient {
   background: linear-gradient(74deg, #4285f4 0%, #9b72cb 45%, #d96570 100%);
 }
@@ -83,20 +94,7 @@ body {
   animation: confetti 5s ease-in infinite;
 }
 
-/* Loại bỏ hoàn toàn các màu xám mờ */
-.text-muted-foreground {
-  color: #222222 !important;
-}
-
-.text-slate-400, .text-slate-500 {
-  color: #333333 !important; /* Đậm hơn rõ rệt */
-}
-
-.border-slate-200 {
-  border-color: #94a3b8 !important; /* Đậm hơn */
-}
-
-/* Custom scrollbar black */
+/* Thanh cuộn đen đậm chuyên nghiệp */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -109,4 +107,15 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #333333;
+}
+
+/* Lớp phủ an toàn cho BottomNav */
+.pb-safe {
+  padding-bottom: 120px;
+}
+
+/* Tăng độ đậm cho Placeholder */
+::placeholder {
+  color: #888888 !important;
+  font-weight: bold;
 }
