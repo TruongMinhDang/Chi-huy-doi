@@ -14,7 +14,7 @@ function shuffle<T>(array: T[]): T[] {
 }
 
 export async function getExamQuestions(): Promise<Question[]> {
-  // 1. Xáo trộn thứ tự câu hỏi
+  // 1. Xáo trộn thứ tự 39 câu hỏi
   const shuffledQuestions = shuffle(FULL_QUESTIONS_BANK);
 
   // 2. Xáo trộn thứ tự các phương án trả lời cho từng câu trắc nghiệm
@@ -34,7 +34,7 @@ export async function submitExamAction(answers: Record<string, any>) {
     const userAnswer = answers[q.id];
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
-    // Logic chấm điểm cho các câu trắc nghiệm (so sánh theo nội dung text thay vì index vì đã xáo trộn)
+    // Logic chấm điểm cho các câu trắc nghiệm (so sánh theo nội dung text thay vì index)
     if (q.type === 'multiple-choice') {
       const correctText = q.options![q.correctAnswer as number];
       if (userAnswer === correctText) {
@@ -43,35 +43,35 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // Logic chấm điểm cho Câu 31 (skill-31) - Nghe Morse "VƯƠN MÌNH"
+    // Logic chấm điểm Partial Grading cho Câu 31 (skill-31) - Nghe Morse "VƯƠN MÌNH"
     if (q.id === 'skill-31') {
       const ans = String(userAnswer).trim().toUpperCase();
       if (ans === "VƯƠN MÌNH") {
-        score += 4;
+        score += 4; // Mức 4: Tiếng Việt chuẩn
       } 
       else if (ans === "VUOWN MINHF" || ans === "VUONW MINHF") {
-        score += 3;
+        score += 3; // Mức 3: Telex chuẩn
       }
       else if (ans === "VUON MINH") {
-        score += 2;
+        score += 2; // Mức 2: Không dấu
       }
       return;
     }
 
-    // Logic chấm điểm cho Câu 32 (skill-32) - Gõ Morse "SẴN SÀNG"
+    // Logic chấm điểm Partial Grading cho Câu 32 (skill-32) - Gõ Morse "SẴN SÀNG"
     if (q.id === 'skill-32') {
       const ans = String(userAnswer).trim();
       const upperAns = ans.toUpperCase();
 
       if (ans === "... .- .-- -..- -. / ... .- -. --. ..-." || 
           ans === "... .- .-- -. -..- / ... .- -. --. ..-.") {
-        score += 4;
+        score += 4; // Mức 4: Morse có dấu chuẩn
       } 
       else if (upperAns.includes("SAWXN") || upperAns.includes("SANGF") || upperAns === "SA WX N / S A N G F" || upperAns === "SẴN SÀNG") {
-        score += 3;
+        score += 3; // Mức 3: Gõ Telex
       }
       else if (ans === "... .- -. / ... .- -. --.") {
-        score += 2;
+        score += 2; // Mức 2: Morse không dấu
       }
       return;
     }

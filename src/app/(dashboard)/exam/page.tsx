@@ -154,7 +154,7 @@ export default function ExamPage() {
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="min-h-screen bg-[#f0f4f8] flex flex-col relative font-sans">
+    <div className="min-h-screen bg-[#f0f4f8] flex flex-col relative">
       <header className="bg-white/95 backdrop-blur-xl border-b h-16 md:h-20 flex items-center justify-between px-4 md:px-12 sticky top-0 z-50 shadow-md">
         <div className="flex items-center gap-4 md:gap-8">
           <div className="hidden sm:flex items-center gap-2 bg-emerald-100 px-3 py-1.5 rounded-lg text-[11px] font-bold text-emerald-700 border border-emerald-200">
@@ -173,6 +173,7 @@ export default function ExamPage() {
         </div>
       </header>
 
+      {/* Main container với mb-32 để không bị BottomNav che khuất */}
       <main className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6 md:gap-8 mb-32">
         <div className="lg:col-span-3 space-y-6 md:space-y-8">
           <QuestionCard
@@ -234,6 +235,7 @@ export default function ExamPage() {
 
             <div className="space-y-3">
               <h4 className="text-[11px] font-black text-slate-700 uppercase tracking-widest px-1">Danh sách câu hỏi</h4>
+              {/* Giới hạn chiều cao bảng điều khiển và thêm scrollbar đen chuẩn */}
               <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[350px] overflow-y-auto p-1 custom-scrollbar">
                 {questions.map((q, idx) => {
                   const isAnswered = answers[q.id] !== undefined && answers[q.id] !== "";

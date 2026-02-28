@@ -35,7 +35,16 @@
   }
 }
 
-/* Gemini Gradient (Blue - Purple - Red/Pink) */
+/* Gemini Font Stack & Branding */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  color: #222222; /* Màu chữ nội dung đen sâu */
+  background-color: #f0f4f8;
+}
+
+/* Gemini Gradient */
 .youth-gradient {
   background: linear-gradient(74deg, #4285f4 0%, #9b72cb 45%, #d96570 100%);
 }
@@ -73,6 +82,20 @@
   animation: confetti 5s ease-in infinite;
 }
 
+/* Ẩn bớt các màu xám mờ trong toàn app */
+.text-muted-foreground {
+  color: #444444 !important;
+}
+
+.text-slate-400, .text-slate-500 {
+  color: #444444 !important;
+}
+
+.border-slate-200 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Custom scrollbar black */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -80,24 +103,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #111111; /* Scrollbar đậm màu đen sâu */
+  background: #111111;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #333333;
-}
-
-body {
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  color: #222222; /* Màu chữ nội dung đen sâu */
-}
-
-/* Ẩn bớt các màu xám mờ trong ShadCN UI components */
-.text-muted-foreground {
-  color: #444444 !important;
-}
-
-.border-slate-200 {
-  border-color: #cbd5e1 !important;
 }
