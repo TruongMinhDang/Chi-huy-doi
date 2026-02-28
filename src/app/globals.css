@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -27,7 +26,7 @@
     --radius: 1.25rem;
   }
 
-  h1, h2, h3 {
+  h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight text-[#111111]; /* Ép màu đen sâu cho tiêu đề */
   }
 
@@ -81,7 +80,7 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #111111; /* Scrollbar đậm màu hơn */
+  background: #111111; /* Scrollbar đậm màu đen sâu */
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -91,4 +90,14 @@
 body {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  color: #222222; /* Màu chữ nội dung đen sâu */
+}
+
+/* Ẩn bớt các màu xám mờ trong ShadCN UI components */
+.text-muted-foreground {
+  color: #444444 !important;
+}
+
+.border-slate-200 {
+  border-color: #cbd5e1 !important;
 }

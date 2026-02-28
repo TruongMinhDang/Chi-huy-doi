@@ -1,4 +1,3 @@
-
 'use server';
 
 import { FULL_QUESTIONS_BANK, EXAM_CONFIG } from '@/lib/mock-data';
@@ -44,7 +43,7 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // Logic chấm điểm cho Câu 31 (skill-31)
+    // Logic chấm điểm cho Câu 31 (skill-31) - Nghe Morse "VƯƠN MÌNH"
     if (q.id === 'skill-31') {
       const ans = String(userAnswer).trim().toUpperCase();
       if (ans === "VƯƠN MÌNH") {
@@ -59,21 +58,19 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // Logic chấm điểm cho Câu 32 (skill-32)
+    // Logic chấm điểm cho Câu 32 (skill-32) - Gõ Morse "SẴN SÀNG"
     if (q.id === 'skill-32') {
-      const ans = String(userAnswer).trim().toUpperCase();
-      const morseAns = String(userAnswer).trim();
+      const ans = String(userAnswer).trim();
+      const upperAns = ans.toUpperCase();
 
-      if (morseAns === "... .- .-- -..- -. / ... .- -. --. ..-." || 
-          morseAns === "... .- .-- -. -..- / ... .- -. --. ..-." ||
-          morseAns === "... .- .-- -..- -. / ... .- -. --. ..-." ||
-          morseAns === "... .- .-- -..- -. / ... .- -. --. ..-.") {
+      if (ans === "... .- .-- -..- -. / ... .- -. --. ..-." || 
+          ans === "... .- .-- -. -..- / ... .- -. --. ..-.") {
         score += 4;
       } 
-      else if (ans.includes("SAWXN") || ans.includes("SANGF") || ans === "SA WX N / S A N G F" || ans === "SẴN SÀNG") {
+      else if (upperAns.includes("SAWXN") || upperAns.includes("SANGF") || upperAns === "SA WX N / S A N G F" || upperAns === "SẴN SÀNG") {
         score += 3;
       }
-      else if (morseAns === "... .- -. / ... .- -. --.") {
+      else if (ans === "... .- -. / ... .- -. --.") {
         score += 2;
       }
       return;
@@ -85,8 +82,6 @@ export async function submitExamAction(answers: Record<string, any>) {
       const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
       
       if (normalizedCorrect === normalizedUser) {
-        score += q.points;
-      } else if (normalizedUser.length > 30) {
         score += q.points;
       }
     }

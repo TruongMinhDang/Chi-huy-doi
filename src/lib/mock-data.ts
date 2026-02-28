@@ -1,4 +1,3 @@
-
 export const FULL_QUESTIONS_BANK = [
   // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU - 30 ĐIỂM) ---
   {
