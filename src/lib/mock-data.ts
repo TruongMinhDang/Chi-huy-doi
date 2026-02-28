@@ -250,6 +250,7 @@ export const FULL_QUESTIONS_BANK = [
     correctAnswer: "VƯƠN MÌNH",
     mediaType: 'morse',
     morseCode: "...- ..- --- .-- -.   -- .. -. .... ..-. ",
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-32',
@@ -257,6 +258,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "... .- .-- -..- -. / ... .- -. --. ..-.",
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-33',
@@ -265,6 +267,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     mediaUrl: "https://images.unsplash.com/photo-1659269742741-ce6cd5780a73?q=80&w=1200",
     mediaType: 'image',
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-34',
@@ -272,6 +275,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "423651",
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-35',
@@ -281,6 +285,7 @@ export const FULL_QUESTIONS_BANK = [
     mediaUrl: "https://images.unsplash.com/photo-1505058973757-218152711af3?q=80&w=1200",
     mediaType: 'image',
     correctAnswer: "A-2; B-1; C-4; D-3",
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-36',
@@ -289,6 +294,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     mediaUrl: "https://images.unsplash.com/photo-1532974297617-c0f05fe48bff?q=80&w=1200",
     mediaType: 'image',
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-37',
@@ -296,6 +302,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "TRAN QUAN KHAI",
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-38',
@@ -303,6 +310,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 1,
     correctAnswer: "R",
+    placeholder: "Nhập đáp án tại đây..."
   },
   {
     id: 'skill-39',
@@ -310,6 +318,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 1,
     correctAnswer: "TIA TO",
+    placeholder: "Nhập đáp án tại đây..."
   }
 ];
 
