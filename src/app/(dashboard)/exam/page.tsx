@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -185,6 +186,7 @@ export default function ExamPage() {
             onSelect={(val) => handleSelectOption(currentQuestion.id, val)}
             mediaUrl={currentQuestion.mediaUrl}
             mediaType={currentQuestion.mediaType}
+            morseCode={currentQuestion.morseCode}
             type={currentQuestion.type}
             placeholder={currentQuestion.placeholder}
           />
