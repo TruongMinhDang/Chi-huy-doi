@@ -1,4 +1,3 @@
-
 export const FULL_QUESTIONS_BANK = [
   // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU - 30 ĐIỂM) ---
   {
@@ -381,17 +380,5 @@ Khi đi thi, nếu gặp các câu hỏi giải mã như câu 31 trong bộ đ�
 
 ---
 Liên Đội Trần Quang Khải`
-  },
-  {
-    id: 'semaphore-basics',
-    title: 'Semaphore: Kỹ năng cờ hiệu',
-    description: 'Hướng dẫn truyền tin bằng cờ hiệu cầm tay.',
-    icon: 'Flag',
-    content: `Semaphore là phương pháp truyền tin bằng hai lá cờ. Mỗi vị trí của hai lá cờ so với cơ thể đại diện cho một chữ cái hoặc con số.
-
-Một số quy tắc cơ bản:
-- Luôn đứng thẳng, hai chân rộng bằng vai.
-- Cánh tay phải thẳng khi đưa cờ vào vị trí.
-- Chuyển động giữa các chữ cái cần dứt khoát và rõ ràng.`
   }
 ];
