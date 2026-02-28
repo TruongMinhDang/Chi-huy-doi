@@ -9,7 +9,7 @@ import { Question } from '@/lib/types';
 import { QuestionCard } from '@/components/quiz/QuestionCard';
 import { Celebration } from '@/components/quiz/Celebration';
 import { Button } from '@/components/ui/button';
-import { Loader2, Timer, ChevronLeft, ChevronRight, Wifi, ShieldAlert } from 'lucide-react';
+import { Loader2, Timer, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { getExamQuestions, submitExamAction } from '@/app/actions/exam-actions';
 import { EXAM_CONFIG } from '@/lib/mock-data';

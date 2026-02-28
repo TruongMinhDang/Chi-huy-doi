@@ -1,5 +1,5 @@
 export const FULL_QUESTIONS_BANK = [
-  // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU) ---
+  // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU TRẮC NGHIỆM) ---
   {
     id: 'mcq-1',
     question: "Đội TNTP Hồ Chí Minh được thành lập vào ngày tháng năm nào?",
@@ -67,7 +67,7 @@ export const FULL_QUESTIONS_BANK = [
   {
     id: 'mcq-9',
     question: "Đội chính thức mang tên Đội TNTP Hồ Chí Minh từ năm nào?",
-    options: ["1970", "1954", "1945", "1976"],
+    options: ["1970", "1954", "1945", "1970 (sau đổi 1976)"],
     correctAnswer: 3,
     type: 'multiple-choice',
     points: 1

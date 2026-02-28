@@ -14,18 +14,21 @@ function shuffle<T>(array: T[]): T[] {
 }
 
 export async function getExamQuestions(): Promise<Question[]> {
-  // 1. Phân loại: Chỉ xáo trộn các câu trắc nghiệm (multiple-choice)
-  const mcqs = FULL_QUESTIONS_BANK.filter(q => q.type === 'multiple-choice');
-  const skills = FULL_QUESTIONS_BANK.filter(q => q.type !== 'multiple-choice');
+  // 1. Phân loại: Chỉ xáo trộn các câu trắc nghiệm (mcq-*)
+  const mcqs = FULL_QUESTIONS_BANK.filter(q => q.id.startsWith('mcq-'));
+  const skills = FULL_QUESTIONS_BANK.filter(q => !q.id.startsWith('mcq-'));
 
   // 2. Xáo trộn thứ tự các câu trắc nghiệm
   const shuffledMcqs = shuffle(mcqs);
 
-  // 3. Xáo trộn phương án cho từng câu trắc nghiệm
-  const processedMcqs = shuffledMcqs.map(({ correctAnswer, ...q }) => {
+  // 3. Xáo trộn phương án cho từng câu trắc nghiệm và giữ lại giá trị đúng
+  const processedMcqs = shuffledMcqs.map((q) => {
     const question = { ...q } as Question;
     if (question.options) {
+      // Lưu lại text của đáp án đúng trước khi xáo trộn
+      const correctText = question.options[q.correctAnswer as number];
       question.options = shuffle(question.options);
+      // Tìm vị trí mới của đáp án đúng (tuy nhiên ta sẽ chấm điểm theo text ở server)
     }
     return question;
   });
