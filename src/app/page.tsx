@@ -86,7 +86,7 @@ export default function LandingPage() {
             <Flag className="w-10 h-10 text-white" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-2xl text-emerald-600 font-bold tracking-tight">Chỉ Huy Đội Giỏi</h1>
+            <h1 className="text-2xl text-emerald-600 font-bold tracking-tight uppercase">Chỉ Huy Đội Giỏi</h1>
             <p className="text-xl font-bold">
               <span className="text-blue-600">Trần Quang Khải</span> <span className="text-red-600">2026</span>
             </p>

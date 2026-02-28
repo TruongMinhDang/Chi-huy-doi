@@ -154,7 +154,7 @@ export default function ExamPage() {
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col relative">
       <header className="bg-white/90 backdrop-blur-xl border-b h-20 md:h-24 flex items-center justify-between px-4 md:px-12 sticky top-0 z-50 shadow-sm">
         <div className="flex items-center gap-4 md:gap-8">
           <div className="hidden sm:flex items-center gap-2 bg-emerald-50 px-4 py-2 rounded-xl text-[12px] font-bold text-emerald-600 border border-emerald-100">
@@ -173,8 +173,8 @@ export default function ExamPage() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-4 gap-8 md:gap-12">
-        <div className="lg:col-span-3 space-y-8 md:space-y-10 pb-24">
+      <main className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-4 gap-8 md:gap-12 mb-24">
+        <div className="lg:col-span-3 space-y-8 md:space-y-10">
           <QuestionCard
             id={currentQuestion.id}
             index={currentIndex}
@@ -189,10 +189,10 @@ export default function ExamPage() {
             placeholder={currentQuestion.placeholder}
           />
           
-          <div className="flex justify-between items-center bg-white p-6 md:p-8 rounded-[2rem] border shadow-xl shadow-slate-200/40">
+          <div className="flex justify-between items-center bg-white p-4 md:p-6 rounded-[2rem] border shadow-xl shadow-slate-200/40">
             <Button 
               variant="outline" 
-              className="rounded-2xl h-14 md:h-16 px-6 md:px-10 font-bold border-2 border-slate-100 text-slate-500 hover:bg-slate-50"
+              className="rounded-2xl h-12 md:h-14 px-4 md:px-8 font-bold border-2 border-slate-100 text-slate-500 hover:bg-slate-50"
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setCurrentIndex(prev => Math.max(0, prev - 1));
@@ -209,7 +209,7 @@ export default function ExamPage() {
             </div>
 
             <Button 
-              className="rounded-2xl h-14 md:h-16 px-6 md:px-10 font-bold youth-gradient border-none text-white hover:opacity-90 transition-all shadow-lg"
+              className="rounded-2xl h-12 md:h-14 px-4 md:px-8 font-bold youth-gradient border-none text-white hover:opacity-90 transition-all shadow-lg"
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1));
@@ -222,20 +222,20 @@ export default function ExamPage() {
         </div>
 
         <aside className="space-y-8">
-          <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border shadow-xl shadow-slate-200/40 space-y-8 sticky top-28">
+          <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border shadow-xl shadow-slate-200/40 space-y-6 lg:sticky lg:top-28">
             <Button 
               onClick={handleSubmit} 
               disabled={isSubmitting}
-              className="w-full h-16 md:h-20 rounded-[1.8rem] text-xl font-bold youth-gradient border-none text-white hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-blue-200/30"
+              className="w-full h-14 md:h-16 rounded-[1.8rem] text-lg font-bold youth-gradient border-none text-white hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-blue-200/30"
             >
               {isSubmitting ? <Loader2 className="animate-spin" /> : "Nộp bài ngay"}
             </Button>
 
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
                 <h4 className="text-[12px] font-bold text-slate-400 mb-1">Bảng số câu</h4>
               </div>
-              <div className="grid grid-cols-5 gap-3 md:gap-4">
+              <div className="grid grid-cols-5 gap-2 md:gap-3">
                 {questions.map((q, idx) => {
                   const isAnswered = answers[q.id] !== undefined && answers[q.id] !== "";
                   const isActive = currentIndex === idx;
@@ -244,7 +244,7 @@ export default function ExamPage() {
                       key={q.id}
                       onClick={() => setCurrentIndex(idx)}
                       className={cn(
-                        "aspect-square rounded-xl md:rounded-2xl flex items-center justify-center text-sm font-bold transition-all border-2",
+                        "aspect-square rounded-xl flex items-center justify-center text-xs font-bold transition-all border-2",
                         isActive 
                           ? "border-blue-400 youth-gradient text-white shadow-lg scale-110 z-10" 
                           : isAnswered 
@@ -259,13 +259,13 @@ export default function ExamPage() {
               </div>
             </div>
 
-            <div className="bg-amber-50/50 p-5 rounded-[1.8rem] border border-amber-100">
-              <div className="flex gap-3">
-                <ShieldAlert className="w-5 h-5 text-amber-500 shrink-0" />
+            <div className="bg-amber-50/50 p-4 rounded-[1.5rem] border border-amber-100">
+              <div className="flex gap-2">
+                <ShieldAlert className="w-4 h-4 text-amber-500 shrink-0" />
                 <div className="space-y-0.5">
-                  <p className="text-[12px] font-bold text-amber-800">Lưu ý an toàn</p>
-                  <p className="text-[12px] text-amber-700/80 leading-relaxed font-medium">
-                    Hệ thống tự động ghi lại các hành động bất thường của thí sinh.
+                  <p className="text-[11px] font-bold text-amber-800">Lưu ý an toàn</p>
+                  <p className="text-[11px] text-amber-700/80 leading-relaxed font-medium">
+                    Hệ thống tự động ghi lại các hành động bất thường.
                   </p>
                 </div>
               </div>
