@@ -25,20 +25,16 @@
     --ring: 160 84% 39%;
     --radius: 1.5rem;
   }
-}
 
-@layer base {
+  h1, h2, h3 {
+    @apply font-bold tracking-tight text-[#111111];
+  }
+
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-slate-50 text-foreground font-lexend antialiased;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
 }
 
-/* Hiệu ứng chuyển sắc Xanh lá - Xanh dương hài hòa */
 .youth-gradient {
   background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
 }
@@ -47,7 +43,6 @@
   background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
 }
 
-/* Hiệu ứng icon đổi màu theo thời gian */
 @keyframes icon-color-cycle {
   0% { color: #10b981; }
   50% { color: #3b82f6; }
@@ -88,4 +83,9 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+body {
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }

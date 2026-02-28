@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -11,10 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        lexend: ['Lexend', 'sans-serif'],
-        body: ['Lexend', 'sans-serif'],
-        headline: ['Lexend', 'sans-serif'],
-        code: ['monospace'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

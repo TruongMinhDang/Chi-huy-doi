@@ -36,26 +36,23 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     <Card className="w-full border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white min-h-[450px] flex flex-col transition-all duration-700 animate-in fade-in zoom-in-95">
       <CardContent className="p-6 md:p-12 flex-1">
         <div className="space-y-8 md:space-y-10">
-          {/* Nhãn thông tin riêng biệt */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2.5 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-100/50 shadow-sm">
               <FileText className="w-4 h-4 text-emerald-600 animate-icon-cycle" />
-              <span className="text-emerald-700 font-bold text-xs md:text-sm">Câu số {index + 1}</span>
+              <span className="text-emerald-700 font-bold text-[14px]">Câu số {index + 1}</span>
             </div>
             <div className="flex items-center gap-2.5 bg-blue-50 px-4 py-2 rounded-2xl border border-blue-100/50 shadow-sm">
               <Star className="w-4 h-4 text-blue-600 fill-blue-600 animate-icon-cycle" />
-              <span className="text-blue-700 font-bold text-xs md:text-sm">{points} điểm</span>
+              <span className="text-blue-700 font-bold text-[14px]">{points} điểm</span>
             </div>
           </div>
 
-          {/* Nội dung câu hỏi sạch sẽ */}
           <div className="space-y-4">
-            <h3 className="text-xl md:text-2xl font-semibold leading-relaxed text-slate-800 tracking-tight">
+            <h3 className="text-2xl leading-[1.4] text-[#111111]">
               {question}
             </h3>
           </div>
 
-          {/* Media Section */}
           {mediaUrl && mediaType && mediaType !== 'none' && (
             <div className="bg-slate-50/50 rounded-[2rem] p-6 border-2 border-dashed border-slate-200/60 flex justify-center overflow-hidden">
               {mediaType === 'image' && (
@@ -71,7 +68,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
           )}
 
-          {/* Khối đáp án trắc nghiệm riêng biệt với hiệu ứng hover */}
           {type === 'multiple-choice' && options ? (
             <div className="grid gap-4 md:gap-5 mt-4">
               {options.map((option, idx) => {
@@ -89,7 +85,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     )}
                   >
                     <div className={cn(
-                      "w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center font-bold text-lg md:text-xl transition-all shrink-0",
+                      "w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center font-bold text-xl transition-all shrink-0",
                       isSelected 
                         ? "youth-gradient text-white shadow-lg" 
                         : "bg-slate-100 text-slate-400 group-hover:bg-blue-100 group-hover:text-blue-500"
@@ -97,7 +93,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       {label}
                     </div>
                     <span className={cn(
-                      "font-medium text-base md:text-lg transition-colors flex-1 leading-tight",
+                      "font-medium text-[18px] transition-colors flex-1 leading-[1.3]",
                       isSelected ? "text-emerald-800 font-bold" : "text-slate-600"
                     )}>{option}</span>
                     {isSelected && (
@@ -111,16 +107,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             <div className="mt-4 space-y-6">
               <div className="flex items-center gap-4 text-slate-300">
                 <div className="h-[1px] flex-1 bg-slate-100" />
-                <p className="text-[10px] font-bold tracking-[0.2em] uppercase">Câu trả lời tự luận</p>
+                <p className="text-[12px] font-bold tracking-[0.2em] uppercase">Câu trả lời tự luận</p>
                 <div className="h-[1px] flex-1 bg-slate-100" />
               </div>
               <Textarea 
                 placeholder={placeholder || "Trình bày câu trả lời của bạn tại đây..."}
                 value={selectedOption || ""}
                 onChange={(e) => onSelect(e.target.value)}
-                className="min-h-[250px] rounded-[2rem] border-2 bg-slate-50/20 p-8 md:p-10 text-lg md:text-xl font-medium focus-visible:ring-emerald-100 border-slate-100 focus:border-emerald-300 transition-all resize-none shadow-inner leading-relaxed text-slate-700"
+                className="min-h-[250px] rounded-[2rem] border-2 bg-slate-50/20 p-8 md:p-10 text-[18px] font-medium focus-visible:ring-emerald-100 border-slate-100 focus:border-emerald-300 transition-all resize-none shadow-inner leading-relaxed text-slate-700"
               />
-              <p className="text-[11px] text-slate-400 italic text-center font-medium">Hệ thống tự động lưu bài khi bạn chuyển sang câu khác.</p>
+              <p className="text-[13px] text-slate-400 italic text-center font-medium">Hệ thống tự động lưu bài khi bạn chuyển sang câu khác.</p>
             </div>
           )}
         </div>

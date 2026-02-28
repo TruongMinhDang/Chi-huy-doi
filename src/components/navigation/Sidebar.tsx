@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -20,11 +19,11 @@ export const Sidebar = () => {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-100 h-screen sticky top-0 font-lexend">
+    <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-100 h-screen sticky top-0">
       <div className="p-8">
-        <h1 className="text-xl font-bold text-emerald-600 tracking-tight leading-tight">Chỉ Huy Đội Giỏi</h1>
-        <p className="text-[10px] font-bold mt-1 tracking-widest">
-          <span className="text-blue-500">Trần Quang Khải</span> <span className="text-red-500">2026</span>
+        <h1 className="text-xl text-emerald-600 font-bold leading-tight">Chỉ Huy Đội Giỏi</h1>
+        <p className="text-[12px] font-bold mt-1">
+          <span className="text-blue-600">Trần Quang Khải</span> <span className="text-red-600">2026</span>
         </p>
       </div>
       <nav className="flex-grow px-4 space-y-1">
@@ -61,7 +60,7 @@ export const BottomNav = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 flex justify-around items-center h-20 px-4 z-50 font-lexend">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 flex justify-around items-center h-20 px-4 z-50">
       {NAV_ITEMS.map((item) => (
         <Link 
           key={item.href} 

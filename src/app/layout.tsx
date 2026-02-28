@@ -15,19 +15,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-lexend antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen" suppressHydrationWarning>
+      <body className="font-sans text-[18px] leading-[1.6] text-[#222222] antialiased bg-gray-50 selection:bg-primary selection:text-white flex flex-col min-h-screen" suppressHydrationWarning>
         <AuthProvider>
           <div className="flex-grow flex flex-col min-h-screen">
             <main className="flex-grow">
               {children}
             </main>
-            <footer className="w-full py-6 bg-white border-t border-border mt-auto">
-              <p className="text-center text-[12px] font-medium text-slate-500 px-4">
+            <footer className="w-full py-8 bg-white border-t border-border mt-auto">
+              <p className="text-center text-[13px] font-medium text-slate-500 px-4">
                 Sản phẩm số của Liên Đội Trần Quang Khải — Bản quyền © 2025 Trương Minh Đăng
               </p>
             </footer>
