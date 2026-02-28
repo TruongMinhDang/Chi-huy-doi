@@ -7,8 +7,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["15/05/1941", "15/05/1931", "26/03/1931", "19/05/1941"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-2',
@@ -16,8 +15,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["30/04/1975", "01/05/1975", "02/09/1945", "19/08/1945"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-3',
@@ -25,8 +23,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["03/02/1930", "19/05/1890", "22/12/1944", "30/04/1975"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-4',
@@ -34,8 +31,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Đại Việt", "Đại Cồ Việt", "Đại Nam", "Việt Nam"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-5',
@@ -43,8 +39,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["07/05/1954", "30/04/1975", "19/12/1946", "21/07/1954"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-6',
@@ -52,8 +47,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Việt Nam", "Trung Quốc", "Philippines", "Malaysia"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-7',
@@ -61,8 +55,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["26/03/1931", "03/02/1930", "15/05/1941", "02/09/1945"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-8',
@@ -70,8 +63,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Kim Đồng (Nông Văn Dền)", "Lý Tự Trọng", "Vừ A Dính", "Lê Văn Tám"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-9',
@@ -79,8 +71,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["1970", "1954", "1945", "1976"],
     correctAnswer: 3,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-10',
@@ -88,8 +79,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Cao Bằng", "Tuyên Quang", "Lạng Sơn", "Hà Giang"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-11',
@@ -97,8 +87,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Đoàn TNCS Hồ Chí Minh", "Đảng Cộng sản Việt Nam", "Bộ Giáo dục và Đào tạo", "Mặt trận Quốc gia"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-12',
@@ -106,8 +95,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Sẵn sàng!", "Quyết tâm!", "Tiến lên!", "Cố gắng!"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-13',
@@ -115,8 +103,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["19/05/1890", "19/05/1880", "05/06/1911", "02/09/1945"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-14',
@@ -124,8 +111,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Văn Ba", "Nguyễn Tất Thành", "Nguyễn Ái Quốc", "Hồ Chí Minh"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-15',
@@ -133,8 +119,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Nghệ An", "Hà Tĩnh", "Quảng Bình", "Thanh Hóa"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-16',
@@ -142,8 +127,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Quảng trường Ba Đình", "Bến Nhà Rồng", "Hang Pác Bó", "Chiến khu Việt Bắc"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-17',
@@ -151,8 +135,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Dưới 16 tuổi", "Dưới 18 tuổi", "Dưới 15 tuổi", "Dưới 14 tuổi"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-18',
@@ -160,8 +143,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["111", "113", "115", "114"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-19',
@@ -169,8 +151,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Đi trên hè phố, lề đường; nếu không có thì đi sát mép đường.", "Đi bất cứ đâu trên đường nếu không có xe cơ giới.", "Đi dưới lòng đường nếu đường vắng.", "Đi theo hàng ngang trên đường."],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-20',
@@ -178,8 +159,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["4 nhóm", "3 nhóm", "2 nhóm", "5 nhóm"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-21',
@@ -187,8 +167,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Xe mô tô trên 50cm3", "Xe đạp điện", "Xe đạp cơ", "Xe thô sơ"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-22',
@@ -196,8 +175,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Biển báo cấm", "Biển báo nguy hiểm", "Biển chỉ dẫn", "Biển hiệu lệnh"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-23',
@@ -205,8 +183,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Thiếu nhi TP. Bác - Vững bước tiến vào kỷ nguyên mới", "Vững bước lên Đoàn", "Thiếu nhi làm nghìn việc tốt", "Em yêu Tổ quốc Việt Nam"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-24',
@@ -214,8 +191,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["51 năm", "50 năm", "55 năm", "45 năm"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-25',
@@ -223,17 +199,15 @@ export const FULL_QUESTIONS_BANK = [
     options: ["2026", "2025", "2027", "2030"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-26',
-    question: "Câu 26: Mục tiêu chiến lược hiện nay là 'Kỷ nguyên ......... của dân tộc'?",
+    question: "Câu 26: Mục tiêu chiến lược hiện nay là 'Kỷ nguyên vươn mình của dân tộc'?",
     options: ["vươn mình", "công nghiệp", "nông nghiệp", "hòa bình"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-27',
@@ -241,8 +215,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Giải cảm lạnh, trị đau bụng lạnh", "Hạ huyết áp", "Trị đau mắt", "Trị bỏng"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-28',
@@ -250,8 +223,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Giải cảm, hạ sốt", "Đau răng", "Đau tai", "Đau xương khớp"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-29',
@@ -259,8 +231,7 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Lá Sả, lá Bưởi", "Lá Chuối", "Lá Khoai lang", "Lá Sen"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
   {
     id: 'mcq-30',
@@ -268,22 +239,21 @@ export const FULL_QUESTIONS_BANK = [
     options: ["Giải cảm, trị ho", "Trị rắn cắn", "Trị sâu răng", "Làm thuốc nhuộm"],
     correctAnswer: 0,
     type: 'multiple-choice',
-    points: 1,
-    category: 'Kiến thức'
+    points: 1
   },
 
   // --- PHẦN 2: KỸ NĂNG CHỈ HUY SIÊU CẤP (09 CÂU - 30 ĐIỂM) ---
   {
     id: 'skill-31',
-    question: "Câu 31 (4 ĐIỂM): Giải mã Morse bản tin sau: -.. . -.",
+    question: "Câu 31 (4 điểm): Giải mã Morse bản tin sau: -.. . -.",
     type: 'text',
     points: 4,
     correctAnswer: "DEN",
-    placeholder: "Nhập đáp án của bạn..."
+    placeholder: "Nhập bản mã đã giải..."
   },
   {
     id: 'skill-32',
-    question: "Câu 32 (4 ĐIỂM): Hãy viết mã Morse (dấu chấm và gạch) cho từ: 'SAN SANG'",
+    question: "Câu 32 (4 điểm): Hãy viết mã Morse (dấu chấm và gạch) cho từ: 'SAN SANG'",
     type: 'text',
     points: 4,
     correctAnswer: "... .- -. / ... .- -. --.",
@@ -291,58 +261,59 @@ export const FULL_QUESTIONS_BANK = [
   },
   {
     id: 'skill-33',
-    question: "Câu 33 (4 ĐIỂM - NHÌN HÌNH THUẬT LẠI): Vào lúc tinh sương, Đội trưởng Hưng Đại Đế dẫn dắt vệ đội bắt đầu hành trình. Dựa vào các dấu đường trên sơ đồ, em hãy dùng ngôn từ văn học phiêu lưu để thuật lại hành trình hào hùng này.",
+    question: "Câu 33 (4 điểm - Nhìn hình thuật lại): Dựa vào các dấu đường trên sơ đồ (Bắt đầu -> Đi thẳng -> Rẽ trái -> Nguy hiểm -> Có nước -> Đích), hãy dùng ngôn từ văn học phiêu lưu để thuật lại hành trình này.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/map1/600/300",
+    mediaUrl: "https://picsum.photos/seed/pathmap/600/300",
     mediaType: 'image',
-    placeholder: "Viết cảm nhận/thuật lại của bạn..."
+    placeholder: "Viết cảm nhận của bạn tại đây..."
   },
   {
     id: 'skill-34',
-    question: "Câu 34 (4 ĐIỂM - ĐỌC VĂN SẮP DẤU): Hãy sắp xếp thứ tự các dấu đường xuất hiện (Ghi chuỗi số từ 1-6 theo thứ tự: Có nước, Đi thẳng, Rẽ trái, Đích, Nguy hiểm, Bắt đầu)",
+    question: "Câu 34 (4 điểm - Sắp xếp dấu đường): Hãy ghi chuỗi số (ví dụ 123456) theo đúng thứ tự xuất hiện của: Có nước, Đi thẳng, Rẽ trái, Đích, Nguy hiểm, Bắt đầu.",
     type: 'text',
     points: 4,
     correctAnswer: "423651",
-    placeholder: "Ví dụ: 123456"
+    placeholder: "Ghi 6 chữ số liên tiếp..."
   },
   {
     id: 'skill-35',
-    question: "Câu 35 (4 ĐIỂM): Ghép hình ảnh 4 chòm sao. Đáp án ghép (A-.... ; B-.... ; C-.... ; D-....)",
+    question: "Câu 35 (4 điểm): Hãy ghép đôi hình ảnh và tên chòm sao (A-Sao Bắc Cực, B-Đại Hùng, C-Thiên Hậu, D-Thần Nông). Trình bày theo mẫu: A-2; B-1; C-4; D-3.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/stars/600/300",
+    mediaUrl: "https://picsum.photos/seed/sky/600/300",
     mediaType: 'image',
-    placeholder: "Ví dụ: A-2; B-1; C-4; D-3"
+    correctAnswer: "A-2; B-1; C-4; D-3",
+    placeholder: "A-.... ; B-.... ; C-.... ; D-...."
   },
   {
     id: 'skill-36',
-    question: "Câu 36 (4 ĐIỂM): Lý giải phương pháp tìm hướng Bắc từ chòm sao Đại Hùng.",
+    question: "Câu 36 (4 điểm): Lý giải phương pháp tìm hướng Bắc từ chòm sao Đại Hùng.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/bigdipper/600/300",
+    mediaUrl: "https://picsum.photos/seed/stars2/600/300",
     mediaType: 'image',
     placeholder: "Trình bày cách lý giải của bạn..."
   },
   {
     id: 'skill-37',
-    question: "Câu 37 (4 ĐIỂM): Giải mã mật thư 'U S B O / R V B O / L I B J'. Gợi ý: 'Kẻ đi sau nhìn thấy gót chân người đi trước' (Lùi 1 bước chữ cái).",
+    question: "Câu 37 (4 điểm): Giải mã mật thư 'U S B O / R V B O / L I B J'. Gợi ý: Lùi 1 bước chữ cái.",
     type: 'text',
     points: 4,
     correctAnswer: "TRAN QUAN KHAI",
-    placeholder: "Nhập bản mã đã giải..."
+    placeholder: "Nhập bản mã giải được..."
   },
   {
     id: 'skill-38',
-    question: "Câu 38 (1 ĐIỂM): Semaphore hai tay dang ngang 180 độ là chữ gì?",
+    question: "Câu 38 (1 điểm): Semaphore hai tay dang ngang 180 độ là chữ gì?",
     type: 'text',
     points: 1,
     correctAnswer: "R",
-    placeholder: "Ví dụ: A"
+    placeholder: "Nhập 1 chữ cái..."
   },
   {
     id: 'skill-39',
-    question: "Câu 39 (1 ĐIỂM): Cây 'Thân vuông, lá răng cưa, dùng chữa cảm mạo' là cây gì?",
+    question: "Câu 39 (1 điểm): Cây 'Thân vuông, lá răng cưa, dùng chữa cảm mạo' là cây gì?",
     type: 'text',
     points: 1,
     correctAnswer: "TIA TO",
@@ -361,7 +332,7 @@ export const LIBRARY_DATA = [
   {
     id: '1',
     title: 'Mật mã Morse',
-    description: 'Bảng chữ cái vô tuyến điện quốc tế dùng trong thông tin liên lạc.',
+    description: 'Bảng chữ cái vô tuyến điện quốc tế dùng trong truyền tin.',
     icon: 'MessageSquare',
     content: 'A: .-\nB: -...\nC: -.-.\nD: -..\nE: .\nF: ..-.\nG: --.\nH: ....'
   },
@@ -370,13 +341,6 @@ export const LIBRARY_DATA = [
     title: 'Semaphore',
     description: 'Kỹ năng truyền tin bằng cờ hiệu cầm tay.',
     icon: 'Flag',
-    content: 'Semaphore sử dụng hai lá cờ hình vuông. Vị trí các góc tương ứng với các chữ cái...'
-  },
-  {
-    id: '3',
-    title: 'Nút dây cơ bản',
-    description: 'Kỹ năng thực hành nút dây trong cắm trại và dã ngoại.',
-    icon: 'Star',
-    content: '1. Nút Dẹt: Nối dây.\n2. Nút Thuyền Chài: Neo dây.\n3. Nút Ghế Đơn: Cứu người.'
+    content: 'Sử dụng hai lá cờ hình vuông để truyền tải thông tin qua các vị trí góc.'
   }
 ];

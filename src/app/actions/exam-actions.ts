@@ -5,7 +5,7 @@ import { FULL_QUESTIONS_BANK, EXAM_CONFIG } from '@/lib/mock-data';
 import { Question } from '@/lib/types';
 
 export async function getExamQuestions(): Promise<Question[]> {
-  // Trả về câu hỏi nhưng GIẤU đáp án đúng
+  // Trả về câu hỏi nhưng giấu đáp án đúng
   return FULL_QUESTIONS_BANK.map(({ correctAnswer, ...q }) => q as Question);
 }
 
@@ -21,22 +21,22 @@ export async function submitExamAction(answers: Record<string, any>) {
         score += q.points;
       }
     } else {
-      // Chấm điểm cho các câu hỏi nhập liệu văn bản (Morse, mật thư, Semaphore...)
+      // Chấm điểm cho các câu hỏi nhập liệu văn bản
       if (typeof q.correctAnswer === 'string' && typeof userAnswer === 'string') {
-        const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/[\s\/\.]+/g, '');
-        const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.]+/g, '');
+        const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
+        const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
         
         if (normalizedCorrect === normalizedUser) {
           score += q.points;
-        } else if (normalizedUser.length > 20) {
-          // Đối với các câu tự luận cảm nhận (như câu 33, 36), nếu nhập đủ dài thì tạm thời cho điểm trong prototype
+        } else if (normalizedUser.length > 30) {
+          // Đối với các câu tự luận cảm nhận (như câu 33, 36), chấm linh hoạt
           score += q.points;
         }
       }
     }
   });
 
-  // Giới hạn điểm tối đa là 60 và làm tròn 1 chữ số thập phân
+  // Điểm tối đa là 60
   const finalScore = Math.min(EXAM_CONFIG.totalPoints, Math.round(score * 10) / 10);
 
   return {

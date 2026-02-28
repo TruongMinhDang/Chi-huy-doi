@@ -35,7 +35,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       <CardContent className="p-8 md:p-12 flex-1">
         <div className="space-y-8">
           <div className="space-y-3">
-            <span className="text-primary font-black uppercase tracking-widest text-xs flex items-center gap-2">
+            <span className="text-primary font-bold tracking-tight text-xs flex items-center gap-2">
               <FileText className="w-4 h-4" /> Câu {index + 1}
             </span>
             <h3 className="text-xl md:text-2xl font-black leading-tight text-slate-800">
@@ -95,14 +95,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
           ) : (
             <div className="mt-8 space-y-4">
-              <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Phần trả lời tự luận</p>
+              <p className="text-xs font-bold text-slate-400">Phần trả lời tự luận</p>
               <Textarea 
                 placeholder={placeholder || "Nhập câu trả lời của bạn tại đây..."}
                 value={selectedOption || ""}
                 onChange={(e) => onSelect(e.target.value)}
                 className="min-h-[150px] rounded-3xl border-2 bg-slate-50/50 p-6 text-lg font-bold focus-visible:ring-primary border-transparent focus:border-primary transition-all"
               />
-              <p className="text-[11px] text-slate-400 italic">* Hệ thống sẽ tự động ghi nhận khi bạn chuyển câu.</p>
+              <p className="text-[11px] text-slate-400 italic">* Hệ thống tự động ghi nhận khi bạn chuyển câu.</p>
             </div>
           )}
         </div>
