@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -25,7 +26,7 @@ export default function LandingPage() {
       router.push('/home');
     }
     
-    // Kiểm tra cấu hình Firebase khi mount
+    // Kiểm tra cấu hình Firebase
     if (!auth) {
       setConfigError("Hệ thống chưa được kết nối với Firebase. Vui lòng nhấn nút 'Connect to Firebase' ở phía trên màn hình.");
     }
@@ -34,7 +35,7 @@ export default function LandingPage() {
   const handleStart = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!auth) {
+    if (!auth || !db) {
       toast({
         title: "Lỗi kết nối",
         description: "Vui lòng kết nối Firebase trước khi bắt đầu.",
@@ -53,7 +54,6 @@ export default function LandingPage() {
     }
 
     setLoading(true);
-    setConfigError(null);
     try {
       const userCredential = await signInAnonymously(auth);
       const uid = userCredential.user.uid;
@@ -75,13 +75,10 @@ export default function LandingPage() {
       console.error("Auth error:", error);
       let errorMsg = "Không thể khởi tạo phiên thi. Hãy đảm bảo Anonymous Auth đã được bật.";
       
-      if (error.code === 'auth/invalid-api-key' || error.code === 'auth/network-request-failed') {
-        errorMsg = "Lỗi cấu hình: API Key không hợp lệ hoặc lỗi mạng. Vui lòng kiểm tra lại kết nối Firebase.";
-      } else if (error.code === 'auth/admin-restricted-operation') {
+      if (error.code === 'auth/admin-restricted-operation') {
         errorMsg = "Lỗi: Bạn cần bật 'Anonymous Sign-in' trong Firebase Console -> Authentication.";
       }
       
-      setConfigError(errorMsg);
       toast({
         title: "Lỗi hệ thống",
         description: errorMsg,
@@ -102,16 +99,16 @@ export default function LandingPage() {
         {configError && (
           <Alert variant="destructive" className="border-2 bg-destructive/10 animate-in fade-in slide-in-from-top-2">
             <AlertTriangle className="h-5 w-5" />
-            <AlertTitle className="font-bold">Lỗi hệ thống</AlertTitle>
+            <AlertTitle className="font-bold uppercase text-xs">Yêu cầu kết nối</AlertTitle>
             <AlertDescription className="space-y-3">
-              <p>{configError}</p>
+              <p className="text-xs leading-relaxed">{configError}</p>
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="w-full bg-white/50" 
+                className="w-full bg-white/50 h-8 text-[10px] font-bold" 
                 onClick={() => window.location.reload()}
               >
-                <RefreshCw className="w-4 h-4 mr-2" /> Thử tải lại trang
+                <RefreshCw className="w-3 h-3 mr-2" /> THỬ TẢI LẠI TRANG
               </Button>
             </AlertDescription>
           </Alert>

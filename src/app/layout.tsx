@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -22,12 +23,12 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
         <AuthProvider>
-          <div className="flex-grow flex flex-col">
+          <div className="flex-grow flex flex-col min-h-screen">
             <main className="flex-grow">
               {children}
             </main>
             <footer className="w-full py-6 bg-white/50 backdrop-blur-sm border-t border-border mt-auto">
-              <p className="text-center text-xs md:text-sm font-bold gemini-gradient-text px-4 leading-relaxed">
+              <p className="text-center text-[10px] md:text-xs font-bold gemini-gradient-text px-4 leading-relaxed uppercase tracking-tighter">
                 Sản phẩm chuyển đổi số của Liên Đội Trần Quang Khải — Bản quyền 2025 của Trương Minh Đăng, phát triển trên nền Firebase Studio
               </p>
             </footer>

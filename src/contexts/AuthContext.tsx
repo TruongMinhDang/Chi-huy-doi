@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   useEffect(() => {
-    // Kiểm tra an toàn: Nếu auth chưa được khởi tạo (do thiếu API Key)
+    // Nếu auth chưa sẵn sàng (chưa connect Firebase), ngừng loading
     if (!auth) {
       setLoading(false);
       return;
