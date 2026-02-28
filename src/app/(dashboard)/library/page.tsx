@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { LIBRARY_DATA } from '@/lib/mock-data';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { MessageSquare, Flag, Compass, Star, BookOpen as BookIcon, Calendar, ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 const ICON_MAP: Record<string, any> = {
   MessageSquare,
@@ -23,7 +22,7 @@ export default function LibraryPage() {
         <div className="inline-flex items-center gap-2 bg-emerald-50 px-5 py-1.5 rounded-full text-[11px] font-bold text-emerald-600 tracking-widest border border-emerald-100/50">
           Chuyên mục huấn luyện kỹ năng
         </div>
-        <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-none">Thư viện Đội viên</h1>
+        <h1 className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight leading-none">Thư viện Đội viên</h1>
         <p className="text-slate-500 font-medium italic text-lg max-w-2xl">
           Nơi tổng hợp các bài viết chuyên sâu về kỹ năng nghiệp vụ Đội dành cho các bạn Chỉ huy tương lai.
         </p>
@@ -45,8 +44,10 @@ export default function LibraryPage() {
 
                 <div className="flex-1 flex flex-col justify-between">
                   <CardHeader className="p-8 md:p-10 space-y-4">
-                    <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                      <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-primary" /> Tài liệu huấn luyện</span>
+                    <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400 tracking-widest">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-primary" /> Tài liệu huấn luyện
+                      </span>
                     </div>
                     <CardTitle className="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight group-hover:text-primary transition-colors leading-tight">
                       {item.title}
@@ -69,7 +70,7 @@ export default function LibraryPage() {
       {/* Footer Blog */}
       <div className="bg-slate-900 text-white p-12 rounded-[3.5rem] text-center space-y-6 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 youth-gradient opacity-10 blur-[100px]" />
-        <h3 className="text-3xl font-black tracking-tight">Cùng nhau rèn luyện kỹ năng Đội!</h3>
+        <h3 className="text-3xl font-bold tracking-tight">Cùng nhau rèn luyện kỹ năng Đội!</h3>
         <p className="text-slate-400 font-medium text-lg max-w-xl mx-auto">
           Mỗi bài học là một bước tiến gần hơn tới danh hiệu Chỉ Huy Đội Giỏi. Hãy chăm chỉ ôn tập bạn nhé!
         </p>

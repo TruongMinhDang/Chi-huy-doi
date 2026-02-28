@@ -4,9 +4,7 @@
 import React from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { LIBRARY_DATA } from '@/lib/mock-data';
-import { Button } from '@/components/ui/button';
 import { ChevronLeft, Calendar, Flag, Compass, Star, MessageSquare, BookOpen as BookIcon, Share2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 const ICON_MAP: Record<string, any> = {
   MessageSquare,
@@ -25,7 +23,12 @@ export default function ArticleDetailPage() {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center space-y-4 font-lexend">
         <h2 className="text-2xl font-bold text-slate-800">Không tìm thấy bài viết</h2>
-        <Button onClick={() => router.push('/library')} className="rounded-xl youth-gradient border-none">Quay lại thư viện</Button>
+        <button 
+          onClick={() => router.push('/library')} 
+          className="px-6 py-2 rounded-xl youth-gradient text-white font-bold"
+        >
+          Quay lại thư viện
+        </button>
       </div>
     );
   }
@@ -53,14 +56,18 @@ export default function ArticleDetailPage() {
           </div>
           
           <div className="p-8 md:p-12 space-y-6">
-            <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
-              <span className="flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full"><Calendar className="w-3.5 h-3.5 text-primary" /> Tài liệu huấn luyện</span>
+            <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-slate-400 tracking-widest">
+              <span className="flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full">
+                <Calendar className="w-3.5 h-3.5 text-primary" /> Tài liệu huấn luyện
+              </span>
               <div className="flex-1 md:text-right">
-                 <button className="text-slate-300 hover:text-primary transition-colors"><Share2 className="w-4 h-4" /></button>
+                 <button className="text-slate-300 hover:text-primary transition-colors">
+                   <Share2 className="w-4 h-4" />
+                 </button>
               </div>
             </div>
             
-            <h1 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight">
+            <h1 className="text-3xl md:text-5xl font-bold text-slate-900 leading-tight tracking-tight">
               {article.title}
             </h1>
             
@@ -80,16 +87,8 @@ export default function ArticleDetailPage() {
           
           {/* Footer bài viết */}
           <footer className="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="text-sm font-bold text-slate-400 italic">
+            <div className="text-sm font-medium text-slate-400 italic">
               Liên Đội Trần Quang Khải — Bản quyền nội dung 2026
-            </div>
-            <div className="flex gap-4">
-              <Button 
-                className="rounded-2xl font-bold youth-gradient border-none text-white h-12 px-8"
-                onClick={() => router.push('/exam')}
-              >
-                Vào ôn luyện ngay
-              </Button>
             </div>
           </footer>
         </main>
@@ -97,7 +96,7 @@ export default function ArticleDetailPage() {
 
       {/* Gợi ý thêm */}
       <section className="mt-16 space-y-8">
-        <h3 className="text-2xl font-black text-slate-800 tracking-tight">Kỹ năng khác bạn nên xem</h3>
+        <h3 className="text-2xl font-bold text-slate-800 tracking-tight">Kỹ năng khác bạn nên xem</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {LIBRARY_DATA.filter(item => item.id !== id).slice(0, 2).map(item => (
             <button 
@@ -105,8 +104,12 @@ export default function ArticleDetailPage() {
               onClick={() => router.push(`/library/${item.id}`)}
               className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-lg hover:shadow-xl transition-all text-left group"
             >
-              <h4 className="font-bold text-slate-800 group-hover:text-primary transition-colors line-clamp-1">{item.title}</h4>
-              <p className="text-sm text-slate-500 mt-2 line-clamp-1 font-medium">{item.description}</p>
+              <h4 className="font-bold text-slate-800 group-hover:text-primary transition-colors line-clamp-1">
+                {item.title}
+              </h4>
+              <p className="text-sm text-slate-500 mt-2 line-clamp-1 font-medium">
+                {item.description}
+              </p>
             </button>
           ))}
         </div>
