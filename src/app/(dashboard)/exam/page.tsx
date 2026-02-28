@@ -1,8 +1,9 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { collection, addDoc, serverTimestamp, doc, updateDoc, getDocs, query, orderBy } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp, doc, updateDoc, getDocs, query } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import { Question } from '@/lib/types';
@@ -10,7 +11,7 @@ import { QuestionCard } from '@/components/quiz/QuestionCard';
 import { ProgressBar } from '@/components/quiz/ProgressBar';
 import { Celebration } from '@/components/quiz/Celebration';
 import { Button } from '@/components/ui/button';
-import { Loader2, Send, AlertCircle, RefreshCw } from 'lucide-react';
+import { Loader2, Send, AlertCircle, RefreshCw, PenTool } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
@@ -24,7 +25,6 @@ export default function ExamPage() {
   const [isFinished, setIsFinished] = useState(false);
   const [score, setScore] = useState(0);
 
-  // Tải đề thi từ Firestore
   useEffect(() => {
     const fetchQuestions = async () => {
       if (!db) return;
@@ -36,7 +36,7 @@ export default function ExamPage() {
           fetchedQuestions.push({ id: doc.id, ...doc.data() } as Question);
         });
 
-        // Sắp xếp: trắc nghiệm trước, kỹ năng sau (nếu có trường type)
+        // Sắp xếp: trắc nghiệm trước, kỹ năng sau
         fetchedQuestions.sort((a, b) => {
           if (a.type === 'multiple-choice' && b.type === 'skill') return -1;
           if (a.type === 'skill' && b.type === 'multiple-choice') return 1;
@@ -48,7 +48,7 @@ export default function ExamPage() {
         console.error("Error fetching questions:", error);
         toast({
           title: "Lỗi tải đề thi",
-          description: "Không thể lấy dữ liệu từ hệ thống. Vui lòng kiểm tra kết nối.",
+          description: "Vui lòng kiểm tra lại bộ sưu tập 'DeThi' trong Firestore.",
           variant: "destructive"
         });
       } finally {
@@ -67,7 +67,7 @@ export default function ExamPage() {
   };
 
   const handleSubmit = async () => {
-    if (totalQuestions === 0) return;
+    if (totalQuestions === 0 || !db || !user) return;
 
     if (answeredCount < totalQuestions) {
       if (!confirm(`Bạn mới trả lời ${answeredCount}/${totalQuestions} câu. Bạn có chắc chắn muốn nộp bài?`)) {
@@ -86,8 +86,8 @@ export default function ExamPage() {
       
       finalScore = Math.round(finalScore * 10) / 10;
 
-      await addDoc(collection(db, 'results'), {
-        uid: user?.uid,
+      await addDoc(collection(db, 'KetQuaThi'), {
+        uid: user.uid,
         studentName: profile?.fullName,
         classGroup: profile?.classGroup,
         score: finalScore,
@@ -97,7 +97,7 @@ export default function ExamPage() {
       });
 
       if (finalScore > (profile?.highestScore || 0)) {
-        await updateDoc(doc(db, 'users', user!.uid), {
+        await updateDoc(doc(db, 'users', user.uid), {
           highestScore: finalScore
         });
         await refreshProfile();
@@ -136,7 +136,7 @@ export default function ExamPage() {
         <div className="space-y-2">
           <h2 className="text-2xl font-bold">Chưa có đề thi</h2>
           <p className="text-muted-foreground max-w-sm mx-auto">
-            Hệ thống chưa tìm thấy dữ liệu câu hỏi trong bộ sưu tập 'DeThi'. Vui lòng liên hệ quản trị viên.
+            Hệ thống chưa tìm thấy dữ liệu câu hỏi trong bộ sưu tập 'DeThi'. Vui lòng thêm dữ liệu vào Firestore.
           </p>
         </div>
         <Button onClick={() => window.location.reload()} variant="outline" className="rounded-xl">
@@ -174,7 +174,7 @@ export default function ExamPage() {
               <PenTool className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold uppercase tracking-tight">Bài thi Chỉ Huy Đội Giỏi</h1>
+              <h1 className="text-2xl font-bold uppercase tracking-tight">Hội thi Chỉ Huy Đội Giỏi</h1>
               <p className="text-sm text-muted-foreground font-medium">Hệ thống: {totalQuestions} câu hỏi | Thang điểm: 60</p>
             </div>
           </div>
@@ -245,27 +245,5 @@ export default function ExamPage() {
         </div>
       </div>
     </div>
-  );
-}
-
-function PenTool(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m12 19 7-7 3 3-7 7-3-3z" />
-      <path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-      <path d="m2 2 5 5" />
-      <path d="m8.5 8.5 7 7" />
-    </svg>
   );
 }

@@ -1,3 +1,4 @@
+
 export interface UserProfile {
   uid: string;
   fullName: string;

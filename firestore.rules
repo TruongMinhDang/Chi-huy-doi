@@ -2,18 +2,20 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cho phép người dùng đọc và ghi hồ sơ cá nhân của chính họ
+    // Cho phép đọc đề thi (DeThi) cho tất cả người dùng đã đăng nhập
+    match /DeThi/{questionId} {
+      allow read: if request.auth != null;
+    }
+    
+    // Cho phép người dùng tạo và đọc kết quả thi (KetQuaThi) của chính họ
+    match /KetQuaThi/{resultId} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+    
+    // Hồ sơ người dùng (users)
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-    // Cho phép người dùng tạo kết quả thi và xem lại lịch sử của chính họ
-    match /results/{resultId} {
-      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
-      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
-    }
-    // Cho phép tất cả mọi người đọc đề thi để làm bài
-    match /DeThi/{questionId} {
-      allow read: if true;
     }
   }
 }
