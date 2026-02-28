@@ -1,3 +1,4 @@
+
 // Ngân hàng câu hỏi bảo mật (Lưu trên Server - Không bao giờ gửi correctAnswer xuống Client)
 export const FULL_QUESTIONS_BANK = [
   // 30 Câu hỏi trắc nghiệm kiến thức (1.5 điểm/câu = 45 điểm)
@@ -27,7 +28,7 @@ export const FULL_QUESTIONS_BANK = [
     ],
     correctAnswer: 1,
     type: 'skill' as const,
-    points: i < 6 ? 1.7 : 1.6, // (6 * 1.7) + (3 * 1.6) = 10.2 + 4.8 = 15 điểm. Tổng: 45 + 15 = 60 điểm tròn.
+    points: i < 6 ? 1.7 : 1.6, // (6 * 1.7) + (3 * 1.6) = 10.2 + 4.8 = 15 điểm. Tổng: 45 + 15 = 60 điểm.
     category: 'Kỹ năng'
   }))
 ];
@@ -52,6 +53,13 @@ export const LIBRARY_DATA = [
     title: 'Semaphore',
     description: 'Kỹ năng truyền tin bằng cờ hiệu cầm tay.',
     icon: 'Flag',
-    content: 'Semaphore sử dụng hai lá cờ hình vuông, mỗi lá cờ được chia làm hai nửa tam giác màu Đỏ và Vàng...'
+    content: 'Semaphore sử dụng hai lá cờ hình vuông, mỗi lá cờ được chia làm hai nửa tam giác màu Đỏ và Vàng. Vị trí các góc tương ứng với các chữ cái...'
+  },
+  {
+    id: '3',
+    title: 'Nút dây cơ bản',
+    description: 'Kỹ năng thực hành nút dây trong cắm trại và sinh hoạt dã ngoại.',
+    icon: 'Star',
+    content: '1. Nút Dẹt: Dùng để nối hai đầu dây có tiết diện bằng nhau.\n2. Nút Thuyền Chài: Dùng để neo dây vào cọc gỗ.\n3. Nút Ghế Đơn: Dùng để cứu người.'
   }
 ];

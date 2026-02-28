@@ -1,3 +1,4 @@
+
 export interface UserProfile {
   uid: string;
   fullName: string;
@@ -18,28 +19,10 @@ export interface Question {
   // correctAnswer KHÔNG bao giờ được gửi xuống client
 }
 
-export interface ExamConfig {
-  examId: string;
-  duration: number; // minutes
-  isActive: boolean;
-  totalPoints: number;
-}
-
-export interface ExamAttempt {
+export interface ExamResult {
   id?: string;
   uid: string;
-  examId: string;
   score: number;
   totalQuestions: number;
-  startedAt: any;
   submittedAt: any;
-  status: 'completed' | 'abandoned';
-}
-
-export interface LibraryItem {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  content: string;
 }
