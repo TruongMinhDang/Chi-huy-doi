@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -9,8 +10,9 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Award, Users, Loader2 } from 'lucide-react';
+import { Award, Users, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -37,6 +39,7 @@ export default function LandingPage() {
 
     setLoading(true);
     try {
+      // Đăng nhập ẩn danh
       const userCredential = await signInAnonymously(auth);
       const uid = userCredential.user.uid;
 
@@ -54,11 +57,17 @@ export default function LandingPage() {
         description: `Chào mừng ${formData.name}, chúc bạn thi tốt!`
       });
       router.push('/home');
-    } catch (error) {
+    } catch (error: any) {
       console.error("Auth error:", error);
+      let errorMsg = "Không thể khởi tạo phiên thi. Vui lòng thử lại.";
+      
+      if (error.code === 'auth/operation-not-allowed') {
+        errorMsg = "LỖI HỆ THỐNG: Bạn cần bật 'Anonymous Sign-in' trong Firebase Console.";
+      }
+
       toast({
         title: "Lỗi hệ thống",
-        description: "Không thể khởi tạo phiên thi. Vui lòng thử lại.",
+        description: errorMsg,
         variant: "destructive"
       });
     } finally {
@@ -69,8 +78,9 @@ export default function LandingPage() {
   if (authLoading) return <div className="h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary w-10 h-10" /></div>;
 
   return (
-    <div className="flex items-center justify-center p-4 min-h-[80vh] bg-background">
+    <div className="flex flex-col items-center justify-center p-4 min-h-[80vh] bg-background">
       <div className="absolute top-0 left-0 w-full h-1/3 celebration-gradient clip-path-banner opacity-10 pointer-events-none" />
+      
       <Card className="w-full max-w-md border-2 shadow-xl relative z-10 overflow-hidden">
         <div className="h-2 celebration-gradient" />
         <CardHeader className="text-center pt-8">
@@ -120,6 +130,16 @@ export default function LandingPage() {
           </form>
         </CardContent>
       </Card>
+
+      <div className="max-w-md mt-6 space-y-4">
+        <Alert variant="destructive" className="bg-destructive/10 border-destructive/20 text-destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle className="font-bold">Lưu ý cho Quản trị viên</AlertTitle>
+          <AlertDescription className="text-xs">
+            Đảm bảo đã kích hoạt <strong>Anonymous Auth</strong> trong Firebase Console để học sinh có thể đăng nhập.
+          </AlertDescription>
+        </Alert>
+      </div>
     </div>
   );
 }

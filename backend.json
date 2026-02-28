@@ -1,0 +1,7 @@
+
+{
+  "required_services": [
+    "auth",
+    "firestore"
+  ]
+}
