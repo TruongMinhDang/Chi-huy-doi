@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -10,9 +9,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Award, Users, Loader2, AlertCircle } from 'lucide-react';
+import { Award, Users, Loader2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -39,11 +37,9 @@ export default function LandingPage() {
 
     setLoading(true);
     try {
-      // Đăng nhập ẩn danh
       const userCredential = await signInAnonymously(auth);
       const uid = userCredential.user.uid;
 
-      // Khởi tạo profile user trong Firestore
       await setDoc(doc(db, 'users', uid), {
         uid,
         fullName: formData.name,
@@ -59,15 +55,9 @@ export default function LandingPage() {
       router.push('/home');
     } catch (error: any) {
       console.error("Auth error:", error);
-      let errorMsg = "Không thể khởi tạo phiên thi. Vui lòng thử lại.";
-      
-      if (error.code === 'auth/operation-not-allowed') {
-        errorMsg = "LỖI HỆ THỐNG: Bạn cần bật 'Anonymous Sign-in' trong Firebase Console.";
-      }
-
       toast({
         title: "Lỗi hệ thống",
-        description: errorMsg,
+        description: "Không thể khởi tạo phiên thi. Hãy đảm bảo Anonymous Auth đã được bật.",
         variant: "destructive"
       });
     } finally {
@@ -130,16 +120,6 @@ export default function LandingPage() {
           </form>
         </CardContent>
       </Card>
-
-      <div className="max-w-md mt-6 space-y-4">
-        <Alert variant="destructive" className="bg-destructive/10 border-destructive/20 text-destructive">
-          <AlertCircle className="h-4 w-4" />
-          <AlertTitle className="font-bold">Lưu ý cho Quản trị viên</AlertTitle>
-          <AlertDescription className="text-xs">
-            Đảm bảo đã kích hoạt <strong>Anonymous Auth</strong> trong Firebase Console để học sinh có thể đăng nhập.
-          </AlertDescription>
-        </Alert>
-      </div>
     </div>
   );
 }

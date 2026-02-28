@@ -21,7 +21,7 @@ export const Sidebar = () => {
   return (
     <aside className="hidden md:flex flex-col w-64 bg-white border-r border-border h-screen sticky top-0">
       <div className="p-6 border-b border-border">
-        <h1 className="text-xl font-bold text-primary tracking-tight">CHỈ HUY ĐỘI</h1>
+        <h1 className="text-xl font-bold text-primary tracking-tight">CHỈ HUY ĐỘI GIỎI</h1>
         <p className="text-[10px] font-bold text-muted-foreground uppercase">Trần Quang Khải 2026</p>
       </div>
       <nav className="flex-grow p-4 space-y-2">
