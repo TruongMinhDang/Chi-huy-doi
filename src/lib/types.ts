@@ -1,22 +1,35 @@
+export interface UserProfile {
+  uid: string;
+  fullName: string;
+  classGroup: string;
+  highestScore: number;
+  createdAt: any;
+}
+
 export interface Question {
   id: string;
   question: string;
   options: string[];
   correctAnswer: number;
+  type: 'multiple-choice' | 'skill';
+  points: number;
 }
 
-export interface QuizResult {
+export interface ExamResult {
+  id?: string;
   uid: string;
   studentName: string;
-  className: string;
-  answers: Record<string, number>;
+  classGroup: string;
   score: number;
   totalQuestions: number;
-  timestamp: any;
+  answers: Record<string, number | string>;
+  submittedAt: any;
 }
 
-export interface UserSession {
-  uid: string;
-  name: string;
-  className: string;
+export interface LibraryItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  content: string;
 }
