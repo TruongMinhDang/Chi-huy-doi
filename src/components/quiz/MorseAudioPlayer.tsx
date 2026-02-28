@@ -26,12 +26,13 @@ export const MorseAudioPlayer: React.FC<MorseAudioPlayerProps> = ({ code }) => {
       await ctx.resume();
     }
 
-    // Nhịp chuẩn 120ms/đơn vị
-    const dotTime = 0.12; 
-    const dashTime = 0.36; 
-    const gapTime = 0.12; 
-    const letterGapTime = 0.36; 
-    const wordGapTime = 0.84; 
+    // Nhịp chuẩn theo yêu cầu
+    const unitTime = 0.12; // 120ms
+    const dotTime = unitTime; 
+    const dashTime = unitTime * 3; 
+    const gapTime = unitTime; 
+    const letterGapTime = unitTime * 3; 
+    const wordGapTime = unitTime * 7; 
 
     let currentTime = ctx.currentTime + 0.1;
 
@@ -45,7 +46,7 @@ export const MorseAudioPlayer: React.FC<MorseAudioPlayerProps> = ({ code }) => {
       oscillator.connect(gainNode);
       gainNode.connect(ctx.destination);
 
-      // Tạo phong cách tiếng còi thực tế với ramp-up/down cực ngắn
+      // Tạo phong cách tiếng còi thực tế
       gainNode.gain.setValueAtTime(0, currentTime);
       gainNode.gain.linearRampToValueAtTime(0.5, currentTime + 0.01);
       gainNode.gain.setValueAtTime(0.5, currentTime + duration - 0.01);
@@ -65,20 +66,20 @@ export const MorseAudioPlayer: React.FC<MorseAudioPlayerProps> = ({ code }) => {
 
       if (char === '.') {
         playTone(dotTime);
-        if (nextChar && nextChar !== ' ') {
+        if (nextChar && nextChar !== ' ' && nextChar !== '/') {
           currentTime += gapTime;
         }
       } else if (char === '-') {
         playTone(dashTime);
-        if (nextChar && nextChar !== ' ') {
+        if (nextChar && nextChar !== ' ' && nextChar !== '/') {
           currentTime += gapTime;
         }
-      } else if (char === ' ') {
-        // Kiểm tra xem là nghỉ giữa chữ cái (1 dấu cách) hay nghỉ giữa từ (3 dấu cách)
-        if (nextChar === ' ') {
+      } else if (char === ' ' || char === '/') {
+        // Kiểm tra xem là nghỉ giữa chữ cái hay nghỉ giữa từ (/, hoặc nhiều dấu cách)
+        if (char === '/' || nextChar === ' ' || nextChar === '/') {
           currentTime += wordGapTime;
-          // Bỏ qua các dấu cách thừa phía sau
-          while(sequence[i+1] === ' ') i++;
+          // Bỏ qua các dấu cách/gạch thừa phía sau
+          while(sequence[i+1] === ' ' || sequence[i+1] === '/') i++;
         } else {
           currentTime += letterGapTime;
         }

@@ -250,8 +250,8 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     correctAnswer: "VƯƠN MÌNH",
     mediaType: 'morse',
-    morseCode: "...- ..- .-- --- .-- -.   -- .. -. .... ..-. ",
-    placeholder: "Nhập đáp án (có dấu tiếng Việt)..."
+    morseCode: "...- ..- --- .-- -.   -- .. -. .... ..-. ",
+    placeholder: "Nhập bản dịch của bạn (Ví dụ: VƯƠN MÌNH, VUOWN MINHF, hoặc VUON MINH)"
   },
   {
     id: 'skill-32',

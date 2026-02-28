@@ -16,7 +16,25 @@ export async function submitExamAction(answers: Record<string, any>) {
     const userAnswer = answers[q.id];
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
-    // Logic chấm điểm đặc biệt cho Câu 32 (skill-32)
+    // Logic chấm điểm cho Câu 31 (skill-31)
+    if (q.id === 'skill-31') {
+      const ans = String(userAnswer).trim().toUpperCase();
+      // [MỨC 4 ĐIỂM] - Đúng tiếng Việt có dấu
+      if (ans === "VƯƠN MÌNH") {
+        score += 4;
+      } 
+      // [MỨC 3 ĐIỂM] - Đúng bộ chữ Telex
+      else if (ans === "VUOWN MINHF" || ans === "VUONW MINHF") {
+        score += 3;
+      }
+      // [MỨC 2 ĐIỂM] - Đúng chữ không dấu
+      else if (ans === "VUON MINH") {
+        score += 2;
+      }
+      return;
+    }
+
+    // Logic chấm điểm cho Câu 32 (skill-32)
     if (q.id === 'skill-32') {
       const ans = String(userAnswer).trim().toUpperCase();
       const morseAns = String(userAnswer).trim();
