@@ -4,9 +4,28 @@
 import { FULL_QUESTIONS_BANK, EXAM_CONFIG } from '@/lib/mock-data';
 import { Question } from '@/lib/types';
 
+// Hàm xáo trộn mảng Fisher-Yates
+function shuffle<T>(array: T[]): T[] {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+}
+
 export async function getExamQuestions(): Promise<Question[]> {
-  // Trả về câu hỏi nhưng giấu đáp án đúng
-  return FULL_QUESTIONS_BANK.map(({ correctAnswer, ...q }) => q as Question);
+  // 1. Xáo trộn thứ tự câu hỏi
+  const shuffledQuestions = shuffle(FULL_QUESTIONS_BANK);
+
+  // 2. Xáo trộn thứ tự các phương án trả lời cho từng câu trắc nghiệm
+  return shuffledQuestions.map(({ correctAnswer, ...q }) => {
+    const question = { ...q } as Question;
+    if (question.type === 'multiple-choice' && question.options) {
+      question.options = shuffle(question.options);
+    }
+    return question;
+  });
 }
 
 export async function submitExamAction(answers: Record<string, any>) {
@@ -16,18 +35,24 @@ export async function submitExamAction(answers: Record<string, any>) {
     const userAnswer = answers[q.id];
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
+    // Logic chấm điểm cho các câu trắc nghiệm (so sánh theo nội dung text thay vì index vì đã xáo trộn)
+    if (q.type === 'multiple-choice') {
+      const correctText = q.options![q.correctAnswer as number];
+      if (userAnswer === correctText) {
+        score += q.points;
+      }
+      return;
+    }
+
     // Logic chấm điểm cho Câu 31 (skill-31)
     if (q.id === 'skill-31') {
       const ans = String(userAnswer).trim().toUpperCase();
-      // [MỨC 4 ĐIỂM] - Đúng tiếng Việt có dấu
       if (ans === "VƯƠN MÌNH") {
         score += 4;
       } 
-      // [MỨC 3 ĐIỂM] - Đúng bộ chữ Telex
       else if (ans === "VUOWN MINHF" || ans === "VUONW MINHF") {
         score += 3;
       }
-      // [MỨC 2 ĐIỂM] - Đúng chữ không dấu
       else if (ans === "VUON MINH") {
         score += 2;
       }
@@ -39,45 +64,34 @@ export async function submitExamAction(answers: Record<string, any>) {
       const ans = String(userAnswer).trim().toUpperCase();
       const morseAns = String(userAnswer).trim();
 
-      // [MỨC 4 ĐIỂM] - Morse có dấu (Telex encoded)
       if (morseAns === "... .- .-- -..- -. / ... .- -. --. ..-." || 
           morseAns === "... .- .-- -. -..- / ... .- -. --. ..-." ||
           morseAns === "... .- .-- -..- -. / ... .- -. --. ..-." ||
           morseAns === "... .- .-- -..- -. / ... .- -. --. ..-.") {
         score += 4;
       } 
-      // [MỨC 3 ĐIỂM] - Chữ Telex
       else if (ans.includes("SAWXN") || ans.includes("SANGF") || ans === "SA WX N / S A N G F" || ans === "SẴN SÀNG") {
         score += 3;
       }
-      // [MỨC 2 ĐIỂM] - Morse không dấu
       else if (morseAns === "... .- -. / ... .- -. --.") {
         score += 2;
       }
       return;
     }
 
-    if (q.type === 'multiple-choice') {
-      if (userAnswer === q.correctAnswer) {
+    // Chấm điểm cho các câu hỏi nhập liệu văn bản thông thường
+    if (typeof q.correctAnswer === 'string' && typeof userAnswer === 'string') {
+      const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
+      const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
+      
+      if (normalizedCorrect === normalizedUser) {
         score += q.points;
-      }
-    } else {
-      // Chấm điểm cho các câu hỏi nhập liệu văn bản thông thường
-      if (typeof q.correctAnswer === 'string' && typeof userAnswer === 'string') {
-        const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
-        const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
-        
-        if (normalizedCorrect === normalizedUser) {
-          score += q.points;
-        } else if (normalizedUser.length > 30) {
-          // Đối với các câu tự luận cảm nhận, chấm linh hoạt
-          score += q.points;
-        }
+      } else if (normalizedUser.length > 30) {
+        score += q.points;
       }
     }
   });
 
-  // Điểm tối đa là 60
   const finalScore = Math.min(EXAM_CONFIG.totalPoints, Math.round(score * 10) / 10);
 
   return {

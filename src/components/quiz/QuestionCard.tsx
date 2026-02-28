@@ -57,7 +57,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </h3>
           </div>
 
-          {/* Media Section */}
           <div className="space-y-6">
             {mediaType === 'morse' && morseCode && (
               <MorseAudioPlayer code={morseCode} />
@@ -82,12 +81,13 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {type === 'multiple-choice' && options ? (
             <div className="grid gap-3 md:gap-4 mt-4">
               {options.map((option, idx) => {
-                const isSelected = selectedOption === idx;
+                // So sánh bằng nội dung text thay vì index để hỗ trợ xáo trộn
+                const isSelected = selectedOption === option;
                 const label = String.fromCharCode(65 + idx);
                 return (
                   <button
                     key={idx}
-                    onClick={() => onSelect(idx)}
+                    onClick={() => onSelect(option)}
                     className={cn(
                       "group relative w-full text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 flex items-center gap-4",
                       isSelected 
