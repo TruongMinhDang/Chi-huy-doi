@@ -86,7 +86,7 @@ export default function LandingPage() {
           <CardContent>
             <form onSubmit={handleStart} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase flex items-center gap-2 text-slate-500">
+                <label className="text-xs font-bold flex items-center gap-2 text-slate-500">
                   <Award className="w-4 h-4 text-primary" /> Họ và tên Đội viên
                 </label>
                 <Input 
@@ -98,7 +98,7 @@ export default function LandingPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase flex items-center gap-2 text-slate-500">
+                <label className="text-xs font-bold flex items-center gap-2 text-slate-500">
                   <Users className="w-4 h-4 text-primary" /> Lớp / Chi đội
                 </label>
                 <Input 
@@ -120,7 +120,7 @@ export default function LandingPage() {
           </CardContent>
         </Card>
 
-        <div className="flex justify-center items-center gap-2 text-slate-400 text-[10px] font-black uppercase tracking-widest">
+        <div className="flex justify-center items-center gap-2 text-slate-400 text-[11px] font-medium">
           <ShieldCheck className="w-4 h-4 text-primary" /> Bảo mật mã hóa Server-side
         </div>
       </div>

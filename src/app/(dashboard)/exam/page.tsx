@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -135,7 +134,6 @@ export default function ExamPage() {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
-      {/* Header đỏ theo mẫu */}
       <header className="bg-primary text-white h-14 flex items-center justify-between px-4 md:px-8 shadow-md sticky top-0 z-50">
         <div className="flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold border border-white/30">
           <Wifi className="w-4 h-4 text-green-400" />
@@ -153,7 +151,6 @@ export default function ExamPage() {
       </header>
 
       <main className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Vùng hiển thị câu hỏi */}
         <div className="lg:col-span-3 space-y-6">
           <div className="relative group">
             <button 
@@ -184,7 +181,7 @@ export default function ExamPage() {
           </div>
           
           <div className="flex justify-between items-center bg-white p-4 rounded-xl border shadow-sm">
-            <span className="text-xs font-bold text-slate-400 uppercase">Câu hỏi số {currentIndex + 1} trên {questions.length}</span>
+            <span className="text-xs font-bold text-slate-400">Câu hỏi số {currentIndex + 1} trên {questions.length}</span>
             <div className="flex gap-2">
                <Button variant="outline" size="sm" onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))} disabled={currentIndex === 0}>Quay lại</Button>
                <Button size="sm" onClick={() => setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1))} disabled={currentIndex === questions.length - 1}>Tiếp theo</Button>
@@ -192,7 +189,6 @@ export default function ExamPage() {
           </div>
         </div>
 
-        {/* Sidebar bảng tiến độ theo mẫu */}
         <aside className="space-y-6">
           <div className="bg-white p-6 rounded-2xl border shadow-sm space-y-6">
             <Button 

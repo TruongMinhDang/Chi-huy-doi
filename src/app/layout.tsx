@@ -27,8 +27,8 @@ export default function RootLayout({
               {children}
             </main>
             <footer className="w-full py-4 bg-white/50 backdrop-blur-sm border-t border-border mt-auto">
-              <p className="text-center text-[10px] font-bold text-muted-foreground px-4 uppercase tracking-tighter">
-                Sản phẩm số Liên Đội Trần Quang Khải — Bản quyền 2025 Trương Minh Đăng
+              <p className="text-center text-[11px] font-medium text-muted-foreground px-4">
+                Sản phẩm số Liên Đội Trần Quang Khải — Bản quyền © 2025 Trương Minh Đăng
               </p>
             </footer>
           </div>
