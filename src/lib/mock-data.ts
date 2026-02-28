@@ -245,7 +245,7 @@ export const FULL_QUESTIONS_BANK = [
   // --- PHẦN 2: KỸ NĂNG CHỈ HUY SIÊU CẤP (09 CÂU - 30 ĐIỂM) ---
   {
     id: 'skill-31',
-    question: "Hãy lắng nghe đoạn tín hiệu còi sau và giải mã bản tin (Gợi ý: Bản tin có dấu tiếng Việt).",
+    question: "Hãy lắng nghe đoạn tín hiệu còi sau và giải mã bản tin.",
     type: 'text',
     points: 4,
     correctAnswer: "VƯƠN MÌNH",
@@ -266,7 +266,7 @@ export const FULL_QUESTIONS_BANK = [
     question: "Quan sát hình ảnh các dấu đường sau đây và mô tả lại chi tiết hành trình mà bạn đã đi qua.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://images.unsplash.com/photo-1659269742741-ce6cd5780a73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0cmFpbCUyMHNpZ25zfGVufDB8fHx8MTc3MjI2Mzk5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+    mediaUrl: "https://images.unsplash.com/photo-1659269742741-ce6cd5780a73?q=80&w=800&auto=format&fit=crop",
     mediaType: 'image',
     placeholder: "Nhập đáp án tại đây..."
   },
@@ -283,7 +283,7 @@ export const FULL_QUESTIONS_BANK = [
     question: "Hãy ghép đôi hình ảnh và tên chòm sao (A-Sao Bắc Cực, B-Đại Hùng, C-Thiên Hậu, D-Thần Nông). Trình bày theo mẫu: A-2; B-1; C-4; D-3.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/sky2026/800/400",
+    mediaUrl: "https://images.unsplash.com/photo-1505058973757-218152711af3?q=80&w=800&auto=format&fit=crop",
     mediaType: 'image',
     correctAnswer: "A-2; B-1; C-4; D-3",
     placeholder: "Nhập đáp án tại đây..."
@@ -293,7 +293,7 @@ export const FULL_QUESTIONS_BANK = [
     question: "Lý giải phương pháp tìm hướng Bắc từ chòm sao Đại Hùng.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/stars2026/800/400",
+    mediaUrl: "https://images.unsplash.com/photo-1532974297617-c0f05fe48bff?q=80&w=800&auto=format&fit=crop",
     mediaType: 'image',
     placeholder: "Nhập đáp án tại đây..."
   },
