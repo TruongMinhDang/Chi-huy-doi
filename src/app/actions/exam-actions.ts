@@ -21,14 +21,11 @@ export async function getExamQuestions(): Promise<Question[]> {
   // 2. Xáo trộn thứ tự các câu trắc nghiệm
   const shuffledMcqs = shuffle(mcqs);
 
-  // 3. Xáo trộn phương án cho từng câu trắc nghiệm và giữ lại giá trị đúng
+  // 3. Xáo trộn phương án cho từng câu trắc nghiệm
   const processedMcqs = shuffledMcqs.map((q) => {
     const question = { ...q } as Question;
     if (question.options) {
-      // Lưu lại text của đáp án đúng trước khi xáo trộn
-      const correctText = question.options[q.correctAnswer as number];
       question.options = shuffle(question.options);
-      // Tìm vị trí mới của đáp án đúng (tuy nhiên ta sẽ chấm điểm theo text ở server)
     }
     return question;
   });
@@ -45,15 +42,15 @@ export async function submitExamAction(answers: Record<string, any>) {
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
     // Chấm điểm trắc nghiệm (so sánh nội dung văn bản để chống lỗi xáo trộn)
-    if (q.type === 'multiple-choice') {
-      const correctText = q.options![q.correctAnswer as number];
+    if (q.type === 'multiple-choice' && q.options) {
+      const correctText = q.options[q.correctAnswer as number];
       if (userAnswer === correctText) {
         score += q.points;
       }
       return;
     }
 
-    // [CÂU 31] - VƯƠN MÌNH - Chấm điểm 3 mức
+    // [CÂU 31] - VƯƠN MÌNH - Chấm điểm 4 mức
     if (q.id === 'skill-31') {
       const ans = String(userAnswer).trim().toUpperCase();
       if (ans === "VƯƠN MÌNH") {
@@ -68,7 +65,7 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // [CÂU 32] - SẴN SÀNG - Chấm điểm 3 mức
+    // [CÂU 32] - SẴN SÀNG - Chấm điểm 4 mức
     if (q.id === 'skill-32') {
       const ans = String(userAnswer).trim().toUpperCase();
       if (ans === "... .- .-- -..- -. / ... .- -. --. ..-." || ans === "... .- .-- -. -..- / ... .- -. --. ..-.") {
