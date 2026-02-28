@@ -333,23 +333,48 @@ export const LIBRARY_DATA = [
     title: 'Morse: Ngôn ngữ của những Chỉ Huy Đội kiệt xuất',
     description: 'Bí kíp truyền tin bí mật bằng âm thanh, ánh sáng và hình ảnh.',
     icon: 'MessageSquare',
-    content: `1. Morse là gì?
-Mã Morse là một hệ thống truyền tin bằng các tín hiệu ngắn (Chấm - Dot) và dài (Gạch - Dash).
+    content: `Chào các bạn Chỉ huy Đội tài năng! Trong hành trình chinh phục danh hiệu Chỉ Huy Đội Giỏi 2026, kỹ năng truyền tin Morse chính là "vũ khí" bí mật giúp chúng ta liên lạc trong mọi điều kiện khắc nghiệt. Hãy cùng khám phá trọn bộ bí kíp này nhé!
+
+1. Morse là gì?
+Mã Morse là một hệ thống truyền tin bằng các tín hiệu ngắn (Chấm - Dot) và dài (Gạch - Dash). Tín hiệu này có thể truyền đi bằng:
+- Âm thanh: Tiếng còi (tít, te), tiếng gõ.
+- Ánh sáng: Đèn pin, gương phản chiếu.
+- Hình ảnh: Cờ vẫy, khói hoặc cử động cơ thể.
 
 2. Bảng Mã Morse "Thần Thánh"
 🔹 Nhóm Đối Xứng (Dễ nhớ nhất)
-E (.) đối với T (-)
-I (..) đối với M (--)
-S (...) đối với O (---)
-A (.-) đối với N (-.)
+- E (.) đối với T (-)
+- I (..) đối với M (--)
+- S (...) đối với O (---)
+- A (.-) đối với N (-.)
 
-🔹 Nhóm Chữ Số
-Số 1: .---- | Số 2: ..--- | Số 3: ...-- | Số 4: ....- | Số 5: .....
-Số 6: -.... | Số 7: --... | Số 8: ---.. | Số 9: ----. | Số 0: -----
+🔹 Nhóm Chữ Số (Theo quy luật 5 đơn vị)
+- Số 1: .---- | Số 2: ..--- | Số 3: ...--
+- Số 4: ....- | Số 5: .....
+- Số 6: -.... | Số 7: --... | Số 8: ---..
+- Số 9: ----. | Số 0: -----
 
-3. Quy Tắc "Thép"
-- Tỷ lệ: 1 dấu Gạch (-) bằng 3 dấu Chấm (.).
-- Khoảng cách: Giữa các chữ cái nghỉ 3 đơn vị, giữa các từ nghỉ 7 đơn vị.`
+3. Quy Tắc "Thép" Khi Truyền Tin
+- Tỷ lệ: 1 dấu Gạch (-) có độ dài bằng 3 dấu Chấm (.).
+- Khoảng cách: 
+  + Giữa các dấu trong một chữ: Nghỉ 1 đơn vị.
+  + Giữa các chữ cái trong một từ: Nghỉ 3 đơn vị.
+  + Giữa hai từ (khoảng trắng): Nghỉ 7 đơn vị.
+
+4. Các Tín Hiệu Chỉ Huy Cần Biết
+- AAA: Tín hiệu xin phát (Bắt đầu).
+- EEEEEEEE (8 chữ E): Tín hiệu báo sai, yêu cầu hủy bỏ từ vừa phát và phát lại.
+- AR: Tín hiệu kết thúc bản tin.
+- K: Tín hiệu sẵn sàng nhận tin.
+
+💡 Mẹo nhỏ cho sĩ tử:
+Khi đi thi, nếu gặp các câu hỏi giải mã như câu 31 trong bộ đề: -.. . -., bạn hãy nhẩm nhanh:
+- -.. là D
+- . là E
+- -. là N
+=> Kết quả là DEN (Đèn). Thật đơn giản phải không nào?
+
+Liên Đội Trần Quang Khải`
   },
   {
     id: 'semaphore-basics',
@@ -362,7 +387,10 @@ Người phát tin cầm 2 lá cờ vuông (mỗi cạnh 40cm, chia hai màu đ�
 2. Cách phát:
 - Tay luôn thẳng, không gập khuỷu.
 - Chữ cái được xác định bởi góc độ của hai cánh tay.
-- Ví dụ: Chữ R là hai tay dang ngang 180 độ.`
+- Ví dụ: Chữ R là hai tay dang ngang 180 độ.
+
+3. Lưu ý an toàn:
+Luôn đứng ở vị trí cao, thoáng và có nền tương phản để người nhận dễ quan sát.`
   },
   {
     id: 'signs-nature',
@@ -375,15 +403,17 @@ Người phát tin cầm 2 lá cờ vuông (mỗi cạnh 40cm, chia hai màu đ�
 - Nguy hiểm: Hai vạch chéo nhau hoặc hình chữ X.
 
 2. Tìm hướng Bắc:
-- Dùng chòm sao Đại Hùng: Kéo dài 5 lần khoảng cách hai ngôi sao ở thành gáo sẽ tìm thấy Sao Bắc Cực.`
+- Dùng chòm sao Đại Hùng (Gáo Lớn): Kéo dài 5 lần khoảng cách hai ngôi sao ở thành gáo sẽ tìm thấy Sao Bắc Cực.
+- Dùng đồng hồ kim: Phương pháp dùng kim giờ và số 12 để tìm hướng.`
   },
   {
     id: 'knots-skills',
     title: 'Kỹ năng Nút dây cơ bản',
     description: 'Các loại nút dây ứng dụng trong dựng lều và cứu nạn.',
     icon: 'Star',
-    content: `1. Nút Thuyền Chài: Dùng để neo dây vào cọc gỗ.
-2. Nút Ghế Đơn: Dùng để cứu người từ dưới hố hoặc trên cao xuống.
-3. Nút Dẹt: Dùng để nối hai đầu dây có tiết diện bằng nhau.`
+    content: `1. Nút Thuyền Chài: Dùng để neo dây vào cọc gỗ, khởi đầu của các mối liên kết.
+2. Nút Ghế Đơn: Nút dây cứu sinh, dùng để cứu người từ dưới hố hoặc trên cao xuống.
+3. Nút Dẹt: Dùng để nối hai đầu dây có tiết diện bằng nhau.
+4. Nút Thòng Lọng: Dùng để bắt súc vật hoặc buộc neo.`
   }
 ];
