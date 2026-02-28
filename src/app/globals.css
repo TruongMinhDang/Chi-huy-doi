@@ -11,20 +11,20 @@
     --card-foreground: 0 0% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 15%;
-    --primary: 0 75% 48%; /* Đỏ cờ #DA251D */
+    --primary: 221 83% 53%; /* Chuyển sang tông xanh dương làm chủ đạo để hợp với gradient mới */
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 100% 50%; /* Vàng #FFD700 */
+    --secondary: 142 70% 50%; /* Xanh lá nhạt */
     --secondary-foreground: 0 0% 10%;
     --muted: 0 0% 95%;
     --muted-foreground: 0 0% 40%;
-    --accent: 45 100% 50%;
+    --accent: 142 70% 50%;
     --accent-foreground: 0 0% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 0 75% 48%;
-    --radius: 1rem;
+    --ring: 221 83% 53%;
+    --radius: 1.25rem;
   }
 }
 
@@ -34,16 +34,17 @@
   }
   body {
     @apply bg-background text-foreground font-body;
-    user-select: none; /* Chống quét khối toàn trang */
+    user-select: none;
   }
 }
 
+/* Gradient Xanh lá nhạt - Xanh dương theo yêu cầu */
 .youth-gradient {
-  background: linear-gradient(135deg, #DA251D 0%, #FFD700 100%);
+  background: linear-gradient(135deg, #4ade80 0%, #3b82f6 100%);
 }
 
 .celebration-gradient {
-  background: linear-gradient(135deg, #DA251D 0%, #FFD700 100%);
+  background: linear-gradient(135deg, #4ade80 0%, #3b82f6 100%);
 }
 
 @keyframes bounce-soft {

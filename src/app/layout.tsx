@@ -1,10 +1,11 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'CHỈ HUY ĐỘI GIỎI 2026',
+  title: 'Chỉ Huy Đội Giỏi 2026',
   description: 'Nền tảng thi trực tuyến chuyên nghiệp - Liên Đội Trần Quang Khải',
 };
 
@@ -26,9 +27,9 @@ export default function RootLayout({
             <main className="flex-grow">
               {children}
             </main>
-            <footer className="w-full py-4 bg-white/50 backdrop-blur-sm border-t border-border mt-auto">
-              <p className="text-center text-[11px] font-medium text-muted-foreground px-4">
-                Sản phẩm số Liên Đội Trần Quang Khải — Bản quyền © 2025 Trương Minh Đăng
+            <footer className="w-full py-6 bg-white border-t border-border mt-auto">
+              <p className="text-center text-[12px] font-medium text-slate-500 px-4">
+                Sản phẩm số của Liên Đội Trần Quang Khải — Bản quyền © 2025 Trương Minh Đăng
               </p>
             </footer>
           </div>

@@ -1,8 +1,9 @@
+
 "use client";
 
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Trophy, Star, RefreshCw, PartyPopper } from 'lucide-react';
+import { Trophy, PartyPopper, RefreshCw, Home } from 'lucide-react';
 
 interface CelebrationProps {
   score: number;
@@ -19,9 +20,8 @@ export const Celebration: React.FC<CelebrationProps> = ({ score, total, onRestar
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/95 backdrop-blur-md overflow-hidden">
-      {/* Decorative Confetti Elements */}
-      <div className="absolute inset-0 pointer-events-none opacity-50">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-white/95 backdrop-blur-md overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none opacity-40">
         {[...Array(20)].map((_, i) => (
           <div 
             key={i}
@@ -38,47 +38,46 @@ export const Celebration: React.FC<CelebrationProps> = ({ score, total, onRestar
       </div>
 
       <div className={`max-w-md w-full text-center transition-all duration-1000 transform ${showContent ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-12 opacity-0 scale-95'}`}>
-        <div className="relative inline-block mb-8">
+        <div className="relative inline-block mb-10">
           <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150 animate-pulse" />
-          <div className="relative w-32 h-32 mx-auto rounded-full celebration-gradient flex items-center justify-center shadow-2xl border-4 border-white">
+          <div className="relative w-36 h-36 mx-auto rounded-[2.5rem] celebration-gradient flex items-center justify-center shadow-2xl border-4 border-white">
             <Trophy className="w-16 h-16 text-white" />
           </div>
-          <div className="absolute -top-2 -right-2 bg-accent text-white p-3 rounded-full shadow-lg">
+          <div className="absolute -top-4 -right-4 bg-green-500 text-white p-4 rounded-2xl shadow-lg border-4 border-white animate-bounce-soft">
             <PartyPopper className="w-6 h-6" />
           </div>
         </div>
 
-        <h1 className="text-4xl font-bold mb-2 font-headline text-foreground uppercase">XUẤT SẮC!</h1>
-        <p className="text-lg text-muted-foreground mb-8">
-          Bạn đã hoàn thành bài thi <span className="font-bold text-primary">Chỉ Huy Đội Giỏi</span>
+        <h1 className="text-4xl font-black mb-3 text-slate-900 tracking-tight">Hoàn thành xuất sắc!</h1>
+        <p className="text-lg text-slate-500 mb-10 font-medium">
+          Bạn đã hoàn thành bài thi Chỉ Huy Đội Giỏi 2026.
         </p>
 
-        <div className="grid grid-cols-2 gap-4 mb-8">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
-            <div className="text-3xl font-bold text-primary">{score}</div>
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Câu đúng</div>
+        <div className="grid grid-cols-2 gap-6 mb-10">
+          <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm">
+            <div className="text-4xl font-black text-primary mb-1">{score}</div>
+            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Điểm thi</div>
           </div>
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
-            <div className="text-3xl font-bold text-accent">{total > 0 ? Math.round((score/total) * 10) : 0}/10</div>
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Điểm số</div>
+          <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm">
+            <div className="text-4xl font-black text-slate-800 mb-1">60</div>
+            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Tối đa</div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <Button 
-            onClick={() => window.location.reload()} 
+            onClick={() => window.location.href = '/home'} 
             size="lg" 
-            className="w-full h-14 rounded-2xl text-lg font-bold shadow-lg"
+            className="w-full h-16 rounded-2xl text-lg font-black shadow-xl shadow-primary/20 youth-gradient border-none"
           >
-            Về Trang Chủ
+            <Home className="w-5 h-5 mr-2" /> Quay về trang chủ
           </Button>
           <Button 
             variant="outline" 
             onClick={onRestart} 
-            className="w-full h-12 rounded-2xl font-medium border-2"
+            className="w-full h-14 rounded-2xl font-bold border-2 border-slate-100 text-slate-600 hover:bg-slate-50"
           >
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Làm Lại Bài Thi
+            <RefreshCw className="w-4 h-4 mr-2" /> Làm lại bài thi
           </Button>
         </div>
       </div>
