@@ -16,7 +16,7 @@ let app: FirebaseApp | undefined;
 let db: Firestore | undefined;
 let auth: Auth | undefined;
 
-// Kiểm tra tính hợp lệ của cấu hình trước khi khởi tạo
+// Kiểm tra tính hợp lệ của cấu hình
 const isConfigValid = !!(firebaseConfig.apiKey && firebaseConfig.apiKey !== "undefined");
 
 try {

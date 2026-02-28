@@ -11,7 +11,7 @@ service cloud.firestore {
       allow read: if request.auth != null && resource.data.uid == request.auth.uid;
       allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
     }
-    // Cho phép tất cả mọi người đọc đề thi
+    // Cho phép tất cả mọi người đọc đề thi để làm bài
     match /DeThi/{questionId} {
       allow read: if true;
     }
