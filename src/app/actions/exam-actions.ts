@@ -1,3 +1,4 @@
+
 'use server';
 
 import { FULL_QUESTIONS_BANK, EXAM_CONFIG } from '@/lib/mock-data';
@@ -14,7 +15,7 @@ function shuffle<T>(array: T[]): T[] {
 }
 
 export async function getExamQuestions(): Promise<Question[]> {
-  // 1. Phân loại câu hỏi: Chỉ xáo trộn trắc nghiệm
+  // 1. Phân loại câu hỏi: Chỉ xáo trộn các câu trắc nghiệm
   const mcqs = FULL_QUESTIONS_BANK.filter(q => q.type === 'multiple-choice');
   const skills = FULL_QUESTIONS_BANK.filter(q => q.type !== 'multiple-choice');
 
@@ -30,7 +31,8 @@ export async function getExamQuestions(): Promise<Question[]> {
     return question;
   });
 
-  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (giữ nguyên thứ tự cố định ở cuối)
+  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (giữ nguyên thứ tự cố định ở cuối từ 31-39)
+  // Lưu ý: Filter skills để đảm bảo chúng luôn ở cuối theo đúng thứ tự trong FULL_QUESTIONS_BANK
   return [...processedMcqs, ...skills];
 }
 

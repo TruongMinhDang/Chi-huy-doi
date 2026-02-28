@@ -263,10 +263,10 @@ export const FULL_QUESTIONS_BANK = [
   },
   {
     id: 'skill-33',
-    question: "Dựa vào các dấu đường trên sơ đồ (Bắt đầu -> Đi thẳng -> Rẽ trái -> Nguy hiểm -> Có nước -> Đích), hãy dùng ngôn từ văn học phiêu lưu để thuật lại hành trình này.",
+    question: "Quan sát hình ảnh các dấu đường sau đây và mô tả lại chi tiết hành trình mà bạn đã đi qua.",
     type: 'text',
     points: 4,
-    mediaUrl: "https://picsum.photos/seed/trailmarks2026/800/400",
+    mediaUrl: "https://images.unsplash.com/photo-1659269742741-ce6cd5780a73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0cmFpbCUyMHNpZ25zfGVufDB8fHx8MTc3MjI2Mzk5MHww&ixlib=rb-4.1.0&q=80&w=1080",
     mediaType: 'image',
     placeholder: "Nhập đáp án tại đây..."
   },
