@@ -10,10 +10,11 @@ import { Question } from '@/lib/types';
 import { QuestionCard } from '@/components/quiz/QuestionCard';
 import { Celebration } from '@/components/quiz/Celebration';
 import { Button } from '@/components/ui/button';
-import { Loader2, Send, Timer, AlertTriangle } from 'lucide-react';
+import { Loader2, Send, Timer, ChevronLeft, ChevronRight, Wifi } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { getExamQuestions, submitExamAction } from '@/app/actions/exam-actions';
 import { EXAM_CONFIG } from '@/lib/mock-data';
+import { cn } from '@/lib/utils';
 
 export default function ExamPage() {
   const { user, profile, refreshProfile } = useAuth();
@@ -26,8 +27,8 @@ export default function ExamPage() {
   const [isFinished, setIsFinished] = useState(false);
   const [finalScore, setFinalScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(EXAM_CONFIG.duration * 60);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  // 1. Khởi tạo đề thi bảo mật từ Server
   useEffect(() => {
     const initExam = async () => {
       try {
@@ -42,16 +43,13 @@ export default function ExamPage() {
     initExam();
   }, []);
 
-  // 2. Chống gian lận: Chặn chuột phải & Copy-Paste
   useEffect(() => {
     const handleContextMenu = (e: MouseEvent) => e.preventDefault();
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'v' || e.key === 'u' || e.key === 's')) {
         e.preventDefault();
-        toast({ title: "Cảnh báo", description: "Hành động bị chặn để bảo vệ tính công bằng!" });
       }
     };
-    
     document.addEventListener('contextmenu', handleContextMenu);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -60,22 +58,6 @@ export default function ExamPage() {
     };
   }, []);
 
-  // 3. Chống gian lận: Theo dõi Page Visibility
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden' && !isFinished) {
-        toast({
-          title: "Lưu ý tập trung!",
-          description: "Hệ thống ghi nhận bạn đã rời khỏi trang làm bài.",
-          variant: "destructive"
-        });
-      }
-    };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
-  }, [isFinished]);
-
-  // 4. Đồng hồ đếm ngược 90 phút
   useEffect(() => {
     if (timeLeft <= 0 && !isFinished) {
       handleSubmit();
@@ -89,7 +71,7 @@ export default function ExamPage() {
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
     const s = seconds % 60;
-    return `${h > 0 ? h + ':' : ''}${m < 10 && h > 0 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+    return `${h > 0 ? h + ' giờ ' : ''}${m} phút ${s} giây`;
   };
 
   const handleSelectOption = (questionId: string, optionIndex: number) => {
@@ -99,13 +81,9 @@ export default function ExamPage() {
 
   const handleSubmit = async () => {
     if (isSubmitting || isFinished || !user || !db) return;
-
     setIsSubmitting(true);
     try {
-      // Chấm điểm bảo mật phía Server (không để lộ đáp án ở Client)
       const result = await submitExamAction(answers);
-      
-      // Lưu kết quả vào bộ sưu tập 'exam_attempts'
       await addDoc(collection(db, 'exam_attempts'), {
         uid: user.uid,
         examId: EXAM_CONFIG.examId,
@@ -117,7 +95,6 @@ export default function ExamPage() {
         submittedAt: serverTimestamp(),
       });
 
-      // Cập nhật điểm cao nhất trong bộ sưu tập 'users'
       if (result.score > (profile?.highestScore || 0)) {
         await updateDoc(doc(db, 'users', user.uid), {
           highestScore: result.score
@@ -127,9 +104,7 @@ export default function ExamPage() {
 
       setFinalScore(result.score);
       setIsFinished(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
-      console.error("Submit error:", error);
       toast({ title: "Lỗi", description: "Không thể nộp bài thi.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
@@ -138,9 +113,9 @@ export default function ExamPage() {
 
   if (loading) {
     return (
-      <div className="h-[80vh] flex flex-col items-center justify-center gap-4">
+      <div className="h-screen flex flex-col items-center justify-center gap-4 bg-slate-50">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
-        <p className="font-bold text-primary animate-pulse uppercase tracking-widest">Đang khởi tạo bài thi bảo mật...</p>
+        <p className="font-bold text-primary uppercase tracking-widest">Đang khởi tạo bài thi...</p>
       </div>
     );
   }
@@ -155,77 +130,119 @@ export default function ExamPage() {
     );
   }
 
+  const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(answers).length;
-  const progress = (answeredCount / questions.length) * 100;
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-40">
-      {/* Sticky Progress & Timer */}
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <div className="bg-primary text-white p-3 shadow-md flex justify-between items-center md:px-12">
-          <div className="flex items-center gap-2">
-            <Timer className={`w-5 h-5 ${timeLeft < 300 ? 'text-yellow-300 animate-pulse' : ''}`} />
-            <span className="font-mono text-xl font-bold">{formatTime(timeLeft)}</span>
-          </div>
-          <div className="hidden md:block font-bold text-sm uppercase">
-            {profile?.fullName} — {profile?.classGroup}
-          </div>
-          <div className="flex items-center gap-2 text-sm font-bold">
-            TIẾN ĐỘ: {answeredCount}/{questions.length}
-          </div>
+    <div className="min-h-screen bg-slate-100 flex flex-col">
+      {/* Header đỏ theo mẫu */}
+      <header className="bg-primary text-white h-14 flex items-center justify-between px-4 md:px-8 shadow-md sticky top-0 z-50">
+        <div className="flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold border border-white/30">
+          <Wifi className="w-4 h-4 text-green-400" />
+          <span className="hidden sm:inline">Đang trực tuyến</span>
         </div>
-        <div className="h-2 bg-slate-200">
-          <div 
-            className="h-full bg-yellow-400 transition-all duration-500" 
-            style={{ width: `${progress}%` }}
-          />
+        
+        <div className="text-sm md:text-lg font-black uppercase tracking-tight">
+          {answeredCount} / {questions.length} câu
         </div>
-      </div>
 
-      <div className="max-w-4xl mx-auto pt-24 px-4 space-y-8">
-        <header className="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-primary flex items-start gap-4">
-          <div className="p-3 bg-primary/10 rounded-xl text-primary">
-            <AlertTriangle className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl font-black text-primary uppercase">Hội thi Chỉ Huy Đội Giỏi 2026</h1>
-            <p className="text-muted-foreground text-xs font-medium mt-1">Lưu ý: Sau khi nộp bài bạn sẽ biết ngay điểm số. Hệ thống sẽ ghi nhận điểm cao nhất của bạn.</p>
-          </div>
-        </header>
+        <div className="flex items-center gap-2 bg-white text-primary px-4 py-1 rounded-full font-bold shadow-inner">
+          <Timer className="w-4 h-4" />
+          <span className="font-mono text-sm md:text-base">{formatTime(timeLeft)}</span>
+        </div>
+      </header>
 
-        <div className="space-y-6">
-          {questions.map((q, idx) => (
+      <main className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {/* Vùng hiển thị câu hỏi */}
+        <div className="lg:col-span-3 space-y-6">
+          <div className="relative group">
+            <button 
+              onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
+              disabled={currentIndex === 0}
+              className="absolute left-[-20px] md:left-[-40px] top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg border flex items-center justify-center hover:bg-slate-50 disabled:opacity-30 transition-all z-10"
+            >
+              <ChevronLeft className="w-6 h-6 text-slate-600" />
+            </button>
+
             <QuestionCard
-              key={q.id}
-              index={idx}
-              question={q.question}
-              options={q.options}
-              selectedOption={answers[q.id] ?? null}
-              onSelect={(optIdx) => handleSelectOption(q.id, optIdx)}
-              mediaUrl={q.mediaUrl}
-              mediaType={q.mediaType}
+              index={currentIndex}
+              question={currentQuestion.question}
+              options={currentQuestion.options}
+              selectedOption={answers[currentQuestion.id] ?? null}
+              onSelect={(optIdx) => handleSelectOption(currentQuestion.id, optIdx)}
+              mediaUrl={currentQuestion.mediaUrl}
+              mediaType={currentQuestion.mediaType}
             />
-          ))}
+
+            <button 
+              onClick={() => setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1))}
+              disabled={currentIndex === questions.length - 1}
+              className="absolute right-[-20px] md:right-[-40px] top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-primary rounded-full shadow-lg flex items-center justify-center hover:opacity-90 disabled:opacity-30 transition-all z-10"
+            >
+              <ChevronRight className="w-6 h-6 text-white" />
+            </button>
+          </div>
+          
+          <div className="flex justify-between items-center bg-white p-4 rounded-xl border shadow-sm">
+            <span className="text-xs font-bold text-slate-400 uppercase">Câu hỏi số {currentIndex + 1} trên {questions.length}</span>
+            <div className="flex gap-2">
+               <Button variant="outline" size="sm" onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))} disabled={currentIndex === 0}>Quay lại</Button>
+               <Button size="sm" onClick={() => setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1))} disabled={currentIndex === questions.length - 1}>Tiếp theo</Button>
+            </div>
+          </div>
         </div>
 
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-40">
-          <Button 
-            size="lg" 
-            onClick={handleSubmit} 
-            disabled={isSubmitting}
-            className="w-full h-16 rounded-2xl text-xl font-bold shadow-2xl youth-gradient hover:scale-[1.02] transition-all border-4 border-white text-white"
-          >
-            {isSubmitting ? (
-              <Loader2 className="w-6 h-6 animate-spin" />
-            ) : (
-              <>
-                <Send className="w-6 h-6 mr-2" />
-                NỘP BÀI THI
-              </>
-            )}
-          </Button>
-        </div>
-      </div>
+        {/* Sidebar bảng tiến độ theo mẫu */}
+        <aside className="space-y-6">
+          <div className="bg-white p-6 rounded-2xl border shadow-sm space-y-6">
+            <Button 
+              onClick={handleSubmit} 
+              disabled={isSubmitting}
+              className="w-full h-12 rounded-xl text-lg font-bold shadow-md youth-gradient border-none text-white hover:opacity-90 uppercase"
+            >
+              {isSubmitting ? <Loader2 className="animate-spin" /> : "Nộp bài thi"}
+            </Button>
+
+            <div className="grid grid-cols-5 gap-2">
+              {questions.map((q, idx) => {
+                const isAnswered = answers[q.id] !== undefined;
+                const isActive = currentIndex === idx;
+                return (
+                  <button
+                    key={q.id}
+                    onClick={() => setCurrentIndex(idx)}
+                    className={cn(
+                      "aspect-square rounded-full flex items-center justify-center text-sm font-bold transition-all border-2",
+                      isActive 
+                        ? "bg-primary text-white border-primary scale-110 shadow-md" 
+                        : isAnswered 
+                          ? "bg-primary/10 text-primary border-primary/20" 
+                          : "bg-slate-50 text-slate-400 border-slate-100 hover:border-primary/30"
+                    )}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="bg-white/50 p-4 rounded-xl border border-dashed border-slate-300">
+            <h4 className="text-[10px] font-black uppercase text-slate-500 mb-2">Chú thích</h4>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-[10px] font-bold">
+                <div className="w-3 h-3 rounded-full bg-primary" /> Đang làm / Hiện tại
+              </div>
+              <div className="flex items-center gap-2 text-[10px] font-bold">
+                <div className="w-3 h-3 rounded-full bg-primary/10 border border-primary/20" /> Đã trả lời
+              </div>
+              <div className="flex items-center gap-2 text-[10px] font-bold">
+                <div className="w-3 h-3 rounded-full bg-slate-50 border border-slate-100" /> Chưa làm
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
     </div>
   );
 }
