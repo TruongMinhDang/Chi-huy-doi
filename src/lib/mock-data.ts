@@ -251,15 +251,15 @@ export const FULL_QUESTIONS_BANK = [
     correctAnswer: "VƯƠN MÌNH",
     mediaType: 'morse',
     morseCode: "...- ..- --- .-- -.   -- .. -. .... ..-. ",
-    placeholder: "Nhập bản dịch của bạn (Ví dụ: VƯƠN MÌNH, VUOWN MINHF, hoặc VUON MINH)"
+    placeholder: "Nhập bản dịch của bạn tại đây (Hệ thống chấp nhận Telex hoặc tiếng Việt có dấu)..."
   },
   {
     id: 'skill-32',
-    question: "Hãy viết mã Morse (dấu chấm và gạch) cho từ: 'SAN SANG'",
+    question: "Hãy viết mã Morse (dấu chấm và gạch) cho từ: 'SẴN SÀNG'",
     type: 'text',
     points: 4,
-    correctAnswer: "... .- -. / ... .- -. --.",
-    placeholder: "Ví dụ: ... .- -."
+    correctAnswer: "... .- .-- -..- -. / ... .- -. --. ..-.",
+    placeholder: "Nhập chuỗi Morse của bạn (Dùng dấu . và - , giữa hai từ dùng dấu / )..."
   },
   {
     id: 'skill-33',
@@ -268,7 +268,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     mediaUrl: "https://picsum.photos/seed/pathmap/600/300",
     mediaType: 'image',
-    placeholder: "Viết cảm nhận của bạn tại đây..."
+    placeholder: "Trình bày hành trình phiêu lưu của bạn tại đây..."
   },
   {
     id: 'skill-34',
@@ -276,7 +276,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "423651",
-    placeholder: "Ghi 6 chữ số liên tiếp..."
+    placeholder: "Ghi 6 chữ số liên tiếp tương ứng với thứ tự các dấu đường..."
   },
   {
     id: 'skill-35',
@@ -286,7 +286,7 @@ export const FULL_QUESTIONS_BANK = [
     mediaUrl: "https://picsum.photos/seed/sky/600/300",
     mediaType: 'image',
     correctAnswer: "A-2; B-1; C-4; D-3",
-    placeholder: "A-.... ; B-.... ; C-.... ; D-...."
+    placeholder: "Nhập đáp án ghép đôi: A-.... ; B-.... ; C-.... ; D-...."
   },
   {
     id: 'skill-36',
@@ -295,7 +295,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     mediaUrl: "https://picsum.photos/seed/stars2/600/300",
     mediaType: 'image',
-    placeholder: "Trình bày cách lý giải của bạn..."
+    placeholder: "Trình bày các bước lý giải của bạn..."
   },
   {
     id: 'skill-37',
@@ -303,7 +303,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 4,
     correctAnswer: "TRAN QUAN KHAI",
-    placeholder: "Nhập bản mã giải được..."
+    placeholder: "Nhập bản mã bạn giải được tại đây..."
   },
   {
     id: 'skill-38',
@@ -311,7 +311,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 1,
     correctAnswer: "R",
-    placeholder: "Nhập 1 chữ cái..."
+    placeholder: "Nhập một chữ cái duy nhất..."
   },
   {
     id: 'skill-39',
@@ -319,7 +319,7 @@ export const FULL_QUESTIONS_BANK = [
     type: 'text',
     points: 1,
     correctAnswer: "TIA TO",
-    placeholder: "Tên loại cây..."
+    placeholder: "Nhập tên loại cây bạn tìm được..."
   }
 ];
 
@@ -375,11 +375,7 @@ Trước khi phát bản tin chính thức, người chỉ huy luôn phải sử
 - K: Tín hiệu sẵn sàng nhận tin.
 
 💡 Mẹo nhỏ cho sĩ tử:
-Khi đi thi, nếu gặp các câu hỏi giải mã như câu 31 trong bộ đề: -.. . -., bạn hãy nhẩm nhanh:
--.. là D
-. là E
--. là N
-=> Kết quả là DEN (Đèn). Thật đơn giản phải không nào?
+Khi đi thi, hãy tập trung lắng nghe và ghi chép lại các ký tự Dot và Dash trước khi dịch sang văn bản. Đừng quên quy tắc gõ dấu tiếng Việt theo chuẩn Telex nhé!
 
 Liên Đội Trần Quang Khải`
   },
