@@ -28,7 +28,7 @@ export default function LandingPage() {
     
     // Kiểm tra cấu hình Firebase
     if (!auth) {
-      setConfigError("Hệ thống chưa được kết nối với Firebase. Vui lòng nhấn nút 'Connect to Firebase' ở phía trên màn hình.");
+      setConfigError("Hệ thống chưa nhận được mã API. Vui lòng nhấn nút 'Connect to Firebase' ở phía trên màn hình.");
     }
   }, [user, authLoading, router]);
 
