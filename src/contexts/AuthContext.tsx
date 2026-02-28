@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
@@ -40,7 +39,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   useEffect(() => {
-    // Nếu auth chưa sẵn sàng (chưa connect Firebase), ngừng loading
     if (!auth) {
       setLoading(false);
       return;

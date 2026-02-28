@@ -31,14 +31,14 @@ export default function LandingPage() {
     if (!isConfigValid || !auth || !db) {
       toast({ 
         title: "Lỗi hệ thống", 
-        description: "Ứng dụng chưa được kết nối với Firebase. Vui lòng nhấn nút 'Connect to Firebase' ở thanh công cụ phía trên.", 
+        description: "Vui lòng nhấn 'Connect to Firebase' ở thanh công cụ phía trên.", 
         variant: "destructive" 
       });
       return;
     }
 
     if (!formData.name || !formData.className) {
-      toast({ title: "Thiếu thông tin", description: "Vui lòng nhập đầy đủ Họ tên và Lớp.", variant: "destructive" });
+      toast({ title: "Thiếu thông tin", description: "Vui lòng nhập Họ tên và Lớp.", variant: "destructive" });
       return;
     }
 
@@ -56,11 +56,11 @@ export default function LandingPage() {
         createdAt: serverTimestamp(),
       });
 
-      toast({ title: "Thành công", description: `Chào mừng ${formData.name}!` });
+      toast({ title: "Thành công", description: `Chào mừng Đội viên ${formData.name}!` });
       router.push('/home');
     } catch (error: any) {
       console.error("Auth error:", error);
-      toast({ title: "Lỗi đăng nhập", description: "Không thể khởi tạo phiên thi. Hãy đảm bảo bạn đã bật Anonymous Auth trong Firebase.", variant: "destructive" });
+      toast({ title: "Lỗi đăng nhập", description: "Không thể khởi tạo phiên thi. Hãy đảm bảo đã bật Anonymous Auth.", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -69,10 +69,10 @@ export default function LandingPage() {
   if (authLoading) return <div className="h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary w-10 h-10" /></div>;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-4" suppressHydrationWarning>
       <div className="w-full max-w-md space-y-8 relative">
         {!isConfigValid && (
-          <Alert variant="destructive" className="border-2 animate-pulse">
+          <Alert variant="destructive" className="border-2 animate-pulse bg-white">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Yêu cầu kết nối</AlertTitle>
             <AlertDescription>
@@ -92,8 +92,8 @@ export default function LandingPage() {
         <Card className="border-none shadow-2xl overflow-hidden rounded-3xl">
           <div className="h-3 youth-gradient" />
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold">ĐĂNG NHẬP HỆ THỐNG</CardTitle>
-            <CardDescription>Nhập thông tin cá nhân để bắt đầu bài thi 90 phút</CardDescription>
+            <CardTitle className="text-2xl font-black">ĐĂNG NHẬP THI</CardTitle>
+            <CardDescription>Hệ thống thi trực tuyến bảo mật 2026</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleStart} className="space-y-6">
@@ -102,7 +102,7 @@ export default function LandingPage() {
                   <Award className="w-4 h-4 text-primary" /> Họ và tên Đội viên
                 </label>
                 <Input 
-                  placeholder="Nguyễn Văn A" 
+                  placeholder="Ví dụ: Nguyễn Văn A" 
                   value={formData.name}
                   onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
                   className="h-14 border-2 rounded-2xl focus-visible:ring-primary"
@@ -125,17 +125,17 @@ export default function LandingPage() {
               </div>
               <Button 
                 type="submit" 
-                className="w-full h-16 text-xl font-black youth-gradient hover:opacity-90 rounded-2xl transition-all shadow-lg"
+                className="w-full h-16 text-xl font-black youth-gradient hover:opacity-90 rounded-2xl transition-all shadow-lg text-white"
                 disabled={loading || !isConfigValid}
               >
-                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "VÀO THI NGAY"}
+                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "BẮT ĐẦU THI"}
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        <div className="flex justify-center items-center gap-2 text-muted-foreground text-xs font-bold uppercase tracking-widest">
-          <ShieldCheck className="w-4 h-4" /> Hệ thống bảo mật 2026
+        <div className="flex justify-center items-center gap-2 text-muted-foreground text-[10px] font-black uppercase tracking-widest">
+          <ShieldCheck className="w-4 h-4 text-primary" /> Bảo mật bởi Firebase Studio 2025
         </div>
       </div>
     </div>
