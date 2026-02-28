@@ -212,7 +212,7 @@ export const FULL_QUESTIONS_BANK = [
     id: 'mcq-24',
     question: "Câu 24: Năm 2026 là kỷ niệm tròn bao nhiêu năm Ngày giải phóng miền Nam?",
     options: ["51 năm", "50 năm", "55 năm", "45 năm"],
-    correctAnswer: 1,
+    correctAnswer: 0,
     type: 'multiple-choice',
     points: 1,
     category: 'Kiến thức'
@@ -291,7 +291,7 @@ export const FULL_QUESTIONS_BANK = [
   },
   {
     id: 'skill-33',
-    question: "Câu 33 (4 ĐIỂM - NHÌN HÌNH THUẬT LẠI): Dựa vào sơ đồ [Bắt đầu -> Đi thẳng -> Rẽ trái -> Nguy hiểm -> Có nước -> Kết thúc], hãy thuật lại hành trình hào hùng này.",
+    question: "Câu 33 (4 ĐIỂM - NHÌN HÌNH THUẬT LẠI): Vào lúc tinh sương, Đội trưởng Hưng Đại Đế dẫn dắt vệ đội bắt đầu hành trình. Dựa vào các dấu đường trên sơ đồ, em hãy dùng ngôn từ văn học phiêu lưu để thuật lại hành trình hào hùng này.",
     type: 'text',
     points: 4,
     mediaUrl: "https://picsum.photos/seed/map1/600/300",
@@ -326,7 +326,7 @@ export const FULL_QUESTIONS_BANK = [
   },
   {
     id: 'skill-37',
-    question: "Câu 37 (4 ĐIỂM): Giải mã mật thư 'U S B O / R V B O / L I B J'. Gợi ý: Lùi 1 bước chữ cái.",
+    question: "Câu 37 (4 ĐIỂM): Giải mã mật thư 'U S B O / R V B O / L I B J'. Gợi ý: 'Kẻ đi sau nhìn thấy gót chân người đi trước' (Lùi 1 bước chữ cái).",
     type: 'text',
     points: 4,
     correctAnswer: "TRAN QUAN KHAI",
