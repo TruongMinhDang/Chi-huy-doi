@@ -49,7 +49,7 @@ export default function LandingPage() {
       if (!querySnapshot.empty) {
         toast({ 
           title: "Thông báo", 
-          description: "Số điện thoại này đã được đăng ký. Hệ thống sẽ tiếp tục phiên làm việc trước đó.",
+          description: "Số điện thoại này đã được đăng ký. Tiếp tục phiên làm việc.",
         });
       }
 
@@ -79,14 +79,14 @@ export default function LandingPage() {
   if (authLoading) return <div className="h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary w-10 h-10" /></div>;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-[#f0f4f8]">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-[#f0f4f8] font-sans">
       <div className="w-full max-w-md space-y-10">
         <div className="text-center space-y-4">
-          <div className="w-20 h-20 youth-gradient rounded-[1.5rem] flex items-center justify-center mx-auto shadow-2xl shadow-blue-100 animate-bounce-soft">
+          <div className="w-20 h-20 youth-gradient rounded-[1.5rem] flex items-center justify-center mx-auto shadow-2xl animate-bounce-soft">
             <Flag className="w-10 h-10 text-white" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-2xl text-emerald-600 font-bold tracking-tight uppercase">Chỉ Huy Đội Giỏi</h1>
+            <h1 className="text-2xl text-emerald-600 font-bold tracking-tight">CHỈ HUY ĐỘI GIỎI</h1>
             <p className="text-xl font-bold">
               <span className="text-blue-600">Trần Quang Khải</span> <span className="text-red-600">2026</span>
             </p>
@@ -108,7 +108,7 @@ export default function LandingPage() {
                   placeholder="Ví dụ: Nguyễn Văn A" 
                   value={formData.name}
                   onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  className="h-12 border-2 bg-slate-50/50 rounded-xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-medium"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-medium"
                   required
                 />
               </div>
@@ -120,7 +120,7 @@ export default function LandingPage() {
                   placeholder="Ví dụ: 9A1" 
                   value={formData.className}
                   onChange={e => setFormData(prev => ({ ...prev, className: e.target.value }))}
-                  className="h-12 border-2 bg-slate-50/50 rounded-xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-medium"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-medium"
                   required
                 />
               </div>
@@ -129,17 +129,17 @@ export default function LandingPage() {
                   <Phone className="w-4 h-4 text-emerald-500" /> Số điện thoại
                 </label>
                 <Input 
-                  placeholder="Để nhận kết quả và liên hệ" 
+                  placeholder="Để nhận kết quả" 
                   type="tel"
                   value={formData.phone}
                   onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                  className="h-12 border-2 bg-slate-50/50 rounded-xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-medium"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl border-transparent focus:border-primary transition-all font-medium"
                   required
                 />
               </div>
               <Button 
                 type="submit" 
-                className="w-full h-12 text-base font-bold youth-gradient hover:opacity-90 rounded-xl transition-all shadow-lg shadow-blue-100 text-white border-none mt-4"
+                className="w-full h-12 text-base font-bold youth-gradient hover:opacity-90 rounded-xl transition-all shadow-lg text-white border-none mt-4"
                 disabled={loading}
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Vào thi ngay"}
@@ -149,7 +149,7 @@ export default function LandingPage() {
         </Card>
 
         <div className="flex justify-center items-center gap-2 text-slate-400 text-[13px] font-medium">
-          <ShieldCheck className="w-4 h-4 text-green-500" /> Hệ thống bảo mật thông tin thí sinh
+          <ShieldCheck className="w-4 h-4 text-green-500" /> Bảo mật thông tin thí sinh
         </div>
       </div>
     </div>
