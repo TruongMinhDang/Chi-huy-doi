@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -5,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { CheckCircle2, FileText, Star } from 'lucide-react';
+import { MorseAudioPlayer } from './MorseAudioPlayer';
 
 interface QuestionCardProps {
   question: string;
@@ -14,7 +16,8 @@ interface QuestionCardProps {
   index: number;
   points: number;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio' | 'none';
+  mediaType?: 'image' | 'audio' | 'morse' | 'none';
+  morseCode?: string;
   type: 'multiple-choice' | 'skill' | 'text' | 'matching';
   placeholder?: string;
   id: string;
@@ -29,6 +32,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   points,
   mediaUrl,
   mediaType,
+  morseCode,
   type,
   placeholder,
 }) => {
@@ -53,20 +57,27 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </h3>
           </div>
 
-          {mediaUrl && mediaType && mediaType !== 'none' && (
-            <div className="bg-slate-50/50 rounded-2xl p-4 border border-slate-200 flex justify-center overflow-hidden">
-              {mediaType === 'image' && (
-                <img 
-                  src={mediaUrl} 
-                  alt="Minh họa" 
-                  className="max-h-[300px] w-auto rounded-xl shadow-md object-contain bg-white" 
-                />
-              )}
-              {mediaType === 'audio' && (
-                <audio controls className="w-full max-w-md"><source src={mediaUrl} /></audio>
-              )}
-            </div>
-          )}
+          {/* Media Section */}
+          <div className="space-y-6">
+            {mediaType === 'morse' && morseCode && (
+              <MorseAudioPlayer code={morseCode} />
+            )}
+
+            {mediaUrl && mediaType && mediaType !== 'none' && mediaType !== 'morse' && (
+              <div className="bg-slate-50/50 rounded-2xl p-4 border border-slate-200 flex justify-center overflow-hidden">
+                {mediaType === 'image' && (
+                  <img 
+                    src={mediaUrl} 
+                    alt="Minh họa" 
+                    className="max-h-[300px] w-auto rounded-xl shadow-md object-contain bg-white" 
+                  />
+                )}
+                {mediaType === 'audio' && (
+                  <audio controls className="w-full max-w-md"><source src={mediaUrl} /></audio>
+                )}
+              </div>
+            )}
+          </div>
 
           {type === 'multiple-choice' && options ? (
             <div className="grid gap-3 md:gap-4 mt-4">

@@ -16,7 +16,8 @@ export interface Question {
   type: 'multiple-choice' | 'skill' | 'text' | 'matching';
   points: number;
   mediaUrl?: string;
-  mediaType?: 'image' | 'audio' | 'none';
+  mediaType?: 'image' | 'audio' | 'morse' | 'none';
+  morseCode?: string;
   placeholder?: string;
 }
 

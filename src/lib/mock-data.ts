@@ -1,3 +1,4 @@
+
 export const FULL_QUESTIONS_BANK = [
   // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU - 30 ĐIỂM) ---
   {
@@ -244,11 +245,13 @@ export const FULL_QUESTIONS_BANK = [
   // --- PHẦN 2: KỸ NĂNG CHỈ HUY SIÊU CẤP (09 CÂU - 30 ĐIỂM) ---
   {
     id: 'skill-31',
-    question: "Giải mã Morse bản tin sau: -.. . -.",
+    question: "Hãy lắng nghe đoạn tín hiệu còi sau và giải mã bản tin (Gợi ý: Bản tin có dấu tiếng Việt).",
     type: 'text',
     points: 4,
-    correctAnswer: "DEN",
-    placeholder: "Nhập bản mã đã giải..."
+    correctAnswer: "VƯƠN MÌNH",
+    mediaType: 'morse',
+    morseCode: "...- ..- .-- --- .-- -.   -- .. -. .... ..-. ",
+    placeholder: "Nhập đáp án (có dấu tiếng Việt)..."
   },
   {
     id: 'skill-32',
