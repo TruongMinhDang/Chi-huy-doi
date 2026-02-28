@@ -15,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" suppressHydrationWarning>
-      <body className="font-sans text-[18px] leading-[1.6] text-[#222222] antialiased bg-gray-50 selection:bg-primary selection:text-white flex flex-col min-h-screen" suppressHydrationWarning>
+      <body className="font-sans text-[18px] leading-[1.6] text-[#222222] antialiased bg-[#f0f4f8] selection:bg-primary selection:text-white flex flex-col min-h-screen" suppressHydrationWarning>
         <AuthProvider>
           <div className="flex-grow flex flex-col min-h-screen">
             <main className="flex-grow">

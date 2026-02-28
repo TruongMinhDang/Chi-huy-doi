@@ -79,23 +79,23 @@ export default function LandingPage() {
   if (authLoading) return <div className="h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary w-10 h-10" /></div>;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-[#f0f4f8]">
       <div className="w-full max-w-md space-y-10">
         <div className="text-center space-y-4">
-          <div className="w-24 h-24 youth-gradient rounded-[2rem] flex items-center justify-center mx-auto shadow-2xl shadow-blue-200 animate-bounce-soft">
-            <Flag className="w-12 h-12 text-white" />
+          <div className="w-20 h-20 youth-gradient rounded-[1.5rem] flex items-center justify-center mx-auto shadow-2xl shadow-blue-100 animate-bounce-soft">
+            <Flag className="w-10 h-10 text-white" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-3xl text-emerald-600 font-bold tracking-tight">Chỉ Huy Đội Giỏi</h1>
-            <p className="text-lg font-bold">
+            <h1 className="text-2xl text-emerald-600 font-bold tracking-tight">Chỉ Huy Đội Giỏi</h1>
+            <p className="text-xl font-bold">
               <span className="text-blue-600">Trần Quang Khải</span> <span className="text-red-600">2026</span>
             </p>
           </div>
         </div>
 
-        <Card className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
+        <Card className="border-none shadow-xl rounded-[2rem] overflow-hidden bg-white">
           <CardHeader className="text-center pt-10 pb-4">
-            <CardTitle className="text-xl font-bold text-[#111111]">Đăng nhập dự thi</CardTitle>
+            <CardTitle className="text-lg font-bold text-[#111111]">Đăng nhập dự thi</CardTitle>
             <CardDescription className="text-slate-400 font-medium">Vui lòng nhập đúng thông tin để ghi nhận kết quả</CardDescription>
           </CardHeader>
           <CardContent className="px-8 pb-10">
@@ -108,7 +108,7 @@ export default function LandingPage() {
                   placeholder="Ví dụ: Nguyễn Văn A" 
                   value={formData.name}
                   onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  className="h-14 border-2 bg-slate-50/50 rounded-2xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-bold"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-medium"
                   required
                 />
               </div>
@@ -120,7 +120,7 @@ export default function LandingPage() {
                   placeholder="Ví dụ: 9A1" 
                   value={formData.className}
                   onChange={e => setFormData(prev => ({ ...prev, className: e.target.value }))}
-                  className="h-14 border-2 bg-slate-50/50 rounded-2xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-bold"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-medium"
                   required
                 />
               </div>
@@ -133,16 +133,16 @@ export default function LandingPage() {
                   type="tel"
                   value={formData.phone}
                   onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                  className="h-14 border-2 bg-slate-50/50 rounded-2xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-bold"
+                  className="h-12 border-2 bg-slate-50/50 rounded-xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-medium"
                   required
                 />
               </div>
               <Button 
                 type="submit" 
-                className="w-full h-14 text-lg font-bold youth-gradient hover:opacity-90 rounded-2xl transition-all shadow-xl shadow-blue-100 text-white border-none mt-4"
+                className="w-full h-12 text-base font-bold youth-gradient hover:opacity-90 rounded-xl transition-all shadow-lg shadow-blue-100 text-white border-none mt-4"
                 disabled={loading}
               >
-                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "Vào thi ngay"}
+                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Vào thi ngay"}
               </Button>
             </form>
           </CardContent>

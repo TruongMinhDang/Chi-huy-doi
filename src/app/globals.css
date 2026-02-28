@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 20% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 160 84% 39%;
+    --primary: 217 89% 61%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 217 91% 60%;
+    --secondary: 262 83% 58%;
     --secondary-foreground: 210 40% 98%;
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
-    --accent: 160 84% 39%;
+    --accent: 217 89% 61%;
     --accent-foreground: 222 47% 11%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 160 84% 39%;
-    --radius: 1.5rem;
+    --ring: 217 89% 61%;
+    --radius: 1.25rem;
   }
 
   h1, h2, h3 {
@@ -35,22 +35,24 @@
   }
 }
 
+/* Gemini-inspired Gradient */
 .youth-gradient {
-  background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+  background: linear-gradient(74deg, #4285f4 0%, #9b72cb 45%, #d96570 100%);
 }
 
 .celebration-gradient {
-  background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #4285f4 0%, #9b72cb 100%);
 }
 
 @keyframes icon-color-cycle {
-  0% { color: #10b981; }
-  50% { color: #3b82f6; }
-  100% { color: #10b981; }
+  0% { color: #4285f4; }
+  33% { color: #9b72cb; }
+  66% { color: #d96570; }
+  100% { color: #4285f4; }
 }
 
 .animate-icon-cycle {
-  animation: icon-color-cycle 4s ease-in-out infinite;
+  animation: icon-color-cycle 6s ease-in-out infinite;
 }
 
 @keyframes bounce-soft {

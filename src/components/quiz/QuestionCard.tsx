@@ -33,33 +33,33 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   placeholder,
 }) => {
   return (
-    <Card className="w-full border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white min-h-[450px] flex flex-col transition-all duration-700 animate-in fade-in zoom-in-95">
-      <CardContent className="p-6 md:p-12 flex-1">
-        <div className="space-y-8 md:space-y-10">
+    <Card className="w-full border-none shadow-lg rounded-[2rem] overflow-hidden bg-white min-h-[450px] flex flex-col transition-all duration-700 animate-in fade-in zoom-in-95">
+      <CardContent className="p-6 md:p-10 flex-1">
+        <div className="space-y-6 md:space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-100/50 shadow-sm">
-              <FileText className="w-4 h-4 text-emerald-600 animate-icon-cycle" />
-              <span className="text-emerald-700 font-bold text-[14px]">Câu số {index + 1}</span>
+            <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100 shadow-sm">
+              <FileText className="w-4 h-4 text-blue-500 animate-icon-cycle" />
+              <span className="text-slate-600 font-bold text-[13px]">Câu {index + 1}</span>
             </div>
-            <div className="flex items-center gap-2.5 bg-blue-50 px-4 py-2 rounded-2xl border border-blue-100/50 shadow-sm">
-              <Star className="w-4 h-4 text-blue-600 fill-blue-600 animate-icon-cycle" />
-              <span className="text-blue-700 font-bold text-[14px]">{points} điểm</span>
+            <div className="flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-100 shadow-sm">
+              <Star className="w-4 h-4 text-emerald-500 fill-emerald-500" />
+              <span className="text-emerald-700 font-bold text-[13px]">{points} điểm</span>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold leading-[1.4] text-[#111111]">
+            <h3 className="text-xl md:text-2xl font-bold leading-tight text-[#111111]">
               {question}
             </h3>
           </div>
 
           {mediaUrl && mediaType && mediaType !== 'none' && (
-            <div className="bg-slate-50/50 rounded-[2rem] p-6 border-2 border-dashed border-slate-200/60 flex justify-center overflow-hidden">
+            <div className="bg-slate-50/50 rounded-2xl p-4 border border-slate-100 flex justify-center overflow-hidden">
               {mediaType === 'image' && (
                 <img 
                   src={mediaUrl} 
                   alt="Minh họa" 
-                  className="max-h-[350px] w-auto rounded-2xl shadow-xl object-contain bg-white" 
+                  className="max-h-[300px] w-auto rounded-xl shadow-md object-contain bg-white" 
                 />
               )}
               {mediaType === 'audio' && (
@@ -69,7 +69,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           )}
 
           {type === 'multiple-choice' && options ? (
-            <div className="grid gap-4 md:gap-5 mt-4">
+            <div className="grid gap-3 md:gap-4 mt-4">
               {options.map((option, idx) => {
                 const isSelected = selectedOption === idx;
                 const label = String.fromCharCode(65 + idx);
@@ -78,26 +78,26 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     key={idx}
                     onClick={() => onSelect(idx)}
                     className={cn(
-                      "group relative w-full text-left p-5 md:p-6 rounded-[1.8rem] border-2 transition-all duration-300 flex items-center gap-5 md:gap-6",
+                      "group relative w-full text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 flex items-center gap-4",
                       isSelected 
-                        ? "border-emerald-400 bg-emerald-50/40 shadow-xl scale-[1.01]" 
-                        : "border-slate-100 bg-white hover:border-blue-200 hover:bg-blue-50/20 hover:shadow-lg hover:-translate-y-1"
+                        ? "border-blue-400 bg-blue-50/40 shadow-md" 
+                        : "border-slate-50 bg-white hover:border-slate-200 hover:shadow-md"
                     )}
                   >
                     <div className={cn(
-                      "w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center font-bold text-xl transition-all shrink-0",
+                      "w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center font-bold text-lg transition-all shrink-0",
                       isSelected 
-                        ? "youth-gradient text-white shadow-lg" 
-                        : "bg-slate-100 text-slate-400 group-hover:bg-blue-100 group-hover:text-blue-500"
+                        ? "youth-gradient text-white shadow-md" 
+                        : "bg-slate-100 text-slate-400 group-hover:bg-slate-200"
                     )}>
                       {label}
                     </div>
                     <span className={cn(
-                      "font-medium text-[18px] transition-colors flex-1 leading-[1.3]",
-                      isSelected ? "text-emerald-800 font-bold" : "text-slate-600"
+                      "font-medium text-[17px] transition-colors flex-1 leading-snug",
+                      isSelected ? "text-blue-700 font-bold" : "text-slate-600"
                     )}>{option}</span>
                     {isSelected && (
-                      <CheckCircle2 className="w-6 h-6 md:w-7 md:h-7 text-emerald-500 animate-in zoom-in duration-500" />
+                      <CheckCircle2 className="w-6 h-6 text-blue-500 animate-in zoom-in duration-500" />
                     )}
                   </button>
                 );
@@ -107,16 +107,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             <div className="mt-4 space-y-6">
               <div className="flex items-center gap-4 text-slate-300">
                 <div className="h-[1px] flex-1 bg-slate-100" />
-                <p className="text-[12px] font-bold tracking-[0.2em]">Câu trả lời tự luận</p>
+                <p className="text-[11px] font-bold tracking-[0.2em]">Trả lời tự luận</p>
                 <div className="h-[1px] flex-1 bg-slate-100" />
               </div>
               <Textarea 
                 placeholder={placeholder || "Trình bày câu trả lời của bạn tại đây..."}
                 value={selectedOption || ""}
                 onChange={(e) => onSelect(e.target.value)}
-                className="min-h-[250px] rounded-[2rem] border-2 bg-slate-50/20 p-8 md:p-10 text-[18px] font-medium focus-visible:ring-emerald-100 border-slate-100 focus:border-emerald-300 transition-all resize-none shadow-inner leading-relaxed text-slate-700"
+                className="min-h-[200px] rounded-2xl border bg-slate-50/20 p-6 md:p-8 text-[17px] font-medium focus-visible:ring-blue-100 border-slate-100 focus:border-blue-300 transition-all resize-none shadow-inner leading-relaxed text-slate-700"
               />
-              <p className="text-[13px] text-slate-400 italic text-center font-medium">Hệ thống tự động lưu bài khi bạn chuyển sang câu khác.</p>
             </div>
           )}
         </div>
