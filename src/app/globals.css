@@ -6,7 +6,7 @@
 @layer base {
   :root {
     --background: 210 20% 98%;
-    --foreground: 222 47% 7%; /* Đen đậm sâu */
+    --foreground: 222 47% 7%; /* Đen đậm sâu tuyệt đối */
     --card: 0 0% 100%;
     --card-foreground: 222 47% 7%;
     --popover: 0 0% 100%;
