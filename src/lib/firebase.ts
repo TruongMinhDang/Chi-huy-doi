@@ -16,14 +16,16 @@ let app: FirebaseApp | undefined;
 let db: Firestore | undefined;
 let auth: Auth | undefined;
 
+// Kiểm tra xem mã API có thực sự tồn tại và không phải là chuỗi rỗng
+const isConfigValid = firebaseConfig.apiKey && 
+                     firebaseConfig.apiKey !== "undefined" && 
+                     firebaseConfig.apiKey.trim() !== "";
+
 try {
-  // Chỉ khởi tạo nếu có API Key hợp lệ (tránh crash khi chưa connect)
-  if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "undefined" && firebaseConfig.apiKey.length > 10) {
+  if (isConfigValid) {
     app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
     db = getFirestore(app);
     auth = getAuth(app);
-  } else {
-    console.warn("Firebase configuration is missing. Please click 'Connect to Firebase' in the Studio toolbar.");
   }
 } catch (error) {
   console.error("Firebase initialization error:", error);
