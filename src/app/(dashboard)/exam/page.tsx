@@ -174,7 +174,7 @@ export default function ExamPage() {
       </header>
 
       <main className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-4 gap-8 md:gap-12">
-        <div className="lg:col-span-3 space-y-8 md:space-y-10">
+        <div className="lg:col-span-3 space-y-8 md:space-y-10 pb-24">
           <QuestionCard
             id={currentQuestion.id}
             index={currentIndex}
