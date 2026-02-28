@@ -11,11 +11,12 @@ export interface UserProfile {
 export interface Question {
   id: string;
   question: string;
-  options: string[];
-  type: 'multiple-choice' | 'skill';
+  options?: string[]; // Có thể không có nếu là câu tự luận
+  type: 'multiple-choice' | 'skill' | 'text';
   points: number;
   mediaUrl?: string;
   mediaType?: 'image' | 'audio' | 'none';
+  placeholder?: string;
   // correctAnswer KHÔNG bao giờ được gửi xuống client
 }
 

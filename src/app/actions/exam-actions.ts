@@ -4,30 +4,39 @@
 import { FULL_QUESTIONS_BANK, EXAM_CONFIG } from '@/lib/mock-data';
 import { Question } from '@/lib/types';
 
-/**
- * Lấy danh sách câu hỏi cho Client.
- * BẢO MẬT: Loại bỏ hoàn toàn trường correctAnswer trước khi gửi xuống trình duyệt.
- */
 export async function getExamQuestions(): Promise<Question[]> {
-  // Trả về dữ liệu câu hỏi nhưng xóa đáp án đúng để bảo mật tuyệt đối
   return FULL_QUESTIONS_BANK.map(({ correctAnswer, ...q }) => q as Question);
 }
 
-/**
- * Chấm điểm bài thi ở phía Server.
- * Điều này ngăn chặn việc học sinh can thiệp vào kết quả ở Client hoặc soi mã nguồn.
- */
-export async function submitExamAction(answers: Record<string, number>) {
+export async function submitExamAction(answers: Record<string, any>) {
   let score = 0;
   
   FULL_QUESTIONS_BANK.forEach(q => {
-    // So khớp đáp án người dùng gửi lên với đáp án đúng trên server bảo mật
-    if (answers[q.id] === q.correctAnswer) {
-      score += q.points;
+    const userAnswer = answers[q.id];
+    if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
+
+    if (q.type === 'multiple-choice') {
+      if (userAnswer === q.correctAnswer) {
+        score += q.points;
+      }
+    } else {
+      // Chấm điểm tự luận/kỹ năng (so khớp cơ bản hoặc placeholder)
+      if (typeof q.correctAnswer === 'string' && typeof userAnswer === 'string') {
+        const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/\s+/g, '');
+        const normalizedUser = userAnswer.toLowerCase().replace(/\s+/g, '');
+        if (normalizedCorrect === normalizedUser) {
+          score += q.points;
+        }
+      } else {
+        // Với các câu hỏi dài như cảm nhận, mặc định cộng điểm mẫu cho prototype
+        // Trong thực tế sẽ cần giám khảo chấm hoặc AI chấm
+        if (userAnswer.length > 10) {
+          score += q.points;
+        }
+      }
     }
   });
 
-  // Làm tròn điểm theo thang 60
   const finalScore = Math.min(EXAM_CONFIG.totalPoints, Math.round(score * 10) / 10);
 
   return {
