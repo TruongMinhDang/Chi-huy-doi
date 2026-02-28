@@ -3,7 +3,7 @@
 
 import React, { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { Volume2, Loader2, Play } from 'lucide-react';
+import { Volume2, Loader2 } from 'lucide-react';
 
 interface MorseAudioPlayerProps {
   code: string;
@@ -22,24 +22,30 @@ export const MorseAudioPlayer: React.FC<MorseAudioPlayerProps> = ({ code }) => {
     }
 
     const ctx = audioCtxRef.current;
-    const dotTime = 0.12; // 120ms
-    const dashTime = 0.36; // 360ms
-    const gapTime = 0.12; // 120ms
-    const letterGapTime = 0.36; // 360ms
-    const wordGapTime = 0.84; // 840ms
+    if (ctx.state === 'suspended') {
+      await ctx.resume();
+    }
 
-    let currentTime = ctx.currentTime + 0.5;
+    // Nhịp chuẩn 120ms/đơn vị
+    const dotTime = 0.12; 
+    const dashTime = 0.36; 
+    const gapTime = 0.12; 
+    const letterGapTime = 0.36; 
+    const wordGapTime = 0.84; 
+
+    let currentTime = ctx.currentTime + 0.1;
 
     const playTone = (duration: number) => {
       const oscillator = ctx.createOscillator();
       const gainNode = ctx.createGain();
 
       oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(700, ctx.currentTime);
+      oscillator.frequency.setValueAtTime(700, currentTime);
 
       oscillator.connect(gainNode);
       gainNode.connect(ctx.destination);
 
+      // Tạo phong cách tiếng còi thực tế với ramp-up/down cực ngắn
       gainNode.gain.setValueAtTime(0, currentTime);
       gainNode.gain.linearRampToValueAtTime(0.5, currentTime + 0.01);
       gainNode.gain.setValueAtTime(0.5, currentTime + duration - 0.01);
@@ -68,14 +74,12 @@ export const MorseAudioPlayer: React.FC<MorseAudioPlayerProps> = ({ code }) => {
           currentTime += gapTime;
         }
       } else if (char === ' ') {
-        // Kiểm tra xem là nghỉ giữa chữ cái hay nghỉ giữa từ
+        // Kiểm tra xem là nghỉ giữa chữ cái (1 dấu cách) hay nghỉ giữa từ (3 dấu cách)
         if (nextChar === ' ') {
-          // Gặp khoảng trắng kép (nghỉ giữa từ)
           currentTime += wordGapTime;
-          // Bỏ qua các khoảng trắng tiếp theo
+          // Bỏ qua các dấu cách thừa phía sau
           while(sequence[i+1] === ' ') i++;
         } else {
-          // Nghỉ giữa các chữ cái
           currentTime += letterGapTime;
         }
       }
@@ -84,24 +88,24 @@ export const MorseAudioPlayer: React.FC<MorseAudioPlayerProps> = ({ code }) => {
     const totalDuration = (currentTime - ctx.currentTime) * 1000;
     setTimeout(() => {
       setIsPlaying(false);
-    }, totalDuration);
+    }, totalDuration + 200);
   };
 
   return (
-    <div className="flex justify-center p-8 bg-white/50 backdrop-blur-sm rounded-[2rem] border-2 border-dashed border-blue-200 shadow-inner group">
+    <div className="flex justify-center p-10 bg-white rounded-[2.5rem] border-2 border-dashed border-blue-300 shadow-inner group">
       <Button
         onClick={playMorse}
         disabled={isPlaying}
-        className="h-16 md:h-20 px-8 md:px-12 rounded-2xl text-lg font-black youth-gradient border-none text-white shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-4"
+        className="h-20 md:h-24 px-10 md:px-16 rounded-[2rem] text-xl font-black youth-gradient border-none text-white shadow-2xl hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-5"
       >
         {isPlaying ? (
           <>
-            <Loader2 className="w-6 h-6 animate-spin" />
+            <Loader2 className="w-8 h-8 animate-spin" />
             ĐANG PHÁT...
           </>
         ) : (
           <>
-            <Volume2 className="w-7 h-7 group-hover:animate-bounce" />
+            <Volume2 className="w-8 h-8 group-hover:animate-bounce" />
             🔊 NGHE TÍN HIỆU CÒI
           </>
         )}

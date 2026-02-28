@@ -41,9 +41,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       <CardContent className="p-6 md:p-10 flex-1">
         <div className="space-y-6 md:space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-2 bg-[#f0f4f8] px-3 py-1.5 rounded-full border border-blue-100 shadow-sm">
               <FileText className="w-4 h-4 text-blue-600" />
-              <span className="text-slate-800 font-bold text-[13px]">Câu {index + 1}</span>
+              <span className="text-[#111111] font-bold text-[13px]">Câu {index + 1}</span>
             </div>
             <div className="flex items-center gap-2 bg-emerald-100 px-3 py-1.5 rounded-full border border-emerald-200 shadow-sm">
               <Star className="w-4 h-4 text-emerald-600 fill-emerald-600" />
@@ -64,7 +64,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             )}
 
             {mediaUrl && mediaType && mediaType !== 'none' && mediaType !== 'morse' && (
-              <div className="bg-slate-50/50 rounded-2xl p-4 border border-slate-200 flex justify-center overflow-hidden">
+              <div className="bg-[#f8fafc] rounded-2xl p-4 border border-blue-50 flex justify-center overflow-hidden">
                 {mediaType === 'image' && (
                   <img 
                     src={mediaUrl} 
@@ -92,20 +92,20 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       "group relative w-full text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 flex items-center gap-4",
                       isSelected 
                         ? "border-blue-500 bg-blue-50 shadow-md" 
-                        : "border-slate-200 bg-white hover:border-blue-300 hover:shadow-md"
+                        : "border-[#e2e8f0] bg-white hover:border-blue-300 hover:shadow-md"
                     )}
                   >
                     <div className={cn(
                       "w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center font-bold text-lg transition-all shrink-0",
                       isSelected 
                         ? "youth-gradient text-white shadow-md" 
-                        : "bg-slate-200 text-slate-700 group-hover:bg-slate-300"
+                        : "bg-[#f1f5f9] text-[#111111] group-hover:bg-[#e2e8f0]"
                     )}>
                       {label}
                     </div>
                     <span className={cn(
                       "font-bold text-[17px] transition-colors flex-1 leading-snug",
-                      isSelected ? "text-blue-800" : "text-slate-800"
+                      isSelected ? "text-blue-900" : "text-[#222222]"
                     )}>{option}</span>
                     {isSelected && (
                       <CheckCircle2 className="w-6 h-6 text-blue-600 animate-in zoom-in duration-500" />
@@ -116,16 +116,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
           ) : (
             <div className="mt-4 space-y-6">
-              <div className="flex items-center gap-4 text-slate-400">
-                <div className="h-[1px] flex-1 bg-slate-200" />
-                <p className="text-[11px] font-bold tracking-[0.2em] text-slate-600">TRẢ LỜI TỰ LUẬN</p>
-                <div className="h-[1px] flex-1 bg-slate-200" />
+              <div className="flex items-center gap-4 text-[#111111]">
+                <div className="h-[1px] flex-1 bg-[#e2e8f0]" />
+                <p className="text-[11px] font-bold tracking-[0.2em] text-[#111111] uppercase">Trình bày đáp án</p>
+                <div className="h-[1px] flex-1 bg-[#e2e8f0]" />
               </div>
               <Textarea 
-                placeholder={placeholder || "Trình bày câu trả lời của bạn tại đây..."}
+                placeholder={placeholder || "Gõ câu trả lời của bạn tại đây..."}
                 value={selectedOption || ""}
                 onChange={(e) => onSelect(e.target.value)}
-                className="min-h-[200px] rounded-2xl border bg-slate-50 p-6 md:p-8 text-[17px] font-bold focus-visible:ring-blue-100 border-slate-300 focus:border-blue-500 transition-all resize-none shadow-inner leading-relaxed text-slate-900 placeholder:text-slate-400"
+                className="min-h-[150px] rounded-2xl border bg-[#f8fafc] p-6 md:p-8 text-[18px] font-bold focus-visible:ring-blue-100 border-[#cbd5e1] focus:border-blue-500 transition-all resize-none shadow-inner leading-relaxed text-[#111111] placeholder:text-[#94a3b8]"
               />
             </div>
           )}
