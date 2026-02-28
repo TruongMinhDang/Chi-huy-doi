@@ -13,7 +13,7 @@ export interface Question {
   id: string;
   question: string;
   options?: string[];
-  type: 'multiple-choice' | 'skill' | 'text';
+  type: 'multiple-choice' | 'skill' | 'text' | 'matching';
   points: number;
   mediaUrl?: string;
   mediaType?: 'image' | 'audio' | 'none';
