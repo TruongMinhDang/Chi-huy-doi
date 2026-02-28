@@ -1,10 +1,9 @@
-
 import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
 import { getFirestore, Firestore } from "firebase/firestore";
 import { getAuth, Auth } from "firebase/auth";
 import { getStorage, FirebaseStorage } from "firebase/storage";
 
-// Cấu hình Firebase chính thức từ người dùng
+// Cấu hình Firebase chính thức - "Thánh chỉ" của Bệ hạ
 const firebaseConfig = {
   apiKey: "AIzaSyCASPwnEieEtq6oyGohQsPqllrz8Fi8_TQ",
   authDomain: "studio-8377614755-9d783.firebaseapp.com",
@@ -14,20 +13,12 @@ const firebaseConfig = {
   appId: "1:13198366064:web:54cf1f2053fd4f70d6abb5"
 };
 
-let app: FirebaseApp;
-let db: Firestore;
-let auth: Auth;
-let storage: FirebaseStorage;
+// Khởi tạo thực thể Firebase
+const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+const db = getFirestore(app);
+const auth = getAuth(app);
+const storage = getStorage(app);
 
-// Kiểm tra và khởi tạo Firebase
-try {
-  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-  db = getFirestore(app);
-  auth = getAuth(app);
-  storage = getStorage(app);
-} catch (error) {
-  console.error("Lỗi khởi tạo Firebase:", error);
-}
-
-export { db, auth, storage, firebaseConfig };
-export const isConfigValid = true; // Đã có config thật
+// Xuất các thực thể để sử dụng trong toàn bộ ứng dụng
+export { app, db, auth, storage, firebaseConfig };
+export const isConfigValid = true;
