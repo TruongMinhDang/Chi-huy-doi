@@ -41,15 +41,24 @@
   background: linear-gradient(135deg, #DA251D 0%, #FFD700 100%);
 }
 
-.sticky-timer {
-  @apply fixed top-0 left-0 right-0 z-50 bg-primary text-white py-2 px-4 shadow-lg flex justify-between items-center;
+.celebration-gradient {
+  background: linear-gradient(135deg, #DA251D 0%, #FFD700 100%);
 }
 
-@keyframes pulse-red {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.animate-pulse-red {
-  animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confetti 5s ease-in infinite;
 }

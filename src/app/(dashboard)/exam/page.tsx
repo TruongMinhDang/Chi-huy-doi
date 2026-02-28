@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { collection, addDoc, serverTimestamp, doc, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
@@ -26,7 +26,7 @@ export default function ExamPage() {
   const [finalScore, setFinalScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(EXAM_CONFIG.duration * 60);
 
-  // 1. Khởi tạo đề thi bảo mật
+  // 1. Khởi tạo đề thi bảo mật từ Server
   useEffect(() => {
     const initExam = async () => {
       try {
@@ -74,7 +74,7 @@ export default function ExamPage() {
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
   }, [isFinished]);
 
-  // 4. Đồng hồ đếm ngược
+  // 4. Đồng hồ đếm ngược 90 phút
   useEffect(() => {
     if (timeLeft <= 0 && !isFinished) {
       handleSubmit();
@@ -85,9 +85,10 @@ export default function ExamPage() {
   }, [timeLeft, isFinished]);
 
   const formatTime = (seconds: number) => {
-    const m = Math.floor(seconds / 60);
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
     const s = seconds % 60;
-    return `${m}:${s < 10 ? '0' + s : s}`;
+    return `${h > 0 ? h + ':' : ''}${m < 10 && h > 0 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
   };
 
   const handleSelectOption = (questionId: string, optionIndex: number) => {
@@ -100,10 +101,10 @@ export default function ExamPage() {
 
     setIsSubmitting(true);
     try {
-      // Chấm điểm bảo mật phía Server
+      // Chấm điểm bảo mật phía Server (không để lộ đáp án ở Client)
       const result = await submitExamAction(answers);
       
-      // Lưu kết quả vào Firestore
+      // Lưu kết quả vào bộ sưu tập 'exam_attempts'
       await addDoc(collection(db, 'exam_attempts'), {
         uid: user.uid,
         examId: EXAM_CONFIG.examId,
@@ -115,7 +116,7 @@ export default function ExamPage() {
         submittedAt: serverTimestamp(),
       });
 
-      // Cập nhật điểm cao nhất nếu có
+      // Cập nhật điểm cao nhất trong bộ sưu tập 'users'
       if (result.score > (profile?.highestScore || 0)) {
         await updateDoc(doc(db, 'users', user.uid), {
           highestScore: result.score
@@ -158,7 +159,7 @@ export default function ExamPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-40">
-      {/* Sticky Timer & Progress */}
+      {/* Sticky Progress & Timer */}
       <div className="fixed top-0 left-0 right-0 z-50">
         <div className="bg-primary text-white p-3 shadow-md flex justify-between items-center md:px-12">
           <div className="flex items-center gap-2">
@@ -187,7 +188,7 @@ export default function ExamPage() {
           </div>
           <div>
             <h1 className="text-xl font-black text-primary uppercase">Hội thi Chỉ Huy Đội Giỏi 2026</h1>
-            <p className="text-muted-foreground text-xs font-medium mt-1">Lưu ý: Bạn không thể xem lại bài sau khi nộp. Hãy kiểm tra kỹ các phương án đã chọn.</p>
+            <p className="text-muted-foreground text-xs font-medium mt-1">Lưu ý: Sau khi nộp bài bạn sẽ biết ngay điểm số. Hệ thống sẽ ghi nhận điểm cao nhất của bạn.</p>
           </div>
         </header>
 
