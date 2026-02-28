@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -22,7 +23,7 @@ export default function RootLayout({
               {children}
             </main>
             <footer className="w-full py-8 bg-white border-t border-border mt-auto">
-              <p className="text-center text-[13px] font-medium text-slate-500 px-4">
+              <p className="text-center text-[13px] font-bold text-[#444444] px-4">
                 Sản phẩm số của Liên Đội Trần Quang Khải — Bản quyền © 2026 Trương Minh Đăng
               </p>
             </footer>

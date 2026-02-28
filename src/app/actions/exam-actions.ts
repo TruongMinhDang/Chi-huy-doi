@@ -16,12 +16,35 @@ export async function submitExamAction(answers: Record<string, any>) {
     const userAnswer = answers[q.id];
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
+    // Logic chấm điểm đặc biệt cho Câu 32 (skill-32)
+    if (q.id === 'skill-32') {
+      const ans = String(userAnswer).trim().toUpperCase();
+      const morseAns = String(userAnswer).trim();
+
+      // [MỨC 4 ĐIỂM] - Morse có dấu (Telex encoded)
+      if (morseAns === "... .- .-- -..- -. / ... .- -. --. ..-." || 
+          morseAns === "... .- .-- -. -..- / ... .- -. --. ..-." ||
+          morseAns === "... .- .-- -..- -. / ... .- -. --. ..-." ||
+          morseAns === "... .- .-- -..- -. / ... .- -. --. ..-.") {
+        score += 4;
+      } 
+      // [MỨC 3 ĐIỂM] - Chữ Telex
+      else if (ans.includes("SAWXN") || ans.includes("SANGF") || ans === "SA WX N / S A N G F" || ans === "SẴN SÀNG") {
+        score += 3;
+      }
+      // [MỨC 2 ĐIỂM] - Morse không dấu
+      else if (morseAns === "... .- -. / ... .- -. --.") {
+        score += 2;
+      }
+      return;
+    }
+
     if (q.type === 'multiple-choice') {
       if (userAnswer === q.correctAnswer) {
         score += q.points;
       }
     } else {
-      // Chấm điểm cho các câu hỏi nhập liệu văn bản
+      // Chấm điểm cho các câu hỏi nhập liệu văn bản thông thường
       if (typeof q.correctAnswer === 'string' && typeof userAnswer === 'string') {
         const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
         const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
@@ -29,7 +52,7 @@ export async function submitExamAction(answers: Record<string, any>) {
         if (normalizedCorrect === normalizedUser) {
           score += q.points;
         } else if (normalizedUser.length > 30) {
-          // Đối với các câu tự luận cảm nhận (như câu 33, 36), chấm linh hoạt
+          // Đối với các câu tự luận cảm nhận, chấm linh hoạt
           score += q.points;
         }
       }

@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,7 +6,7 @@
 @layer base {
   :root {
     --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
+    --foreground: 222 47% 7%; /* Đen đậm hơn cho nội dung */
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
@@ -27,7 +28,7 @@
   }
 
   h1, h2, h3 {
-    @apply font-bold tracking-tight text-[#111111];
+    @apply font-bold tracking-tight text-[#111111]; /* Ép màu đen sâu cho tiêu đề */
   }
 
   * {
@@ -35,7 +36,7 @@
   }
 }
 
-/* Gemini-inspired Gradient (Blue - Purple - Pink/Red) */
+/* Gemini Gradient (Blue - Purple - Red/Pink) */
 .youth-gradient {
   background: linear-gradient(74deg, #4285f4 0%, #9b72cb 45%, #d96570 100%);
 }
@@ -80,11 +81,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #111111; /* Scrollbar đậm màu hơn */
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #333333;
 }
 
 body {
