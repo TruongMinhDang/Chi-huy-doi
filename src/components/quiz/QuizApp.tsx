@@ -20,7 +20,9 @@ const MOCK_QUESTIONS: Question[] = [
     id: '1',
     question: "Đội TNTP Hồ Chí Minh được thành lập vào ngày tháng năm nào?",
     options: ["15/5/1941", "19/5/1941", "1/6/1941", "26/3/1941"],
-    correctAnswer: 0
+    correctAnswer: 0,
+    type: 'multiple-choice',
+    points: 1
   },
   {
     id: '2',
@@ -31,13 +33,17 @@ const MOCK_QUESTIONS: Question[] = [
       "Hội Nhi đồng cứu quốc",
       "Đội Nhi đồng Hồ Chí Minh"
     ],
-    correctAnswer: 0
+    correctAnswer: 0,
+    type: 'multiple-choice',
+    points: 1
   },
   {
     id: '3',
     question: "Ai là người đội trưởng đầu tiên của Đội?",
     options: ["Nông Văn Dền", "Lý Tự Trọng", "Võ Thị Sáu", "Kim Đồng"],
-    correctAnswer: 3
+    correctAnswer: 3,
+    type: 'multiple-choice',
+    points: 1
   }
 ];
 
@@ -68,7 +74,6 @@ export const QuizApp = () => {
         if (fetchedQuestions.length > 0) {
           setQuestions(fetchedQuestions);
         } else {
-          // Fallback to mock for development/demo
           setQuestions(MOCK_QUESTIONS);
         }
       } catch (error) {
@@ -134,8 +139,8 @@ export const QuizApp = () => {
     try {
       let score = 0;
       questions.forEach(q => {
-        if (answers[q.id] === q.correctAnswer) {
-          score++;
+        if (answers[q.id] === (q as any).correctAnswer) {
+          score += q.points;
         }
       });
 
@@ -149,7 +154,7 @@ export const QuizApp = () => {
         timestamp: serverTimestamp()
       };
 
-      await addDoc(collection(db, "KetQuaThi"), resultData);
+      await addDoc(collection(db, "exam_attempts"), resultData);
       
       setFinalScore(score);
       setStep('finished');
@@ -170,56 +175,47 @@ export const QuizApp = () => {
   if (step === 'register') {
     return (
       <div className="flex items-center justify-center p-4 py-20 bg-background">
-        <div className="absolute top-0 left-0 w-full h-1/3 celebration-gradient clip-path-banner opacity-10" />
-        <Card className="w-full max-w-md border-2 shadow-xl relative z-10 overflow-hidden">
-          <div className="h-2 celebration-gradient" />
+        <Card className="w-full max-w-md border-none shadow-2xl relative z-10 overflow-hidden rounded-[2.5rem]">
+          <div className="h-2 youth-gradient" />
           <CardHeader className="text-center pt-8">
-            <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary animate-bounce-soft">
+            <div className="w-20 h-20 bg-emerald-50 rounded-3xl flex items-center justify-center mx-auto mb-4 text-emerald-600 animate-bounce-soft">
               <Award className="w-10 h-10" />
             </div>
-            <CardTitle className="text-3xl font-bold font-headline tracking-tight text-primary uppercase">
-              CHỈ HUY ĐỘI GIỎI
+            <CardTitle className="text-2xl font-bold tracking-tight text-slate-800">
+              CHỈ HUY ĐỘI GIỎI 2026
             </CardTitle>
-            <CardDescription className="text-lg font-medium text-accent">
-              Hội thi Chỉ Huy Đội Giỏi năm 2025
+            <CardDescription className="text-lg font-medium text-slate-400">
+              Liên Đội Trần Quang Khải
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleRegister} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-semibold flex items-center gap-2">
-                  <Award className="w-4 h-4 text-primary" /> Họ và tên Đội viên
-                </label>
+                <label className="text-sm font-bold text-slate-500 ml-1">Họ và tên Đội viên</label>
                 <Input 
                   placeholder="Ví dụ: Nguyễn Văn A" 
                   value={formData.name}
                   onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  className="h-12 border-2 focus-visible:ring-primary rounded-xl"
+                  className="h-14 border-2 bg-slate-50/50 rounded-2xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-bold"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold flex items-center gap-2">
-                  <Users className="w-4 h-4 text-primary" /> Lớp / Chi đội
-                </label>
+                <label className="text-sm font-bold text-slate-500 ml-1">Lớp / Chi đội</label>
                 <Input 
                   placeholder="Ví dụ: 9A1" 
                   value={formData.className}
                   onChange={e => setFormData(prev => ({ ...prev, className: e.target.value }))}
-                  className="h-12 border-2 focus-visible:ring-primary rounded-xl"
+                  className="h-14 border-2 bg-slate-50/50 rounded-2xl focus-visible:ring-primary border-transparent focus:border-primary transition-all font-bold"
                   required
                 />
               </div>
               <Button 
                 type="submit" 
-                className="w-full h-14 text-lg font-bold celebration-gradient hover:opacity-90 rounded-xl transition-all shadow-lg"
+                className="w-full h-14 text-lg font-bold youth-gradient hover:opacity-90 rounded-2xl transition-all shadow-xl shadow-blue-100 text-white border-none"
                 disabled={loading}
               >
-                {loading ? (
-                  <Loader2 className="w-6 h-6 animate-spin" />
-                ) : (
-                  "BẮT ĐẦU THI NGAY"
-                )}
+                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "VÀO THI NGAY"}
               </Button>
             </form>
           </CardContent>
@@ -232,64 +228,22 @@ export const QuizApp = () => {
     return (
       <div className="pt-16 pb-40 px-4 md:px-8 max-w-4xl mx-auto">
         <ProgressBar current={answeredCount} total={questions.length} />
-        
-        <header className="mb-10 text-center">
-          <h2 className="text-2xl font-bold text-primary mb-1 uppercase tracking-tight">Hội Thi Chỉ Huy Đội Giỏi</h2>
-          <div className="flex items-center justify-center gap-4 text-sm font-medium text-muted-foreground">
-            <span className="flex items-center gap-1"><Award className="w-4 h-4" /> {user?.name}</span>
-            <span className="w-1 h-1 bg-muted-foreground rounded-full" />
-            <span className="flex items-center gap-1"><Users className="w-4 h-4" /> {user?.className}</span>
-          </div>
-        </header>
-
         <div className="space-y-8">
           {questions.map((q, idx) => (
             <QuestionCard
               key={q.id}
+              id={q.id}
               index={idx}
               question={q.question}
               options={q.options}
+              points={q.points}
+              type={q.type}
               selectedOption={answers[q.id] ?? null}
               onSelect={(optionIdx) => handleSelectOption(q.id, optionIdx)}
             />
           ))}
         </div>
-
-        <div className="fixed bottom-0 left-0 right-0 p-6 bg-white/80 backdrop-blur-md border-t border-border shadow-2xl flex justify-center items-center gap-6 z-40">
-          <div className="hidden md:flex flex-col items-end">
-            <span className="text-sm font-bold text-muted-foreground">Tiến độ</span>
-            <span className="text-lg font-black text-primary">{answeredCount} / {questions.length}</span>
-          </div>
-          <Button 
-            size="lg" 
-            onClick={handleSubmitQuiz} 
-            disabled={submitting}
-            className="h-14 px-12 rounded-2xl text-lg font-bold shadow-lg celebration-gradient hover:scale-105 transition-transform"
-          >
-            {submitting ? (
-              <Loader2 className="w-6 h-6 animate-spin" />
-            ) : (
-              <>
-                <Send className="w-5 h-5 mr-2" />
-                NỘP BÀI THI
-              </>
-            )}
-          </Button>
-        </div>
       </div>
-    );
-  }
-
-  if (step === 'finished') {
-    return (
-      <Celebration 
-        score={finalScore} 
-        total={questions.length} 
-        onRestart={() => {
-          setAnswers({});
-          setStep('quiz');
-        }}
-      />
     );
   }
 

@@ -23,7 +23,7 @@ export default function RootLayout({
             </main>
             <footer className="w-full py-8 bg-white border-t border-border mt-auto">
               <p className="text-center text-[13px] font-medium text-slate-500 px-4">
-                Sản phẩm số của Liên Đội Trần Quang Khải — Bản quyền © 2025 Trương Minh Đăng
+                Sản phẩm số của Liên Đội Trần Quang Khải — Bản quyền © 2026 Trương Minh Đăng
               </p>
             </footer>
           </div>
