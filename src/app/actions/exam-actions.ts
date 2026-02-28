@@ -1,4 +1,3 @@
-
 'use server';
 
 import { FULL_QUESTIONS_BANK, EXAM_CONFIG } from '@/lib/mock-data';
@@ -15,14 +14,14 @@ function shuffle<T>(array: T[]): T[] {
 }
 
 export async function getExamQuestions(): Promise<Question[]> {
-  // 1. Phân loại câu hỏi: Chỉ xáo trộn các câu trắc nghiệm
+  // 1. Phân loại: Chỉ xáo trộn các câu trắc nghiệm (1-30)
   const mcqs = FULL_QUESTIONS_BANK.filter(q => q.type === 'multiple-choice');
   const skills = FULL_QUESTIONS_BANK.filter(q => q.type !== 'multiple-choice');
 
-  // 2. Xáo trộn thứ tự các câu trắc nghiệm
+  // 2. Xáo trộn câu trắc nghiệm
   const shuffledMcqs = shuffle(mcqs);
 
-  // 3. Xáo trộn thứ tự các phương án trả lời cho từng câu trắc nghiệm
+  // 3. Xáo trộn phương án cho từng câu trắc nghiệm
   const processedMcqs = shuffledMcqs.map(({ correctAnswer, ...q }) => {
     const question = { ...q } as Question;
     if (question.options) {
@@ -31,8 +30,7 @@ export async function getExamQuestions(): Promise<Question[]> {
     return question;
   });
 
-  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (giữ nguyên thứ tự cố định ở cuối từ 31-39)
-  // Lưu ý: Filter skills để đảm bảo chúng luôn ở cuối theo đúng thứ tự trong FULL_QUESTIONS_BANK
+  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (luôn ở cuối, đúng thứ tự)
   return [...processedMcqs, ...skills];
 }
 
@@ -43,7 +41,7 @@ export async function submitExamAction(answers: Record<string, any>) {
     const userAnswer = answers[q.id];
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
-    // Logic chấm điểm cho các câu trắc nghiệm (so sánh theo nội dung văn bản để chống xáo trộn)
+    // Chấm điểm trắc nghiệm (so sánh nội dung text chống xáo trộn)
     if (q.type === 'multiple-choice') {
       const correctText = q.options![q.correctAnswer as number];
       if (userAnswer === correctText) {
@@ -70,19 +68,22 @@ export async function submitExamAction(answers: Record<string, any>) {
     // [CÂU 32] - SẴN SÀNG - Chấm điểm 3 mức (4 - 3 - 2 điểm)
     if (q.id === 'skill-32') {
       const ans = String(userAnswer).trim().toUpperCase();
+      // Mã Morse chuẩn có dấu
       if (ans === "... .- .-- -..- -. / ... .- -. --. ..-." || ans === "... .- .-- -. -..- / ... .- -. --. ..-.") {
         score += 4;
       } 
-      else if (ans.includes("SAWXN") || ans.includes("SANGF") || ans === "SA WX N / S A N G F") {
+      // Có yếu tố Telex
+      else if (ans.includes("SAWXN") || ans.includes("SANGF")) {
         score += 3;
       }
+      // Không dấu cơ bản
       else if (ans === "... .- -. / ... .- -. --.") {
         score += 2;
       }
       return;
     }
 
-    // Chấm điểm cho các câu hỏi nhập liệu văn bản thông thường
+    // Chấm điểm nhập liệu văn bản thông thường
     if (typeof q.correctAnswer === 'string' && typeof userAnswer === 'string') {
       const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
       const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
@@ -93,11 +94,11 @@ export async function submitExamAction(answers: Record<string, any>) {
     }
   });
 
-  const finalScore = Math.min(EXAM_CONFIG.totalPoints, Math.round(score * 10) / 10);
+  const finalScore = Math.min(60, Math.round(score * 10) / 10);
 
   return {
     score: finalScore,
-    total: EXAM_CONFIG.totalPoints,
+    total: 60,
     submittedAt: new Date().toISOString()
   };
 }
