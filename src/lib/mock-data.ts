@@ -1,5 +1,5 @@
 export const FULL_QUESTIONS_BANK = [
-  // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU TRẮC NGHIỆM) ---
+  // --- PHẦN 1: KIẾN THỨC CHUNG (30 CÂU TRẮC NGHIỆM - SẼ ĐƯỢC XÁO TRỘN) ---
   {
     id: 'mcq-1',
     question: "Đội TNTP Hồ Chí Minh được thành lập vào ngày tháng năm nào?",
@@ -265,7 +265,6 @@ export const FULL_QUESTIONS_BANK = [
     question: "Quan sát hình ảnh các dấu đường sau đây và mô tả lại chi tiết hành trình mà bạn đã đi qua.",
     type: 'text',
     points: 4,
-    // BỆ HẠ LƯU Ý: Thay link dưới đây bằng "Direct Link" (có đuôi .jpg hoặc .png) để ảnh hiện ra
     mediaUrl: "https://images.unsplash.com/photo-1659269742741-ce6cd5780a73?q=80&w=1200", 
     mediaType: 'image',
     placeholder: "Mô tả chi tiết hành trình của bạn tại đây..."
