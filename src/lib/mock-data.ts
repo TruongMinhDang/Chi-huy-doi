@@ -107,7 +107,7 @@ export const FULL_QUESTIONS_BANK = [
   {
     id: 'mcq-14',
     question: "Khi ra đi tìm đường cứu nước năm 1911, Bác lấy tên là gì?",
-    options: ["Văn Ba", "Nguyễn Tất Thành", "Nguyễn Ái Quốc", "Hồ Chí Minh"],
+    options: ["Văn Ba", "Nguyên Tất Thành", "Nguyễn Ái Quốc", "Hồ Chí Minh"],
     correctAnswer: 0,
     type: 'multiple-choice',
     points: 1
@@ -267,7 +267,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 4,
     mediaUrl: "https://images.unsplash.com/photo-1659269742741-ce6cd5780a73?q=80&w=1200",
     mediaType: 'image',
-    placeholder: "Nhập đáp án tại đây..."
+    placeholder: "Mô tả chi tiết hành trình của bạn tại đây..."
   },
   {
     id: 'skill-34',

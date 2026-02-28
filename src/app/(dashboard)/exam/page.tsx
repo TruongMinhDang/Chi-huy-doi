@@ -151,7 +151,7 @@ export default function ExamPage() {
             mediaType={currentQuestion.mediaType}
             morseCode={currentQuestion.morseCode}
             type={currentQuestion.type}
-            placeholder="Nhập đáp án tại đây..."
+            placeholder={currentQuestion.placeholder || "Nhập đáp án tại đây..."}
           />
           
           <div className="flex justify-between items-center bg-white p-6 rounded-[2rem] border-2 border-[#111111] shadow-xl">

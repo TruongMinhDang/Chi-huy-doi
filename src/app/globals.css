@@ -42,7 +42,7 @@ body {
 }
 
 /* Ép toàn bộ màu chữ về đen sâu sắc nét, không dùng màu xám mờ */
-.text-muted-foreground, .text-slate-400, .text-slate-500, .text-slate-600, .text-gray-500 {
+.text-muted-foreground, .text-slate-400, .text-slate-500, .text-slate-600, .text-gray-500, .text-slate-700, .text-slate-800 {
   color: #111111 !important;
   opacity: 1 !important;
 }
@@ -78,6 +78,15 @@ body {
 
 .animate-bounce-soft {
   animation: bounce-soft 2s ease-in-out infinite;
+}
+
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confetti 5s ease-in infinite;
 }
 
 ::-webkit-scrollbar {
