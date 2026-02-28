@@ -2,7 +2,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cho phép đọc đề thi (DeThi) cho tất cả người dùng đã đăng nhập
+    // Cho phép đọc đề thi (DeThi) cho tất cả người dùng đã đăng nhập ẩn danh
     match /DeThi/{questionId} {
       allow read: if request.auth != null;
     }

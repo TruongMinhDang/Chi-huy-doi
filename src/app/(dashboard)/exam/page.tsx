@@ -48,7 +48,7 @@ export default function ExamPage() {
         console.error("Error fetching questions:", error);
         toast({
           title: "Lỗi tải đề thi",
-          description: "Vui lòng kiểm tra lại bộ sưu tập 'DeThi' trong Firestore.",
+          description: "Không thể kết nối với bộ sưu tập 'DeThi'. Vui lòng kiểm tra Firestore.",
           variant: "destructive"
         });
       } finally {
@@ -110,7 +110,7 @@ export default function ExamPage() {
       console.error("Submit error:", error);
       toast({
         title: "Lỗi nộp bài",
-        description: "Có lỗi xảy ra khi lưu kết quả. Vui lòng thử lại.",
+        description: "Có lỗi xảy ra khi lưu kết quả vào 'KetQuaThi'.",
         variant: "destructive"
       });
     } finally {
@@ -122,7 +122,7 @@ export default function ExamPage() {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
-        <p className="text-muted-foreground font-medium animate-pulse">Đang tải đề thi từ hệ thống...</p>
+        <p className="text-muted-foreground font-medium animate-pulse">Đang tải đề thi từ Firestore...</p>
       </div>
     );
   }
@@ -134,9 +134,9 @@ export default function ExamPage() {
           <AlertCircle className="w-10 h-10" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold">Chưa có đề thi</h2>
+          <h2 className="text-2xl font-bold">Chưa có dữ liệu đề thi</h2>
           <p className="text-muted-foreground max-w-sm mx-auto">
-            Hệ thống chưa tìm thấy dữ liệu câu hỏi trong bộ sưu tập 'DeThi'. Vui lòng thêm dữ liệu vào Firestore.
+            Hệ thống không tìm thấy tài liệu trong bộ sưu tập 'DeThi'. Vui lòng thêm câu hỏi vào Firestore.
           </p>
         </div>
         <Button onClick={() => window.location.reload()} variant="outline" className="rounded-xl">
@@ -181,9 +181,9 @@ export default function ExamPage() {
           
           <Alert className="border-2 bg-accent/5 border-accent/20 rounded-2xl">
             <AlertCircle className="h-5 w-5 text-accent" />
-            <AlertTitle className="text-accent font-bold">Lưu ý quan trọng</AlertTitle>
+            <AlertTitle className="text-accent font-bold">Lưu ý bài thi</AlertTitle>
             <AlertDescription className="text-muted-foreground">
-              Bài thi gồm các câu hỏi kiến thức và kỹ năng. Hãy kiểm tra kỹ các phương án trước khi nhấn nộp bài.
+              Dữ liệu được tải trực tiếp từ Cloud Firestore. Điểm số của bạn sẽ được lưu vào lịch sử rèn luyện.
             </AlertDescription>
           </Alert>
         </header>

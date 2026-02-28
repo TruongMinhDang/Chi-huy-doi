@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -18,10 +19,10 @@ export default function ProfilePage() {
 
   useEffect(() => {
     const fetchResults = async () => {
-      if (!user) return;
+      if (!user || !db) return;
       try {
         const q = query(
-          collection(db, 'results'),
+          collection(db, 'KetQuaThi'),
           where('uid', '==', user.uid),
           orderBy('submittedAt', 'desc')
         );
@@ -45,7 +46,7 @@ export default function ProfilePage() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div>
         <h1 className="text-3xl font-bold">Hồ sơ Đội viên</h1>
-        <p className="text-muted-foreground">Thông tin cá nhân và lịch sử rèn luyện của bạn.</p>
+        <p className="text-muted-foreground">Lịch sử rèn luyện được lưu trữ bảo mật trên Cloud.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -123,7 +124,7 @@ export default function ProfilePage() {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <History className="text-primary w-5 h-5" />
-          <h2 className="text-xl font-bold uppercase tracking-tight">Lịch sử làm bài</h2>
+          <h2 className="text-xl font-bold uppercase tracking-tight">Lịch sử bài thi (KetQuaThi)</h2>
         </div>
         
         <Card className="border-2 overflow-hidden">
@@ -145,7 +146,7 @@ export default function ProfilePage() {
               ) : results.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={3} className="text-center py-8 text-muted-foreground italic">
-                    Bạn chưa thực hiện bài thi nào.
+                    Chưa có kết quả nào được lưu trong bộ sưu tập 'KetQuaThi'.
                   </TableCell>
                 </TableRow>
               ) : (
@@ -162,7 +163,7 @@ export default function ProfilePage() {
                       <span className="text-xs text-muted-foreground">/60</span>
                     </TableCell>
                     <TableCell className="text-right">
-                      <span className="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">Hoàn thành</span>
+                      <span className="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">Lưu Cloud</span>
                     </TableCell>
                   </TableRow>
                 ))
