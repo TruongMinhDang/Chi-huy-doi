@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -38,58 +37,58 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   type,
   placeholder,
 }) => {
-  // Tìm hint từ placeholder system nếu có
+  // Tìm hint từ placeholder system
   const placeholderInfo = PlaceHolderImages.find(img => img.imageUrl === mediaUrl);
   const imageHint = placeholderInfo?.imageHint || "exam illustration";
 
   return (
-    <Card className="w-full border-none shadow-lg rounded-[2rem] overflow-hidden bg-white min-h-[450px] flex flex-col transition-all duration-700 animate-in fade-in zoom-in-95">
-      <CardContent className="p-6 md:p-10 flex-1">
-        <div className="space-y-6 md:space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 bg-[#f0f4f8] px-3 py-1.5 rounded-full border border-blue-100 shadow-sm">
-              <FileText className="w-4 h-4 text-blue-600" />
-              <span className="text-[#111111] font-bold text-[13px]">Câu {index + 1}</span>
+    <Card className="w-full border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white min-h-[500px] flex flex-col transition-all duration-700 animate-in fade-in zoom-in-95">
+      <CardContent className="p-8 md:p-12 flex-1">
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <div className="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-full border-2 border-slate-200">
+              <FileText className="w-5 h-5 text-blue-600" />
+              <span className="text-[#111111] font-black text-sm uppercase tracking-wider">CÂU {index + 1}</span>
             </div>
-            <div className="flex items-center gap-2 bg-emerald-100 px-3 py-1.5 rounded-full border border-emerald-200 shadow-sm">
-              <Star className="w-4 h-4 text-emerald-600 fill-emerald-600" />
-              <span className="text-emerald-800 font-bold text-[13px]">{points} điểm</span>
+            <div className="flex items-center gap-3 bg-emerald-100 px-4 py-2 rounded-full border-2 border-emerald-200">
+              <Star className="w-5 h-5 text-emerald-600 fill-emerald-600" />
+              <span className="text-emerald-900 font-black text-sm">{points} ĐIỂM</span>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xl md:text-2xl font-bold leading-tight text-[#111111]">
+            <h3 className="text-2xl md:text-3xl font-black leading-tight text-[#111111]">
               {question}
             </h3>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-8">
             {mediaType === 'morse' && morseCode && (
               <MorseAudioPlayer code={morseCode} />
             )}
 
             {mediaUrl && mediaType === 'image' && (
-              <div className="bg-white rounded-2xl p-4 border border-slate-100 flex justify-center overflow-hidden shadow-inner">
+              <div className="bg-white rounded-[2rem] p-6 border-2 border-slate-100 flex justify-center overflow-hidden shadow-inner">
                 <Image 
                   src={mediaUrl} 
                   alt="Minh họa câu hỏi" 
-                  width={800}
-                  height={400}
+                  width={850}
+                  height={450}
                   data-ai-hint={imageHint}
-                  className="max-h-[400px] w-auto rounded-xl shadow-md object-contain" 
+                  className="max-h-[450px] w-auto rounded-2xl shadow-lg object-contain" 
                 />
               </div>
             )}
             
             {mediaUrl && mediaType === 'audio' && (
-              <div className="bg-[#f8fafc] rounded-2xl p-8 border border-blue-50 flex justify-center">
-                <audio controls className="w-full max-w-md"><source src={mediaUrl} /></audio>
+              <div className="bg-slate-50 rounded-[2rem] p-10 border-2 border-blue-100 flex justify-center">
+                <audio controls className="w-full max-w-lg shadow-md"><source src={mediaUrl} /></audio>
               </div>
             )}
           </div>
 
           {type === 'multiple-choice' && options ? (
-            <div className="grid gap-3 md:gap-4 mt-4">
+            <div className="grid gap-4 md:gap-5 mt-6">
               {options.map((option, idx) => {
                 const isSelected = selectedOption === option;
                 const label = String.fromCharCode(65 + idx);
@@ -98,43 +97,43 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     key={idx}
                     onClick={() => onSelect(option)}
                     className={cn(
-                      "group relative w-full text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 flex items-center gap-4",
+                      "group relative w-full text-left p-5 md:p-6 rounded-[1.8rem] border-2 transition-all duration-300 flex items-center gap-6",
                       isSelected 
-                        ? "border-blue-500 bg-blue-50 shadow-md" 
-                        : "border-[#cbd5e1] bg-white hover:border-blue-300 hover:shadow-md"
+                        ? "border-blue-600 bg-blue-50 shadow-lg scale-[1.01]" 
+                        : "border-slate-300 bg-white hover:border-blue-400 hover:shadow-xl"
                     )}
                   >
                     <div className={cn(
-                      "w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center font-bold text-lg transition-all shrink-0",
+                      "w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center font-black text-xl transition-all shrink-0 shadow-sm",
                       isSelected 
-                        ? "youth-gradient text-white shadow-md" 
-                        : "bg-[#f1f5f9] text-[#111111] group-hover:bg-[#e2e8f0]"
+                        ? "youth-gradient text-white" 
+                        : "bg-slate-100 text-[#111111] group-hover:bg-blue-100 group-hover:text-blue-700"
                     )}>
                       {label}
                     </div>
                     <span className={cn(
-                      "font-bold text-[17px] transition-colors flex-1 leading-snug",
-                      isSelected ? "text-blue-900" : "text-[#111111]"
+                      "font-bold text-lg md:text-xl transition-colors flex-1 leading-snug",
+                      isSelected ? "text-blue-950" : "text-[#111111]"
                     )}>{option}</span>
                     {isSelected && (
-                      <CheckCircle2 className="w-6 h-6 text-blue-600 animate-in zoom-in duration-500" />
+                      <CheckCircle2 className="w-8 h-8 text-blue-600 animate-in zoom-in duration-500" />
                     )}
                   </button>
                 );
               })}
             </div>
           ) : (
-            <div className="mt-4 space-y-6">
-              <div className="flex items-center gap-4 text-[#111111]">
-                <div className="h-[1px] flex-1 bg-[#e2e8f0]" />
-                <p className="text-[11px] font-bold tracking-[0.2em] text-[#111111] uppercase">Trình bày đáp án</p>
-                <div className="h-[1px] flex-1 bg-[#e2e8f0]" />
+            <div className="mt-8 space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="h-0.5 flex-1 bg-slate-200" />
+                <p className="text-xs font-black tracking-[0.3em] text-slate-500 uppercase">Trình bày đáp án</p>
+                <div className="h-0.5 flex-1 bg-slate-200" />
               </div>
               <Textarea 
                 placeholder={placeholder || "Nhập đáp án tại đây..."}
                 value={selectedOption || ""}
                 onChange={(e) => onSelect(e.target.value)}
-                className="min-h-[150px] rounded-2xl border bg-[#f8fafc] p-6 md:p-8 text-[18px] font-bold focus-visible:ring-blue-100 border-[#cbd5e1] focus:border-blue-500 transition-all resize-none shadow-inner leading-relaxed text-[#111111] placeholder:text-[#64748b]"
+                className="min-h-[180px] rounded-[2rem] border-2 bg-slate-50 p-8 text-xl font-bold focus-visible:ring-blue-100 border-slate-300 focus:border-blue-600 transition-all resize-none shadow-inner leading-relaxed text-[#111111] placeholder:text-slate-400"
               />
             </div>
           )}
