@@ -4,7 +4,7 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, FileText, Star, Link as LinkIcon } from 'lucide-react';
+import { CheckCircle2, FileText, Star } from 'lucide-react';
 
 interface QuestionCardProps {
   question: string;
@@ -36,7 +36,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     <Card className="w-full border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white min-h-[450px] flex flex-col transition-all duration-700 animate-in fade-in zoom-in-95">
       <CardContent className="p-6 md:p-12 flex-1">
         <div className="space-y-8 md:space-y-10">
-          {/* Header Info */}
+          {/* Nhãn thông tin riêng biệt */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2.5 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-100/50 shadow-sm">
               <FileText className="w-4 h-4 text-emerald-600 animate-icon-cycle" />
@@ -48,7 +48,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
           </div>
 
-          {/* Question Text */}
+          {/* Nội dung câu hỏi sạch sẽ */}
           <div className="space-y-4">
             <h3 className="text-xl md:text-2xl font-semibold leading-relaxed text-slate-800 tracking-tight">
               {question}
@@ -71,7 +71,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
           )}
 
-          {/* Answer Options Blocks */}
+          {/* Khối đáp án trắc nghiệm riêng biệt với hiệu ứng hover */}
           {type === 'multiple-choice' && options ? (
             <div className="grid gap-4 md:gap-5 mt-4">
               {options.map((option, idx) => {
@@ -85,7 +85,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       "group relative w-full text-left p-5 md:p-6 rounded-[1.8rem] border-2 transition-all duration-300 flex items-center gap-5 md:gap-6",
                       isSelected 
                         ? "border-emerald-400 bg-emerald-50/40 shadow-xl scale-[1.01]" 
-                        : "border-slate-100 bg-white hover:border-blue-200 hover:bg-slate-50 hover:shadow-lg hover:-translate-y-1"
+                        : "border-slate-100 bg-white hover:border-blue-200 hover:bg-blue-50/20 hover:shadow-lg hover:-translate-y-1"
                     )}
                   >
                     <div className={cn(
@@ -118,7 +118,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 placeholder={placeholder || "Trình bày câu trả lời của bạn tại đây..."}
                 value={selectedOption || ""}
                 onChange={(e) => onSelect(e.target.value)}
-                className="min-h-[220px] rounded-[2rem] border-2 bg-slate-50/20 p-8 md:p-10 text-lg md:text-xl font-medium focus-visible:ring-emerald-100 border-slate-100 focus:border-emerald-300 transition-all resize-none shadow-inner leading-relaxed text-slate-700"
+                className="min-h-[250px] rounded-[2rem] border-2 bg-slate-50/20 p-8 md:p-10 text-lg md:text-xl font-medium focus-visible:ring-emerald-100 border-slate-100 focus:border-emerald-300 transition-all resize-none shadow-inner leading-relaxed text-slate-700"
               />
               <p className="text-[11px] text-slate-400 italic text-center font-medium">Hệ thống tự động lưu bài khi bạn chuyển sang câu khác.</p>
             </div>
