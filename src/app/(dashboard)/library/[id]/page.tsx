@@ -5,7 +5,7 @@ import React from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { LIBRARY_DATA } from '@/lib/mock-data';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, Calendar, User, MessageSquare, Flag, Compass, Star, BookOpen as BookIcon, Share2 } from 'lucide-react';
+import { ChevronLeft, Calendar, Flag, Compass, Star, MessageSquare, BookOpen as BookIcon, Share2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const ICON_MAP: Record<string, any> = {
@@ -23,9 +23,9 @@ export default function ArticleDetailPage() {
 
   if (!article) {
     return (
-      <div className="h-[60vh] flex flex-col items-center justify-center space-y-4">
+      <div className="h-[60vh] flex flex-col items-center justify-center space-y-4 font-lexend">
         <h2 className="text-2xl font-bold text-slate-800">Không tìm thấy bài viết</h2>
-        <Button onClick={() => router.push('/library')}>Quay lại thư viện</Button>
+        <Button onClick={() => router.push('/library')} className="rounded-xl youth-gradient border-none">Quay lại thư viện</Button>
       </div>
     );
   }
@@ -54,8 +54,7 @@ export default function ArticleDetailPage() {
           
           <div className="p-8 md:p-12 space-y-6">
             <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
-              <span className="flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full"><Calendar className="w-3.5 h-3.5 text-primary" /> 20/05/2025</span>
-              <span className="flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full"><User className="w-3.5 h-3.5 text-primary" /> Ban Giám Hiệu</span>
+              <span className="flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full"><Calendar className="w-3.5 h-3.5 text-primary" /> Tài liệu huấn luyện</span>
               <div className="flex-1 md:text-right">
                  <button className="text-slate-300 hover:text-primary transition-colors"><Share2 className="w-4 h-4" /></button>
               </div>
@@ -82,12 +81,11 @@ export default function ArticleDetailPage() {
           {/* Footer bài viết */}
           <footer className="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-sm font-bold text-slate-400 italic">
-              Chúc các bạn học tập tốt và đạt kết quả cao!
+              Liên Đội Trần Quang Khải — Bản quyền nội dung 2026
             </div>
             <div className="flex gap-4">
               <Button 
-                variant="outline" 
-                className="rounded-2xl border-2 font-bold hover:bg-slate-50"
+                className="rounded-2xl font-bold youth-gradient border-none text-white h-12 px-8"
                 onClick={() => router.push('/exam')}
               >
                 Vào ôn luyện ngay

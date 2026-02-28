@@ -5,7 +5,7 @@ import React from 'react';
 import Link from 'next/link';
 import { LIBRARY_DATA } from '@/lib/mock-data';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MessageSquare, Flag, Compass, Star, BookOpen as BookIcon, Calendar, User, ArrowRight } from 'lucide-react';
+import { MessageSquare, Flag, Compass, Star, BookOpen as BookIcon, Calendar, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const ICON_MAP: Record<string, any> = {
@@ -23,7 +23,7 @@ export default function LibraryPage() {
         <div className="inline-flex items-center gap-2 bg-emerald-50 px-5 py-1.5 rounded-full text-[11px] font-bold text-emerald-600 tracking-widest border border-emerald-100/50">
           Chuyên mục huấn luyện kỹ năng
         </div>
-        <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-none">Thư viện đội viên</h1>
+        <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-none">Thư viện Đội viên</h1>
         <p className="text-slate-500 font-medium italic text-lg max-w-2xl">
           Nơi tổng hợp các bài viết chuyên sâu về kỹ năng nghiệp vụ Đội dành cho các bạn Chỉ huy tương lai.
         </p>
@@ -46,9 +46,7 @@ export default function LibraryPage() {
                 <div className="flex-1 flex flex-col justify-between">
                   <CardHeader className="p-8 md:p-10 space-y-4">
                     <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                      <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /> 20/05/2025</span>
-                      <span className="w-1 h-1 bg-slate-200 rounded-full" />
-                      <span className="flex items-center gap-1.5"><User className="w-3.5 h-3.5" /> BGH Liên Đội</span>
+                      <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-primary" /> Tài liệu huấn luyện</span>
                     </div>
                     <CardTitle className="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight group-hover:text-primary transition-colors leading-tight">
                       {item.title}
