@@ -2,30 +2,30 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Chỉ cho phép đọc đề thi, không cho phép sửa/xóa từ client
+    // Chỉ cho phép đọc đề thi (questions_bank/DeThi)
     match /DeThi/{questionId} {
       allow read: if request.auth != null;
       allow write: if false;
     }
     
-    // Cấu hình kỳ thi (thời gian, trạng thái)
+    // Cấu hình kỳ thi
     match /exam_configs/{configId} {
       allow read: if request.auth != null;
       allow write: if false;
     }
     
-    // Thí sinh chỉ được tạo và xem kết quả của chính mình
+    // Thí sinh chỉ được tạo và xem kết quả của chính mình trong 'exam_attempts'
     match /exam_attempts/{attemptId} {
       allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
       allow read: if request.auth != null && resource.data.uid == request.auth.uid;
     }
     
-    // Hồ sơ người dùng: Chỉ chủ sở hữu mới được đọc/ghi
+    // Hồ sơ người dùng
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
     
-    // Bảng xếp hạng: Cho phép mọi người đọc để xem thành tích chung
+    // Bảng xếp hạng
     match /leaderboard/{scoreId} {
       allow read: if request.auth != null;
       allow write: if false;
