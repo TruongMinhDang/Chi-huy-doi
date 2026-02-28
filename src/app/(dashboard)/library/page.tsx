@@ -2,15 +2,10 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { LIBRARY_DATA } from '@/lib/mock-data';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { MessageSquare, Flag, Compass, Star, BookOpen as BookIcon, Calendar, User } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { MessageSquare, Flag, Compass, Star, BookOpen as BookIcon, Calendar, User, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const ICON_MAP: Record<string, any> = {
@@ -35,57 +30,40 @@ export default function LibraryPage() {
       </div>
 
       {/* Danh sách bài viết */}
-      <div className="grid grid-cols-1 gap-10">
+      <div className="grid grid-cols-1 gap-8">
         {LIBRARY_DATA.map((item) => {
           const Icon = ICON_MAP[item.icon] || BookIcon;
           return (
-            <Card key={item.id} className="group overflow-hidden border-none shadow-2xl rounded-[3rem] bg-white transition-all duration-500 hover:shadow-blue-100/40 flex flex-col">
-              <div className="flex flex-col md:flex-row">
+            <Link key={item.id} href={`/library/${item.id}`} className="group block">
+              <Card className="overflow-hidden border-none shadow-xl hover:shadow-2xl rounded-[2.5rem] bg-white transition-all duration-500 hover:-translate-y-1 flex flex-col md:flex-row h-full">
                 {/* Ảnh đại diện bài viết giả lập bằng Gradient */}
-                <div className="md:w-1/3 youth-gradient min-h-[200px] flex items-center justify-center p-8">
-                  <div className="w-24 h-24 rounded-[2rem] bg-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-2xl transform group-hover:rotate-12 transition-transform duration-700">
-                    <Icon className="w-12 h-12 animate-icon-cycle" />
+                <div className="md:w-1/3 youth-gradient min-h-[160px] md:min-h-full flex items-center justify-center p-8">
+                  <div className="w-20 h-20 rounded-[1.8rem] bg-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-2xl transform group-hover:rotate-12 transition-transform duration-700">
+                    <Icon className="w-10 h-10 animate-icon-cycle" />
                   </div>
                 </div>
 
-                <div className="flex-1">
+                <div className="flex-1 flex flex-col justify-between">
                   <CardHeader className="p-8 md:p-10 space-y-4">
-                    <div className="flex items-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                    <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
                       <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /> 20/05/2025</span>
                       <span className="w-1 h-1 bg-slate-200 rounded-full" />
                       <span className="flex items-center gap-1.5"><User className="w-3.5 h-3.5" /> BGH Liên Đội</span>
                     </div>
-                    <CardTitle className="text-3xl font-bold text-slate-800 tracking-tight group-hover:text-primary transition-colors">
+                    <CardTitle className="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight group-hover:text-primary transition-colors leading-tight">
                       {item.title}
                     </CardTitle>
-                    <CardDescription className="text-slate-500 font-medium text-lg leading-relaxed">
+                    <CardDescription className="text-slate-500 font-medium text-base md:text-lg leading-relaxed line-clamp-2">
                       {item.description}
                     </CardDescription>
                   </CardHeader>
                   
-                  <CardContent className="p-0 border-t border-slate-50">
-                    <Accordion type="single" collapsible className="w-full">
-                      <AccordionItem value="content" className="border-none">
-                        <AccordionTrigger className="px-8 md:px-10 py-8 hover:no-underline font-bold text-primary hover:bg-blue-50/50 transition-all rounded-b-[3rem] data-[state=open]:rounded-b-none text-xl">
-                          <span>Đọc tiếp bài viết</span>
-                        </AccordionTrigger>
-                        <AccordionContent className="px-8 md:px-10 pb-12 pt-6">
-                          <div className="bg-slate-50/50 p-10 rounded-[2.5rem] border border-slate-100 text-slate-700 leading-relaxed whitespace-pre-wrap font-medium text-xl shadow-inner prose prose-slate max-w-none">
-                            {item.content}
-                          </div>
-                          <div className="mt-8 flex items-center justify-between px-2">
-                            <span className="text-sm font-bold text-slate-400 italic">Cảm ơn bạn đã đọc bài viết này!</span>
-                            <div className="flex gap-2">
-                              <div className="w-8 h-8 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-500 cursor-pointer hover:scale-110 transition-transform">★</div>
-                            </div>
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
-                  </CardContent>
+                  <div className="px-8 md:px-10 pb-8 flex items-center text-primary font-bold text-sm gap-2 group-hover:gap-4 transition-all">
+                    Đọc tiếp bài viết <ArrowRight className="w-4 h-4" />
+                  </div>
                 </div>
-              </div>
-            </Card>
+              </Card>
+            </Link>
           );
         })}
       </div>
