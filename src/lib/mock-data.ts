@@ -241,7 +241,7 @@ export const FULL_QUESTIONS_BANK = [
     points: 1
   },
 
-  // --- PHẦN 2: KỸ NĂNG (CỐ ĐỊNH Ở CUỐI) ---
+  // --- PHẦN 2: KỸ NĂNG (CỐ ĐỊNH Ở CUỐI, TỪ CÂU 31-39) ---
   {
     id: 'skill-31',
     question: "Hãy lắng nghe đoạn tín hiệu còi Morse sau và giải mã bản tin.",
@@ -326,13 +326,13 @@ export const LIBRARY_DATA = [
     title: 'Morse: Ngôn ngữ của những Chỉ Huy Đội kiệt xuất',
     description: 'Bí kíp truyền tin bí mật bằng âm thanh, ánh sáng và hình ảnh.',
     icon: 'MessageSquare',
-    content: `Chào các bạn Chỉ huy Đội tài năng! Trong hành trình chinh phục danh hiệu Chỉ Huy Đội Giỏi 2026, kỹ năng truyền tin Morse chính là "vũ khí" bí mật...`
+    content: `Chào các bạn Chỉ huy Đội tài năng! Trong hành trình chinh phục danh hiệu Chỉ Huy Đội Giỏi 2026, kỹ năng truyền tin Morse chính là "vũ khí" bí mật giúp các bạn truyền đi thông điệp một cách nhanh chóng và chính xác nhất.`
   },
   {
     id: 'semaphore-basics',
     title: 'Semaphore: Nghệ thuật vẫy cờ chỉ huy',
     description: 'Kỹ năng truyền tin bằng cờ hiệu phổ biến trong sinh hoạt Đội.',
     icon: 'Flag',
-    content: `1. Quy định chung...`
+    content: `Kỹ năng Semaphore yêu cầu sự phối hợp nhịp nhàng giữa tay và mắt. Đây là kỹ năng quan trọng để chỉ huy một đội ngũ từ xa mà không cần dùng đến âm thanh.`
   }
 ];

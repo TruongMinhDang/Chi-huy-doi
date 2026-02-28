@@ -1,6 +1,6 @@
 'use server';
 
-import { FULL_QUESTIONS_BANK, EXAM_CONFIG } from '@/lib/mock-data';
+import { FULL_QUESTIONS_BANK } from '@/lib/mock-data';
 import { Question } from '@/lib/types';
 
 // Hàm xáo trộn mảng Fisher-Yates
@@ -14,11 +14,11 @@ function shuffle<T>(array: T[]): T[] {
 }
 
 export async function getExamQuestions(): Promise<Question[]> {
-  // 1. Phân loại: Chỉ xáo trộn các câu trắc nghiệm (1-30)
+  // 1. Phân loại: Chỉ xáo trộn các câu trắc nghiệm (multiple-choice)
   const mcqs = FULL_QUESTIONS_BANK.filter(q => q.type === 'multiple-choice');
   const skills = FULL_QUESTIONS_BANK.filter(q => q.type !== 'multiple-choice');
 
-  // 2. Xáo trộn câu trắc nghiệm
+  // 2. Xáo trộn thứ tự các câu trắc nghiệm
   const shuffledMcqs = shuffle(mcqs);
 
   // 3. Xáo trộn phương án cho từng câu trắc nghiệm
@@ -30,7 +30,7 @@ export async function getExamQuestions(): Promise<Question[]> {
     return question;
   });
 
-  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (luôn ở cuối, đúng thứ tự)
+  // 4. Kết hợp: Trắc nghiệm (đã xáo) + Kỹ năng (luôn cố định ở cuối bài)
   return [...processedMcqs, ...skills];
 }
 
@@ -41,7 +41,7 @@ export async function submitExamAction(answers: Record<string, any>) {
     const userAnswer = answers[q.id];
     if (userAnswer === undefined || userAnswer === null || userAnswer === "") return;
 
-    // Chấm điểm trắc nghiệm (so sánh nội dung text chống xáo trộn)
+    // Chấm điểm trắc nghiệm (so sánh nội dung văn bản để chống lỗi xáo trộn)
     if (q.type === 'multiple-choice') {
       const correctText = q.options![q.correctAnswer as number];
       if (userAnswer === correctText) {
@@ -50,7 +50,7 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // [CÂU 31] - VƯƠN MÌNH - Chấm điểm 3 mức (4 - 3 - 2 điểm)
+    // [CÂU 31] - VƯƠN MÌNH - Chấm điểm 3 mức
     if (q.id === 'skill-31') {
       const ans = String(userAnswer).trim().toUpperCase();
       if (ans === "VƯƠN MÌNH") {
@@ -65,25 +65,22 @@ export async function submitExamAction(answers: Record<string, any>) {
       return;
     }
 
-    // [CÂU 32] - SẴN SÀNG - Chấm điểm 3 mức (4 - 3 - 2 điểm)
+    // [CÂU 32] - SẴN SÀNG - Chấm điểm 3 mức
     if (q.id === 'skill-32') {
       const ans = String(userAnswer).trim().toUpperCase();
-      // Mã Morse chuẩn có dấu
       if (ans === "... .- .-- -..- -. / ... .- -. --. ..-." || ans === "... .- .-- -. -..- / ... .- -. --. ..-.") {
         score += 4;
       } 
-      // Có yếu tố Telex
       else if (ans.includes("SAWXN") || ans.includes("SANGF")) {
         score += 3;
       }
-      // Không dấu cơ bản
       else if (ans === "... .- -. / ... .- -. --.") {
         score += 2;
       }
       return;
     }
 
-    // Chấm điểm nhập liệu văn bản thông thường
+    // Chấm điểm nhập liệu văn bản thông thường (bỏ qua khoảng trắng và viết hoa)
     if (typeof q.correctAnswer === 'string' && typeof userAnswer === 'string') {
       const normalizedCorrect = q.correctAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');
       const normalizedUser = userAnswer.toLowerCase().replace(/[\s\/\.;\-,]+/g, '');

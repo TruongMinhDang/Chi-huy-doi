@@ -20,8 +20,8 @@
     --accent-foreground: 222 47% 7%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 50%;
-    --input: 214 32% 50%;
+    --border: 222 47% 7%;
+    --input: 222 47% 7%;
     --ring: 217 89% 61%;
     --radius: 1.25rem;
   }
@@ -41,7 +41,7 @@ body {
   line-height: 1.6;
 }
 
-/* Xóa màu xám mờ, ép về đen sâu sắc nét */
+/* Ép toàn bộ màu chữ về đen sâu sắc nét, không dùng màu xám */
 .text-muted-foreground, .text-slate-400, .text-slate-500, .text-slate-600 {
   color: #111111 !important;
   opacity: 1 !important;
