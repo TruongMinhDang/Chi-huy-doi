@@ -86,7 +86,7 @@ export default function LandingPage() {
             <Flag className="w-12 h-12 text-white" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-3xl text-emerald-600">Chỉ Huy Đội Giỏi</h1>
+            <h1 className="text-3xl text-emerald-600 font-bold tracking-tight">Chỉ Huy Đội Giỏi</h1>
             <p className="text-lg font-bold">
               <span className="text-blue-600">Trần Quang Khải</span> <span className="text-red-600">2026</span>
             </p>
@@ -95,8 +95,8 @@ export default function LandingPage() {
 
         <Card className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
           <CardHeader className="text-center pt-10 pb-4">
-            <CardTitle className="text-xl">Đăng nhập dự thi</CardTitle>
-            <CardDescription className="text-slate-400">Vui lòng nhập đúng thông tin để ghi nhận kết quả</CardDescription>
+            <CardTitle className="text-xl font-bold text-[#111111]">Đăng nhập dự thi</CardTitle>
+            <CardDescription className="text-slate-400 font-medium">Vui lòng nhập đúng thông tin để ghi nhận kết quả</CardDescription>
           </CardHeader>
           <CardContent className="px-8 pb-10">
             <form onSubmit={handleStart} className="space-y-6">

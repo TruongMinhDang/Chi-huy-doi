@@ -48,7 +48,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-2xl leading-[1.4] text-[#111111]">
+            <h3 className="text-2xl font-bold leading-[1.4] text-[#111111]">
               {question}
             </h3>
           </div>
@@ -107,7 +107,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             <div className="mt-4 space-y-6">
               <div className="flex items-center gap-4 text-slate-300">
                 <div className="h-[1px] flex-1 bg-slate-100" />
-                <p className="text-[12px] font-bold tracking-[0.2em] uppercase">Câu trả lời tự luận</p>
+                <p className="text-[12px] font-bold tracking-[0.2em]">Câu trả lời tự luận</p>
                 <div className="h-[1px] flex-1 bg-slate-100" />
               </div>
               <Textarea 

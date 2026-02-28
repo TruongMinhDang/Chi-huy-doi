@@ -162,7 +162,7 @@ export default function ExamPage() {
             <span className="tracking-wide">Đang trực tuyến</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">Tiến độ</span>
+            <span className="text-[12px] font-bold text-slate-400 mb-1">Tiến độ</span>
             <span className="text-xl font-bold text-slate-700">{answeredCount}/{questions.length}</span>
           </div>
         </div>
@@ -233,7 +233,7 @@ export default function ExamPage() {
 
             <div className="space-y-6">
               <div className="flex items-center justify-between px-1">
-                <h4 className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">Bảng số câu</h4>
+                <h4 className="text-[12px] font-bold text-slate-400 mb-1">Bảng số câu</h4>
               </div>
               <div className="grid grid-cols-5 gap-3 md:gap-4">
                 {questions.map((q, idx) => {
@@ -263,7 +263,7 @@ export default function ExamPage() {
               <div className="flex gap-3">
                 <ShieldAlert className="w-5 h-5 text-amber-500 shrink-0" />
                 <div className="space-y-0.5">
-                  <p className="text-[12px] font-bold text-amber-800 uppercase tracking-wider">Lưu ý an toàn</p>
+                  <p className="text-[12px] font-bold text-amber-800">Lưu ý an toàn</p>
                   <p className="text-[12px] text-amber-700/80 leading-relaxed font-medium">
                     Hệ thống tự động ghi lại các hành động bất thường của thí sinh.
                   </p>

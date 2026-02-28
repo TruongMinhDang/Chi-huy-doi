@@ -16,7 +16,7 @@ export default function HomePage() {
           <div className="inline-flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-full text-[12px] font-bold text-slate-500 tracking-wider">
             Cổng thông tin Đội viên
           </div>
-          <h1 className="text-4xl text-slate-900 leading-tight">
+          <h1 className="text-4xl font-bold leading-tight">
             Xin chào, <span className="text-emerald-600">{profile?.fullName || 'Đội viên'}</span>
           </h1>
           <p className="text-slate-500 font-medium italic text-[19px]">"Vì Tổ quốc xã hội chủ nghĩa, vì lý tưởng của Bác Hồ vĩ đại: Sẵn sàng!"</p>
@@ -26,7 +26,7 @@ export default function HomePage() {
             <Trophy className="w-7 h-7" />
           </div>
           <div>
-            <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest mb-1">Chi đội</p>
+            <p className="text-[12px] font-bold text-slate-400 mb-1">Chi đội</p>
             <p className="font-bold text-slate-800 text-2xl tracking-tighter">{profile?.classGroup}</p>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function HomePage() {
             <TrendingUp className="w-48 h-48" />
           </div>
           <div className="relative z-10 space-y-1">
-            <p className="text-[13px] font-bold bg-white/20 w-fit px-3 py-1 rounded-full tracking-widest uppercase mb-4">Thành tích tốt nhất</p>
+            <p className="text-[13px] font-bold bg-white/20 w-fit px-3 py-1 rounded-full tracking-widest mb-4">Thành tích tốt nhất</p>
             <div className="flex items-baseline gap-2">
               <span className="text-7xl font-bold">{profile?.highestScore || 0}</span>
               <span className="text-xl font-bold opacity-70">/ 60 điểm</span>
@@ -53,7 +53,7 @@ export default function HomePage() {
                 <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   <PenTool className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl mb-2 text-slate-800">Vào thi ngay</h3>
+                <h3 className="text-2xl mb-2 font-bold text-slate-800">Vào thi ngay</h3>
                 <p className="text-slate-500 text-[16px] mb-6 flex-1">Thực hiện bài thi trắc nghiệm và kỹ năng trong 90 phút.</p>
                 <div className="flex items-center justify-between text-[13px] font-bold text-blue-600 pt-4 border-t border-slate-50">
                   <div className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export default function HomePage() {
                 <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   <BookOpen className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl mb-2 text-slate-800">Thư viện ôn</h3>
+                <h3 className="text-2xl mb-2 font-bold text-slate-800">Thư viện ôn</h3>
                 <p className="text-slate-500 text-[16px] mb-6 flex-1">Xem lại kiến thức về Morse, Semaphore, Kỹ năng nút dây...</p>
                 <div className="flex items-center justify-between text-[13px] font-bold text-emerald-600 pt-4 border-t border-slate-50">
                   <span>Tài liệu mới cập nhật</span>
@@ -87,7 +87,7 @@ export default function HomePage() {
           <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
             <Award className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl tracking-tight text-slate-800">Thông báo từ Liên Đội</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-800">Thông báo từ Liên Đội</h2>
         </div>
         <div className="space-y-4">
           <div className="p-6 bg-slate-50 rounded-[2rem] border-l-4 border-emerald-500 font-medium text-slate-700 leading-relaxed shadow-sm">
